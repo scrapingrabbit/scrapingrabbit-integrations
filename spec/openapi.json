@@ -6242,6 +6242,1692 @@
         }
       }
     },
+    "/youtube/search": {
+      "get": {
+        "operationId": "youtubeSearch",
+        "summary": "YouTube Search API",
+        "description": "YouTube videos or channels matching a search: title, link, video id, channel, date, views, length, description and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send query or continuation. With continuation, limit still applies; the token carries the rest. Each page is one call, charged separately.",
+        "tags": [
+          "YouTube"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "x-one-of": {
+          "names": [
+            "query",
+            "continuation"
+          ],
+          "exactly": false
+        },
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Search words, 2 to 200 characters.",
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^(?=.*\\S.*\\S)[^\\x00-\\x1f\\x7f]+$"
+            },
+            "example": "nodejs tutorial"
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": false,
+            "description": "The continuation_token from the previous page's response.",
+            "schema": {
+              "type": "string",
+              "maxLength": 8003,
+              "pattern": "^v[12]\\.[A-Za-z0-9_-]{20,8000}$"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "description": "video or channel. Defaults to video.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "video",
+                "channel"
+              ],
+              "default": "video"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Results to return, 1 to 50. Defaults to 20.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          },
+          {
+            "name": "sp",
+            "in": "query",
+            "required": false,
+            "description": "A YouTube search filter, the sp= value of a YouTube results link, like CAI%3D (newest first).",
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9_%=+/-]{2,200}$"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Two-letter country code, for example us. Defaults to us.",
+            "schema": {
+              "type": "string",
+              "maxLength": 2,
+              "pattern": "^[A-Za-z]{2}$"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "description": "Language code like en or en-US. Defaults to en.",
+            "schema": {
+              "type": "string",
+              "maxLength": 5,
+              "pattern": "^[a-z]{2}(-[A-Za-z]{2})?$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/youtube/search/suggestions": {
+      "get": {
+        "operationId": "youtubeSearchSuggestions",
+        "summary": "YouTube Search Suggestions API",
+        "description": "The searches YouTube suggests as someone types: up to 10 suggestions for the words given. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+        "tags": [
+          "YouTube"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "description": "Search words, up to 200 characters.",
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+            },
+            "example": "minecraft"
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Two-letter country code, for example us. Defaults to us.",
+            "schema": {
+              "type": "string",
+              "maxLength": 2,
+              "pattern": "^[A-Za-z]{2}$"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "description": "Language code like en or en-US. Defaults to en.",
+            "schema": {
+              "type": "string",
+              "maxLength": 5,
+              "pattern": "^[a-z]{2}(-[A-Za-z]{2})?$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/youtube/transcript/languages": {
+      "get": {
+        "operationId": "youtubeTranscriptLanguages",
+        "summary": "YouTube Transcript Languages API",
+        "description": "The caption languages a YouTube video has, including auto-generated ones, to pick a language for the transcript endpoint. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+        "tags": [
+          "YouTube"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "description": "A YouTube video link (watch, youtu.be, Shorts or embed) or its 11-character id.",
+            "schema": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "example": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/youtube/frames": {
+      "get": {
+        "operationId": "youtubeFrames",
+        "summary": "YouTube Video Frames API",
+        "description": "Links to a video's sampled frames (YouTube's storyboard sheets) with each frame's position and time, to read what is on screen. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Frames are small (about 160x90), one every few seconds.",
+        "tags": [
+          "YouTube"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "description": "A YouTube video link (watch, youtu.be, Shorts or embed) or its 11-character id.",
+            "schema": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "example": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/youtube/video/dislikes": {
+      "get": {
+        "operationId": "youtubeVideoDislikes",
+        "summary": "YouTube Dislikes API",
+        "description": "Estimated likes and dislikes of a YouTube video, with rating and view count, from Return YouTube Dislike. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). YouTube no longer publishes dislikes: the numbers are estimates.",
+        "tags": [
+          "YouTube"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "description": "A YouTube video link (watch, youtu.be, Shorts or embed) or its 11-character id.",
+            "schema": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "example": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/youtube/video/sponsors": {
+      "get": {
+        "operationId": "youtubeVideoSponsors",
+        "summary": "YouTube Video Sponsors API",
+        "description": "Whether a YouTube video is marked as paid promotion, the sponsors its description suggests, the products tagged in it, its merch shelf and its description links. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+        "tags": [
+          "YouTube"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "description": "A YouTube video link (watch, youtu.be, Shorts or embed) or its 11-character id.",
+            "schema": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "example": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/youtube/channel/videos": {
+      "get": {
+        "operationId": "youtubeChannelVideos",
+        "summary": "YouTube Channel Videos API",
+        "description": "Every upload on a channel's Videos, Shorts or Live tab, newest, most popular or oldest first: id, title, views, date, length and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send channel_id or continuation. With continuation, the other params are ignored: the token carries them. Each page is one call, charged separately.",
+        "tags": [
+          "YouTube"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "x-one-of": {
+          "names": [
+            "channel_id",
+            "continuation"
+          ],
+          "exactly": false
+        },
+        "parameters": [
+          {
+            "name": "channel_id",
+            "in": "query",
+            "required": false,
+            "description": "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link.",
+            "schema": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "example": "@MrBeast"
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": false,
+            "description": "The continuation_token from the previous page's response.",
+            "schema": {
+              "type": "string",
+              "maxLength": 8003,
+              "pattern": "^v[12]\\.[A-Za-z0-9_-]{20,8000}$"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "required": false,
+            "description": "videos, shorts or streams (Live). Defaults to videos.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "videos",
+                "shorts",
+                "streams"
+              ],
+              "default": "videos"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "description": "latest, popular or oldest. Defaults to latest.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "latest",
+                "popular",
+                "oldest"
+              ],
+              "default": "latest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/youtube/channel/playlists": {
+      "get": {
+        "operationId": "youtubeChannelPlaylists",
+        "summary": "YouTube Channel Playlists API",
+        "description": "A channel's playlists: id, title, link, type, video count and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send channel_id or continuation. Each page is one call, charged separately.",
+        "tags": [
+          "YouTube"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "x-one-of": {
+          "names": [
+            "channel_id",
+            "continuation"
+          ],
+          "exactly": false
+        },
+        "parameters": [
+          {
+            "name": "channel_id",
+            "in": "query",
+            "required": false,
+            "description": "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link.",
+            "schema": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "example": "@mkbhd"
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": false,
+            "description": "The continuation_token from the previous page's response.",
+            "schema": {
+              "type": "string",
+              "maxLength": 8003,
+              "pattern": "^v[12]\\.[A-Za-z0-9_-]{20,8000}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/youtube/channel/posts": {
+      "get": {
+        "operationId": "youtubeChannelPosts",
+        "summary": "YouTube Channel Posts API",
+        "description": "A channel's community posts: text, links, date, likes, comment count and the attached images, video or poll, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send channel_id or continuation. Each page is one call, charged separately.",
+        "tags": [
+          "YouTube"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "x-one-of": {
+          "names": [
+            "channel_id",
+            "continuation"
+          ],
+          "exactly": false
+        },
+        "parameters": [
+          {
+            "name": "channel_id",
+            "in": "query",
+            "required": false,
+            "description": "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link.",
+            "schema": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "example": "@MrBeast"
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": false,
+            "description": "The continuation_token from the previous page's response.",
+            "schema": {
+              "type": "string",
+              "maxLength": 8003,
+              "pattern": "^v[12]\\.[A-Za-z0-9_-]{20,8000}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/youtube/channel/search": {
+      "get": {
+        "operationId": "youtubeChannelSearch",
+        "summary": "YouTube Channel Search API",
+        "description": "Videos on one channel matching a search: id, title, views, date, length and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send channel_id and query, or continuation. With continuation, the other params are ignored: the token carries them. Each page is one call, charged separately.",
+        "tags": [
+          "YouTube"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "x-one-of": {
+          "names": [
+            "channel_id",
+            "continuation"
+          ],
+          "exactly": false
+        },
+        "parameters": [
+          {
+            "name": "channel_id",
+            "in": "query",
+            "required": false,
+            "description": "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link.",
+            "schema": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "example": "@MrBeast"
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Words to find in the channel's videos, 2 to 200 characters. Needed with channel_id.",
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^(?=.*\\S.*\\S)[^\\x00-\\x1f\\x7f]+$"
+            },
+            "example": "challenge"
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": false,
+            "description": "The continuation_token from the previous page's response.",
+            "schema": {
+              "type": "string",
+              "maxLength": 8003,
+              "pattern": "^v[12]\\.[A-Za-z0-9_-]{20,8000}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/youtube/post": {
+      "get": {
+        "operationId": "youtubePost",
+        "summary": "YouTube Community Post API",
+        "description": "One YouTube community post: text, links, date, exact like and comment counts, attached images, video or poll, and its author. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or id.",
+        "tags": [
+          "YouTube"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "x-one-of": {
+          "names": [
+            "url",
+            "id"
+          ],
+          "exactly": true
+        },
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": false,
+            "description": "A youtube.com/post/<id> link, or a channel's community link with ?lb=<id>.",
+            "schema": {
+              "type": "string",
+              "maxLength": 500,
+              "pattern": "^https:\\/\\/(www\\.|m\\.)?youtube\\.com\\/(post\\/Ug[A-Za-z0-9_-]{16,60}([/?#]\\S*)?|(?!post\\/)[^\\s?#]*\\?((?!lb=)[^\\s&#]*&)*lb=Ug[A-Za-z0-9_-]{16,60}([&#]\\S*)?)$"
+            },
+            "example": "https://www.youtube.com/post/UgkxJp81dF9CtGKfI1syjQ0osOPpLPfJWaoC"
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "description": "The post id, like UgkxJp81dF9CtGKfI1syjQ0osOPpLPfJWaoC.",
+            "schema": {
+              "type": "string",
+              "maxLength": 62,
+              "pattern": "^Ug[A-Za-z0-9_-]{16,60}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/youtube/comments/replies": {
+      "get": {
+        "operationId": "youtubeCommentReplies",
+        "summary": "YouTube Comment Replies API",
+        "description": "The replies to one YouTube comment: text, date, likes and the replier's channel, plus a next_page_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
+        "tags": [
+          "YouTube"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "required": true,
+            "description": "A comment's replies_next_page_token from /youtube/comments, or the next_page_token from a previous page here.",
+            "schema": {
+              "type": "string",
+              "maxLength": 6000,
+              "pattern": "^[A-Za-z0-9_%=-]{16,6000}$"
+            },
+            "example": "Eg0SC2RRdzR3OVdnWGNRGAYygwEaUBIaVWd5YUVFNFJLM0xtRTA2RmVKcDRBYUFCQWciAggAKhhVQ3VBWEZrZ3N3MUw3eGFDZm5kNUpKT3cyC2RRdzR3OVdnWGNRQAFICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3lhRUU0UkszTG1FMDZGZUpwNEFhQUJBZw%3D%3D"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/youtube/hashtag": {
+      "get": {
+        "operationId": "youtubeHashtag",
+        "summary": "YouTube Hashtag API",
+        "description": "Videos or Shorts under a YouTube hashtag, with the hashtag's video and channel counts, plus a continuation for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send tag or continuation. With continuation, the other params are ignored: the token carries them. Each page is one call, charged separately.",
+        "tags": [
+          "YouTube"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "x-one-of": {
+          "names": [
+            "tag",
+            "continuation"
+          ],
+          "exactly": false
+        },
+        "parameters": [
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "description": "A hashtag of 1 to 100 letters, digits or underscores, with or without #.",
+            "schema": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "example": "cooking"
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": false,
+            "description": "The continuation from the previous page's response.",
+            "schema": {
+              "type": "string",
+              "maxLength": 6000,
+              "pattern": "^[A-Za-z0-9_%=-]{16,6000}$"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "description": "videos or shorts. Defaults to videos.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "videos",
+                "shorts"
+              ],
+              "default": "videos"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/youtube/shorts/trending": {
+      "get": {
+        "operationId": "youtubeShortsTrending",
+        "summary": "YouTube Trending Shorts API",
+        "description": "The Shorts YouTube's logged-out feed shows now: id, title, channel, views, likes, date, length and category, plus a continuation for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
+        "tags": [
+          "YouTube"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Shorts to return, 1 to 24. Defaults to 24.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 24,
+              "default": 24
+            }
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": false,
+            "description": "The continuation from the previous page's response.",
+            "schema": {
+              "type": "string",
+              "maxLength": 6000,
+              "pattern": "^[A-Za-z0-9_%=-]{16,6000}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/amazon/offers": {
+      "get": {
+        "operationId": "amazonOffers",
+        "summary": "Amazon Offers API",
+        "description": "Every seller's offer for an Amazon product, 10 per page: price, condition, delivery, ships from, sold by and whether Amazon fulfils it, plus the featured offer and the total count. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send asin or url. amazon.com only for now. Each page is one call, charged separately.",
+        "tags": [
+          "Amazon"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "x-one-of": {
+          "names": [
+            "asin",
+            "url"
+          ],
+          "exactly": true
+        },
+        "parameters": [
+          {
+            "name": "asin",
+            "in": "query",
+            "required": false,
+            "description": "The product's 10-character ASIN, like 0735211299.",
+            "schema": {
+              "type": "string",
+              "maxLength": 10,
+              "pattern": "^[A-Za-z0-9]{10}$"
+            },
+            "example": "0735211299"
+          },
+          {
+            "name": "url",
+            "in": "query",
+            "required": false,
+            "description": "An amazon.com product link with /dp/<ASIN> or /gp/product/<ASIN> in it.",
+            "schema": {
+              "type": "string",
+              "maxLength": 2000,
+              "pattern": "^https?:\\/\\/(www\\.|smile\\.)?amazon\\.com(\\/[^\\s?#]*)?\\/(dp|gp\\/product)\\/[A-Za-z0-9]{10}([/?#]\\S*)?$"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "description": "The Amazon site: com (amazon.com, the only one offers work on today). Defaults to com.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "com"
+              ],
+              "default": "com"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Page of offers, 1 to 10. Defaults to 1.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/walmart/product": {
+      "get": {
+        "operationId": "walmartProduct",
+        "summary": "Walmart Product API",
+        "description": "A Walmart product's details: title, brand, price, stock, images, rating, review count, seller, UPC and description, plus its rating breakdown and top reviews. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+        "tags": [
+          "Walmart"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "description": "A walmart.com product link (/ip/...) or the numeric product id.",
+            "schema": {
+              "type": "string",
+              "maxLength": 2000,
+              "pattern": "^(\\d{1,20}|https?:\\/\\/(www\\.)?walmart\\.com\\/ip\\/([^\\s/?#]+\\/)?\\d{1,20}([/?#]\\S*)?)$"
+            },
+            "example": "https://www.walmart.com/ip/15840257186"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/walmart/reviews": {
+      "get": {
+        "operationId": "walmartReviews",
+        "summary": "Walmart Reviews API",
+        "description": "Reviews of a Walmart product: overall rating, review count, rating breakdown, the top positive and negative review, and a page of reviews. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+        "tags": [
+          "Walmart"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "description": "A walmart.com reviews link, like https://www.walmart.com/reviews/product/15840257186.",
+            "schema": {
+              "type": "string",
+              "maxLength": 2000,
+              "pattern": "^https?:\\/\\/(www\\.)?walmart\\.com\\/reviews\\/product\\/\\d{1,20}([/?#]\\S*)?$"
+            },
+            "example": "https://www.walmart.com/reviews/product/15840257186"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/apple/product": {
+      "get": {
+        "operationId": "appleProduct",
+        "summary": "App Store App API",
+        "description": "One App Store app's full record: title, developer, description, price, ratings, genres, version and release notes, size, languages, age rating and screenshots. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+        "tags": [
+          "Apple App Store"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "query",
+            "required": true,
+            "description": "An App Store link, or the number after 'id' in it.",
+            "schema": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "example": "534220544"
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Two-letter country code, for example us. Defaults to us.",
+            "schema": {
+              "type": "string",
+              "maxLength": 2,
+              "pattern": "^[A-Za-z]{2}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
     "/account/credits": {
       "get": {
         "operationId": "accountCredits",
