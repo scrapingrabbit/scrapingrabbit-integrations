@@ -207,6 +207,64 @@ export const ENDPOINTS: Endpoint[] = [
     ]
   },
   {
+    "name": "bluesky_post",
+    "path": "/bluesky/post",
+    "title": "Bluesky Post API",
+    "group": "Bluesky",
+    "description": "One Bluesky post with its parent post and the top-level replies. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A Bluesky post link like https://bsky.app/profile/<handle>/post/<id>.",
+        "maxLength": 2000,
+        "pattern": "^https?:\\/\\/(www\\.)?bsky\\.app\\/profile\\/[^\\s/?#]+\\/post\\/[A-Za-z0-9._:~-]{1,64}\\/?([?#]\\S*)?$"
+      }
+    ]
+  },
+  {
+    "name": "bluesky_posts",
+    "path": "/bluesky/posts",
+    "title": "Bluesky Posts API",
+    "group": "Bluesky",
+    "description": "The newest posts and reposts of a Bluesky account, 50 per page, with text, counts, media and a cursor for older ones. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "handle",
+        "required": true,
+        "description": "A Bluesky handle like bsky.app (a leading @ is fine) or a did:plc identifier.",
+        "maxLength": 253,
+        "pattern": "^@?[A-Za-z0-9][A-Za-z0-9.:-]{0,252}$"
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "description": "The cursor from the previous page's response.",
+        "maxLength": 200,
+        "pattern": "^[A-Za-z0-9:._+-]{1,200}$"
+      }
+    ]
+  },
+  {
+    "name": "bluesky_profile",
+    "path": "/bluesky/profile",
+    "title": "Bluesky Profile API",
+    "group": "Bluesky",
+    "description": "A Bluesky profile: display name, bio, avatar, banner, follower, following and post counts, verification and join date. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "handle",
+        "required": true,
+        "description": "A Bluesky handle like bsky.app (a leading @ is fine) or a did:plc identifier.",
+        "maxLength": 253,
+        "pattern": "^@?[A-Za-z0-9][A-Za-z0-9.:-]{0,252}$"
+      }
+    ]
+  },
+  {
     "name": "domain_age_checker",
     "path": "/seo/domain-age",
     "title": "Domain Age API",
@@ -253,6 +311,71 @@ export const ENDPOINTS: Endpoint[] = [
         "required": true,
         "description": "Email address. Enter one email address.",
         "maxLength": 300,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "github_contributions",
+    "path": "/github/contributions",
+    "title": "GitHub Contributions API",
+    "group": "GitHub",
+    "description": "A user's last year of contributions: the total and a count and level for each day. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "A GitHub username, up to 39 characters (a leading @ is fine).",
+        "maxLength": 40,
+        "pattern": "^@?[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$"
+      }
+    ]
+  },
+  {
+    "name": "github_trending",
+    "path": "/github/trending",
+    "title": "GitHub Trending Repositories API",
+    "group": "GitHub",
+    "description": "The repositories trending on GitHub today, this week or this month, optionally for one language: rank, description, stars gained and totals. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "language",
+        "required": false,
+        "description": "A GitHub language slug like python, c++ or typescript. Leave out for all languages.",
+        "maxLength": 40,
+        "pattern": "^[A-Za-z0-9+#._-]{1,40}$"
+      },
+      {
+        "name": "since",
+        "required": false,
+        "description": "daily, weekly or monthly. Defaults to daily.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "github_trending_developers",
+    "path": "/github/trending/developers",
+    "title": "GitHub Trending Developers API",
+    "group": "GitHub",
+    "description": "The developers trending on GitHub today, this week or this month, optionally for one language, with the popular repository that put them there. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "language",
+        "required": false,
+        "description": "A GitHub language slug like python, c++ or typescript. Leave out for all languages.",
+        "maxLength": 40,
+        "pattern": "^[A-Za-z0-9+#._-]{1,40}$"
+      },
+      {
+        "name": "since",
+        "required": false,
+        "description": "daily, weekly or monthly. Defaults to daily.",
+        "maxLength": null,
         "pattern": null
       }
     ]
@@ -1143,6 +1266,153 @@ export const ENDPOINTS: Endpoint[] = [
     ]
   },
   {
+    "name": "pinterest_board",
+    "path": "/pinterest/board",
+    "title": "Pinterest Board API",
+    "group": "Pinterest",
+    "description": "A Pinterest board's details (owner, pin count, followers, sections, cover) and its pins, with a cursor for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Logged-out Pinterest gives these pins an obfuscated e1_ id and no url, so they usually carry no url and an id that /pinterest/pin cannot use. That route needs a pin link from elsewhere. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A Pinterest board link like https://www.pinterest.com/<username>/<board>/.",
+        "maxLength": 2000,
+        "pattern": "^https?:\\/\\/([a-z]{2}\\.|www\\.)?pinterest\\.com\\/[A-Za-z0-9_]{1,30}\\/[A-Za-z0-9%._-]{1,200}\\/?([?#]\\S*)?$"
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "description": "The cursor from the previous page's response.",
+        "maxLength": 4096,
+        "pattern": "^[A-Za-z0-9+/=_|:-]{1,4096}$"
+      }
+    ]
+  },
+  {
+    "name": "pinterest_boards",
+    "path": "/pinterest/boards",
+    "title": "Pinterest Boards API",
+    "group": "Pinterest",
+    "description": "The boards of a Pinterest user, about 25 per page, with pin counts, followers and cover image. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "A Pinterest username, 1 to 30 letters, digits or underscores (a leading @ is fine).",
+        "maxLength": 31,
+        "pattern": "^@?[A-Za-z0-9_]{1,30}$"
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "description": "The cursor from the previous page's response.",
+        "maxLength": 4096,
+        "pattern": "^[A-Za-z0-9+/=_|:-]{1,4096}$"
+      }
+    ]
+  },
+  {
+    "name": "pinterest_pin",
+    "path": "/pinterest/pin",
+    "title": "Pinterest Pin API",
+    "group": "Pinterest",
+    "description": "One Pinterest pin: title, description, image, video, outbound link, saves, comments, pinner and board. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A Pinterest pin link like https://www.pinterest.com/pin/<id>/.",
+        "maxLength": 2000,
+        "pattern": "^https?:\\/\\/([a-z]{2}\\.|www\\.)?pinterest\\.com\\/pin\\/\\d{1,25}\\/?([?#]\\S*)?$"
+      }
+    ]
+  },
+  {
+    "name": "pinterest_profile",
+    "path": "/pinterest/profile",
+    "title": "Pinterest Profile API",
+    "group": "Pinterest",
+    "description": "A Pinterest profile: name, about text, avatar, website, follower, following, pin and board counts, and monthly views. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "A Pinterest username, 1 to 30 letters, digits or underscores (a leading @ is fine).",
+        "maxLength": 31,
+        "pattern": "^@?[A-Za-z0-9_]{1,30}$"
+      }
+    ]
+  },
+  {
+    "name": "pinterest_search",
+    "path": "/pinterest/search",
+    "title": "Pinterest Search API",
+    "group": "Pinterest",
+    "description": "Pins matching a search, about 15 to 25 per page: image, title, description, link, pinner and reaction count, with a cursor for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Logged-out Pinterest gives these pins an obfuscated e1_ id and no url, so they usually carry no url and an id that /pinterest/pin cannot use. That route needs a pin link from elsewhere. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 200 characters.",
+        "maxLength": 200,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "description": "The cursor from the previous page's response.",
+        "maxLength": 4096,
+        "pattern": "^[A-Za-z0-9+/=_|:-]{1,4096}$"
+      }
+    ]
+  },
+  {
+    "name": "pinterest_topic",
+    "path": "/pinterest/topic",
+    "title": "Pinterest Topic API",
+    "group": "Pinterest",
+    "description": "A Pinterest idea topic: followers, breadcrumbs, refinements, related topics, trending searches and related boards. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A Pinterest topic link like https://www.pinterest.com/ideas/<name>/<id>/.",
+        "maxLength": 2000,
+        "pattern": "^https?:\\/\\/([a-z]{2}\\.|www\\.)?pinterest\\.com\\/ideas\\/[A-Za-z0-9%._-]{1,200}\\/\\d{1,20}\\/?([?#]\\S*)?$"
+      }
+    ]
+  },
+  {
+    "name": "pinterest_user_pins",
+    "path": "/pinterest/user-pins",
+    "title": "Pinterest User Pins API",
+    "group": "Pinterest",
+    "description": "The pins a Pinterest user created, about 25 per page, newest first. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "A Pinterest username, 1 to 30 letters, digits or underscores (a leading @ is fine).",
+        "maxLength": 31,
+        "pattern": "^@?[A-Za-z0-9_]{1,30}$"
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "description": "The cursor from the previous page's response.",
+        "maxLength": 4096,
+        "pattern": "^[A-Za-z0-9+/=_|:-]{1,4096}$"
+      }
+    ]
+  },
+  {
     "name": "snapchat_profile_viewer",
     "path": "/snapchat/profile",
     "title": "Snapchat Profile API",
@@ -1156,6 +1426,269 @@ export const ENDPOINTS: Endpoint[] = [
         "description": "Snapchat username. Enter a username, with or without the @.",
         "maxLength": 300,
         "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "soundcloud_artist",
+    "path": "/soundcloud/artist",
+    "title": "SoundCloud Artist API",
+    "group": "SoundCloud",
+    "description": "A SoundCloud profile: name, bio, city, avatar, follower, following, track, playlist and like counts, and verification. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A SoundCloud profile link like https://soundcloud.com/<user>.",
+        "maxLength": 2000,
+        "pattern": "^https?:\\/\\/(www\\.|m\\.)?soundcloud\\.com\\/[A-Za-z0-9_-]{1,100}\\/?([?#]\\S*)?$"
+      }
+    ]
+  },
+  {
+    "name": "soundcloud_track",
+    "path": "/soundcloud/track",
+    "title": "SoundCloud Track API",
+    "group": "SoundCloud",
+    "description": "One SoundCloud track: plays, likes, reposts, comments, downloads, genre, tags, length, label, license, release data and the artist. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A SoundCloud track link like https://soundcloud.com/<user>/<track>.",
+        "maxLength": 2000,
+        "pattern": "^https?:\\/\\/(www\\.|m\\.)?soundcloud\\.com\\/[A-Za-z0-9_-]{1,100}\\/[A-Za-z0-9_-]{1,100}\\/?([?#]\\S*)?$"
+      }
+    ]
+  },
+  {
+    "name": "soundcloud_tracks",
+    "path": "/soundcloud/tracks",
+    "title": "SoundCloud Tracks API",
+    "group": "SoundCloud",
+    "description": "An artist's tracks, 20 per page, newest first, with plays, likes, reposts, comments and release data. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A SoundCloud profile link like https://soundcloud.com/<user>.",
+        "maxLength": 2000,
+        "pattern": "^https?:\\/\\/(www\\.|m\\.)?soundcloud\\.com\\/[A-Za-z0-9_-]{1,100}\\/?([?#]\\S*)?$"
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "description": "The next_cursor from the previous page's response.",
+        "maxLength": 120,
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,3})?Z,[a-z_-]{1,30},\\d{1,30}$"
+      }
+    ]
+  },
+  {
+    "name": "spotify_album",
+    "path": "/spotify/album",
+    "title": "Spotify Album API",
+    "group": "Spotify",
+    "description": "A Spotify album: name, label, release date, copyright, cover, artists and the track list. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A Spotify album link like https://open.spotify.com/album/<id>.",
+        "maxLength": 2000,
+        "pattern": "^https:\\/\\/open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?album\\/[A-Za-z0-9]{22}\\/?([?#]\\S*)?$"
+      }
+    ]
+  },
+  {
+    "name": "spotify_artist",
+    "path": "/spotify/artist",
+    "title": "Spotify Artist API",
+    "group": "Spotify",
+    "description": "A Spotify artist: name, verification, followers, monthly listeners, world rank, biography, images, top cities, links, top tracks and latest release. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A Spotify artist link like https://open.spotify.com/artist/<id>.",
+        "maxLength": 2000,
+        "pattern": "^https:\\/\\/open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?artist\\/[A-Za-z0-9]{22}\\/?([?#]\\S*)?$"
+      }
+    ]
+  },
+  {
+    "name": "spotify_episodes",
+    "path": "/spotify/episodes",
+    "title": "Spotify Episodes API",
+    "group": "Spotify",
+    "description": "A podcast's episodes, 50 per page, newest first, with title, description, date and length. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Episodes of Spotify-exclusive shows can come back marked restricted. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A Spotify show link like https://open.spotify.com/show/<id>.",
+        "maxLength": 2000,
+        "pattern": "^https:\\/\\/open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?show\\/[A-Za-z0-9]{22}\\/?([?#]\\S*)?$"
+      },
+      {
+        "name": "offset",
+        "required": false,
+        "description": "How many items to skip, for the next page. Defaults to 0.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "spotify_playlist",
+    "path": "/spotify/playlist",
+    "title": "Spotify Playlist API",
+    "group": "Spotify",
+    "description": "A Spotify playlist: name, description, owner, followers, cover and its tracks, 100 per page. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A Spotify playlist link like https://open.spotify.com/playlist/<id>.",
+        "maxLength": 2000,
+        "pattern": "^https:\\/\\/open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?playlist\\/[A-Za-z0-9]{22}\\/?([?#]\\S*)?$"
+      },
+      {
+        "name": "offset",
+        "required": false,
+        "description": "How many items to skip, for the next page. Defaults to 0.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "spotify_podcast",
+    "path": "/spotify/podcast",
+    "title": "Spotify Podcast API",
+    "group": "Spotify",
+    "description": "A Spotify podcast: name, publisher, description, rating and rating count, topics and cover. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A Spotify show link like https://open.spotify.com/show/<id>.",
+        "maxLength": 2000,
+        "pattern": "^https:\\/\\/open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?show\\/[A-Za-z0-9]{22}\\/?([?#]\\S*)?$"
+      }
+    ]
+  },
+  {
+    "name": "spotify_search",
+    "path": "/spotify/search",
+    "title": "Spotify Search API",
+    "group": "Spotify",
+    "description": "Search Spotify for tracks, artists, albums, playlists, podcasts and episodes. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 200 characters.",
+        "maxLength": 200,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "type",
+        "required": false,
+        "description": "What to search: all, tracks, artists, albums, playlists, podcasts or episodes. Defaults to all.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "limit",
+        "required": false,
+        "description": "Results per type, 1 to 30. Defaults to 10.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "spotify_track",
+    "path": "/spotify/track",
+    "title": "Spotify Track API",
+    "group": "Spotify",
+    "description": "One Spotify track: play count, length, explicit flag, track number, artists and album. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). play_count can be null for some tracks. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A Spotify track link like https://open.spotify.com/track/<id>.",
+        "maxLength": 2000,
+        "pattern": "^https:\\/\\/open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?track\\/[A-Za-z0-9]{22}\\/?([?#]\\S*)?$"
+      }
+    ]
+  },
+  {
+    "name": "telegram_channel",
+    "path": "/telegram/channel",
+    "title": "Telegram Channel API",
+    "group": "Telegram",
+    "description": "A public Telegram channel: title, description, photo, exact subscriber count and verification. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public channels with a web preview work. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "channel",
+        "required": true,
+        "description": "A public channel name like durov (a leading @ is fine) or a t.me link to it.",
+        "maxLength": 300,
+        "pattern": "^(@?[A-Za-z][A-Za-z0-9_]{3,31}|https?:\\/\\/(www\\.)?(t|telegram)\\.me\\/\\S+)$"
+      }
+    ]
+  },
+  {
+    "name": "telegram_post",
+    "path": "/telegram/post",
+    "title": "Telegram Post API",
+    "group": "Telegram",
+    "description": "One post of a public channel: text, date, views (the rounded figure Telegram shows, with views_text), author, forwarded-from, reply, media and link preview. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A public post link like https://t.me/<channel>/<id>.",
+        "maxLength": 2000,
+        "pattern": "^https?:\\/\\/(www\\.)?(t|telegram)\\.me\\/(s\\/)?[A-Za-z][A-Za-z0-9_]{3,31}\\/\\d{1,10}\\/?([?#]\\S*)?$"
+      }
+    ]
+  },
+  {
+    "name": "telegram_posts",
+    "path": "/telegram/posts",
+    "title": "Telegram Posts API",
+    "group": "Telegram",
+    "description": "A public channel's newest posts, 20 per page, with text, date, views, media and link preview. Views are the rounded figure Telegram shows (like \"2.49M\"), and views_text holds that text. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "channel",
+        "required": true,
+        "description": "A public channel name like durov (a leading @ is fine) or a t.me link to it.",
+        "maxLength": 300,
+        "pattern": "^(@?[A-Za-z][A-Za-z0-9_]{3,31}|https?:\\/\\/(www\\.)?(t|telegram)\\.me\\/\\S+)$"
+      },
+      {
+        "name": "before",
+        "required": false,
+        "description": "The next_before value from the previous page's response, to get older posts.",
+        "maxLength": 10,
+        "pattern": "^\\d{1,10}$"
       }
     ]
   },
@@ -1223,6 +1756,81 @@ export const ENDPOINTS: Endpoint[] = [
         "required": true,
         "description": "TikTok username. Type a username with or without the @, or paste a profile link.",
         "maxLength": 300,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "twitch_channel",
+    "path": "/twitch/channel",
+    "title": "Twitch Channel API",
+    "group": "Twitch",
+    "description": "A Twitch channel: name, bio, avatar, banner, followers, partner and affiliate status, social links and, when live, the stream title, game and viewers. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). socials can be null: Twitch's integrity check fails from a datacenter IP, and the rest of the profile still comes back. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "A Twitch login, 1 to 25 letters, digits or underscores (a leading @ is fine).",
+        "maxLength": 26,
+        "pattern": "^@?[A-Za-z0-9_]{1,25}$"
+      }
+    ]
+  },
+  {
+    "name": "twitch_clip",
+    "path": "/twitch/clip",
+    "title": "Twitch Clip API",
+    "group": "Twitch",
+    "description": "One Twitch clip: title, views, length, date, language, thumbnail, broadcaster, who clipped it, game and the video it came from. No transcript. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A Twitch clip link: https://clips.twitch.tv/<slug> or https://www.twitch.tv/<channel>/clip/<slug>.",
+        "maxLength": 2000,
+        "pattern": "^(https?:\\/\\/clips\\.twitch\\.tv\\/\\S+|https?:\\/\\/(www\\.|m\\.)?twitch\\.tv\\/[^\\s/?#]+\\/clip\\/[A-Za-z0-9_-]{1,100}\\/?([?#]\\S*)?)$"
+      }
+    ]
+  },
+  {
+    "name": "twitch_schedule",
+    "path": "/twitch/schedule",
+    "title": "Twitch Schedule API",
+    "group": "Twitch",
+    "description": "A channel's scheduled streams: title, start and end, categories and whether each is cancelled. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). has_schedule is false when the channel has no schedule. That answer is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "A Twitch login, 1 to 25 letters, digits or underscores (a leading @ is fine).",
+        "maxLength": 26,
+        "pattern": "^@?[A-Za-z0-9_]{1,25}$"
+      }
+    ]
+  },
+  {
+    "name": "twitch_videos",
+    "path": "/twitch/videos",
+    "title": "Twitch Videos API",
+    "group": "Twitch",
+    "description": "A channel's newest past broadcasts, highlights and uploads with title, date, length, views, game and thumbnail. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Twitch gives no further pages: one call returns up to 100 of the newest videos. has_more says whether older ones exist. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "A Twitch login, 1 to 25 letters, digits or underscores (a leading @ is fine).",
+        "maxLength": 26,
+        "pattern": "^@?[A-Za-z0-9_]{1,25}$"
+      },
+      {
+        "name": "limit",
+        "required": false,
+        "description": "Videos to return, 1 to 100. Defaults to 30.",
+        "maxLength": null,
         "pattern": null
       }
     ]
@@ -1835,4 +2443,4 @@ export const ENDPOINTS: Endpoint[] = [
   }
 ];
 
-export type EndpointName = "account_credits" | "amazon_best_sellers_viewer" | "amazon_keyword_tool" | "amazon_offers" | "amazon_product" | "amazon_product_search" | "app_store_reviews_viewer" | "app_store_search" | "apple_product" | "domain_age_checker" | "domain_authority_checker" | "email_verifier" | "google_ads_ads" | "google_ads_advertisers" | "google_autocomplete" | "google_finance" | "google_flights" | "google_hotels" | "google_maps_business_search" | "google_maps_photos" | "google_maps_place" | "google_maps_reviews" | "google_news_search" | "google_patent_details" | "google_patents" | "google_play_app" | "google_play_reviews" | "google_play_search" | "google_scholar_author" | "google_trends_autocomplete" | "google_trends_explorer" | "instagram_highlight_viewer" | "instagram_profile_viewer" | "instagram_username_checker" | "snapchat_profile_viewer" | "tiktok_engagement_rate_calculator" | "tiktok_profile_viewer" | "tiktok_transcript" | "tiktok_username_checker" | "walmart_keyword_tool" | "walmart_product" | "walmart_product_search" | "walmart_reviews" | "website_traffic_checker" | "x_video_transcript" | "youtube_banner_downloader" | "youtube_channel_id_finder" | "youtube_channel_playlists" | "youtube_channel_posts" | "youtube_channel_search" | "youtube_channel_videos" | "youtube_channel_viewer" | "youtube_comment_extractor" | "youtube_comment_replies" | "youtube_frames" | "youtube_hashtag" | "youtube_playlist" | "youtube_post" | "youtube_search" | "youtube_search_suggestions" | "youtube_shorts_trending" | "youtube_tag_extractor" | "youtube_transcript" | "youtube_transcript_languages" | "youtube_video_dislikes" | "youtube_video_sponsors";
+export type EndpointName = "account_credits" | "amazon_best_sellers_viewer" | "amazon_keyword_tool" | "amazon_offers" | "amazon_product" | "amazon_product_search" | "app_store_reviews_viewer" | "app_store_search" | "apple_product" | "bluesky_post" | "bluesky_posts" | "bluesky_profile" | "domain_age_checker" | "domain_authority_checker" | "email_verifier" | "github_contributions" | "github_trending" | "github_trending_developers" | "google_ads_ads" | "google_ads_advertisers" | "google_autocomplete" | "google_finance" | "google_flights" | "google_hotels" | "google_maps_business_search" | "google_maps_photos" | "google_maps_place" | "google_maps_reviews" | "google_news_search" | "google_patent_details" | "google_patents" | "google_play_app" | "google_play_reviews" | "google_play_search" | "google_scholar_author" | "google_trends_autocomplete" | "google_trends_explorer" | "instagram_highlight_viewer" | "instagram_profile_viewer" | "instagram_username_checker" | "pinterest_board" | "pinterest_boards" | "pinterest_pin" | "pinterest_profile" | "pinterest_search" | "pinterest_topic" | "pinterest_user_pins" | "snapchat_profile_viewer" | "soundcloud_artist" | "soundcloud_track" | "soundcloud_tracks" | "spotify_album" | "spotify_artist" | "spotify_episodes" | "spotify_playlist" | "spotify_podcast" | "spotify_search" | "spotify_track" | "telegram_channel" | "telegram_post" | "telegram_posts" | "tiktok_engagement_rate_calculator" | "tiktok_profile_viewer" | "tiktok_transcript" | "tiktok_username_checker" | "twitch_channel" | "twitch_clip" | "twitch_schedule" | "twitch_videos" | "walmart_keyword_tool" | "walmart_product" | "walmart_product_search" | "walmart_reviews" | "website_traffic_checker" | "x_video_transcript" | "youtube_banner_downloader" | "youtube_channel_id_finder" | "youtube_channel_playlists" | "youtube_channel_posts" | "youtube_channel_search" | "youtube_channel_videos" | "youtube_channel_viewer" | "youtube_comment_extractor" | "youtube_comment_replies" | "youtube_frames" | "youtube_hashtag" | "youtube_playlist" | "youtube_post" | "youtube_search" | "youtube_search_suggestions" | "youtube_shorts_trending" | "youtube_tag_extractor" | "youtube_transcript" | "youtube_transcript_languages" | "youtube_video_dislikes" | "youtube_video_sponsors";
