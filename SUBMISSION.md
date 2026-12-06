@@ -16,7 +16,6 @@ One public monorepo: `github.com/scrapingrabbit/scrapingrabbit-integrations` (th
 |---|---|---|---|
 | `n8n-nodes-scrapingrabbit` | `n8n-v0.1.0` | `publish-n8n.yml` | npm trusted publishing (OIDC), `npm publish --provenance --access public`, Node 24, npm 11.5.1+ |
 | `langchain-scrapingrabbit` (npm) | `langchain-js-v0.1.0` | `publish-langchain-js.yml` | same |
-| `langchain-scrapingrabbit` (PyPI) | `langchain-py-v0.1.0` | `publish-langchain-py.yml` | PyPI trusted publishing via `pypa/gh-action-pypi-publish`, environment `pypi` |
 
 To release: set the version in `package.json` / `pyproject.toml`, commit, `git tag n8n-v0.1.0 && git push origin n8n-v0.1.0`.
 
@@ -47,20 +46,13 @@ Risk: a reviewer could treat a multi-platform data API as a "proxy". The node ca
 ## 3. LangChain JS: `langchain-scrapingrabbit` (npm)
 
 1. Steps 0 and 1 above.
-2. **(owner, GitHub)** Listing: same issue form as Python (section 4, step 4).
+2. **(owner, GitHub)** Listing: open the integration listing issue in `github.com/langchain-ai/docs` (Issues > New > integration listing form). A maintainer adds `integration-run` and automation opens the docs PR. Don't open a manual PR or write an MDX page.
 
 `@langchain/core` (>=0.3 <2) and `zod` (`^3.25.32 || ^4.0.0`, covering core 0.3's and 1.x's ranges) are peer dependencies.
 
-## 4. LangChain Python: `langchain-scrapingrabbit` (PyPI)
+## 4. LangChain Python: moved
 
-PyPI supports a **pending publisher**, so no token is needed, even for the first upload.
-
-1. **(owner)** pypi.org > Your account > Publishing > Add a new pending publisher > GitHub: PyPI project name `langchain-scrapingrabbit`, owner `scrapingrabbit`, repository `scrapingrabbit-integrations`, workflow `publish-langchain-py.yml`, environment `pypi`.
-2. **(owner)** In the GitHub repo: Settings > Environments > New environment `pypi` (optionally require the owner's approval).
-3. Push tag `langchain-py-v0.1.0`; the workflow lints, tests, runs `uv build` and uploads.
-4. **(owner, GitHub)** Listing: open the integration listing issue in `github.com/langchain-ai/docs` (Issues > New > integration listing form). A maintainer adds `integration-run` and automation opens the docs PR. Don't open a manual PR or write an MDX page.
-
-Status: standard `ToolsUnitTests` pass; `ToolsIntegrationTests` run only with `SCRAPINGRABBIT_RUN_PAID_TESTS=1` (one paid call).
+Published from its own repo, [scrapingrabbit/langchain-scrapingrabbit](https://github.com/scrapingrabbit/langchain-scrapingrabbit). The package that used to sit here (same PyPI name) was removed on 2026-12-06 so only one exists; the owner chose the separate repo because it builds on the Python SDK instead of carrying its own client and endpoint copy.
 
 ## 5. Zapier: `zapier-scrapingrabbit` (built for public listing)
 
