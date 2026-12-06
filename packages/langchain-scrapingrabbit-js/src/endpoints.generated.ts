@@ -101,6 +101,30 @@ export const ENDPOINTS: Endpoint[] = [
     ]
   },
   {
+    "name": "amazon_product",
+    "path": "/amazon/products",
+    "title": "Amazon Product API",
+    "group": "Amazon",
+    "description": "One Amazon product page as JSON: title, price, availability, seller, images, description, feature bullets, technical details and specifications, plus the star rating, rating breakdown and number of ratings. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The page is fetched from the Amazon site in the link, by ASIN. amazon.com hides review texts from signed-out visitors, so reviews.top_reviews is often empty (reviews.top_reviews_need_sign_in is then true); the rating and breakdown are still filled.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "An Amazon product link with /dp/<ASIN> or /gp/product/<ASIN> in it, on amazon.com, .co.uk, .de, .fr, .it, .es, .nl, .se, .pl, .com.be, .com.tr, .ca, .com.mx, .com.br, .in, .co.jp, .com.au, .sg, .ae, .sa or .eg.",
+        "maxLength": 2000,
+        "pattern": "^https?:\\/\\/(smile\\.amazon\\.com|(www\\.)?amazon\\.(com|co\\.uk|de|fr|it|es|nl|se|pl|com\\.be|com\\.tr|ca|com\\.mx|com\\.br|in|co\\.jp|com\\.au|sg|ae|sa|eg))(\\/[^\\s?#]*)?\\/(dp|gp\\/product|gp\\/aw\\/d)\\/[A-Za-z0-9]{10}([/?#]\\S*)?$"
+      },
+      {
+        "name": "timeout",
+        "required": false,
+        "description": "Milliseconds per fetch attempt, 5000 to 60000. It can only shorten attempts: each one stops at 8.5 s and the whole call by about 25 s. Defaults to 30000.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
     "name": "amazon_product_search",
     "path": "/amazon/search",
     "title": "Amazon Product Search API",
@@ -1556,6 +1580,30 @@ export const ENDPOINTS: Endpoint[] = [
     ]
   },
   {
+    "name": "youtube_playlist",
+    "path": "/youtube/playlist",
+    "title": "YouTube Playlist API",
+    "group": "YouTube",
+    "description": "The videos in a YouTube playlist: position, id, title, channel, views, length and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send playlist_id or continuation. A playlist that does not exist or is private returns 404 and is not charged. Each page is one call, charged separately.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "playlist_id",
+        "required": false,
+        "description": "A playlist id like PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI, or a youtube.com link with list= in it.",
+        "maxLength": 500,
+        "pattern": "^([A-Za-z0-9_-]{2,80}|https:\\/\\/(www\\.|m\\.|music\\.)?youtube\\.com\\/(playlist|watch)\\?([^\\s&#]+&)*list=[A-Za-z0-9_-]{2,80}([&#]\\S*)?)$"
+      },
+      {
+        "name": "continuation",
+        "required": false,
+        "description": "The continuation_token from the previous page's response.",
+        "maxLength": 8003,
+        "pattern": "^v[12]\\.[A-Za-z0-9_-]{20,8000}$"
+      }
+    ]
+  },
+  {
     "name": "youtube_post",
     "path": "/youtube/post",
     "title": "YouTube Community Post API",
@@ -1780,4 +1828,4 @@ export const ENDPOINTS: Endpoint[] = [
   }
 ];
 
-export type EndpointName = "account_credits" | "amazon_best_sellers_viewer" | "amazon_keyword_tool" | "amazon_offers" | "amazon_product_search" | "app_store_reviews_viewer" | "app_store_search" | "apple_product" | "domain_age_checker" | "domain_authority_checker" | "email_verifier" | "google_ads_ads" | "google_ads_advertisers" | "google_autocomplete" | "google_finance" | "google_flights" | "google_hotels" | "google_maps_business_search" | "google_maps_photos" | "google_maps_place" | "google_maps_reviews" | "google_news_search" | "google_patent_details" | "google_patents" | "google_play_app" | "google_play_reviews" | "google_play_search" | "google_scholar_author" | "google_trends_autocomplete" | "google_trends_explorer" | "instagram_highlight_viewer" | "instagram_profile_viewer" | "instagram_username_checker" | "snapchat_profile_viewer" | "tiktok_engagement_rate_calculator" | "tiktok_profile_viewer" | "tiktok_transcript" | "tiktok_username_checker" | "walmart_keyword_tool" | "walmart_product" | "walmart_product_search" | "walmart_reviews" | "website_traffic_checker" | "x_video_transcript" | "youtube_banner_downloader" | "youtube_channel_id_finder" | "youtube_channel_playlists" | "youtube_channel_posts" | "youtube_channel_search" | "youtube_channel_videos" | "youtube_channel_viewer" | "youtube_comment_extractor" | "youtube_comment_replies" | "youtube_frames" | "youtube_hashtag" | "youtube_post" | "youtube_search" | "youtube_search_suggestions" | "youtube_shorts_trending" | "youtube_tag_extractor" | "youtube_transcript" | "youtube_transcript_languages" | "youtube_video_dislikes" | "youtube_video_sponsors";
+export type EndpointName = "account_credits" | "amazon_best_sellers_viewer" | "amazon_keyword_tool" | "amazon_offers" | "amazon_product" | "amazon_product_search" | "app_store_reviews_viewer" | "app_store_search" | "apple_product" | "domain_age_checker" | "domain_authority_checker" | "email_verifier" | "google_ads_ads" | "google_ads_advertisers" | "google_autocomplete" | "google_finance" | "google_flights" | "google_hotels" | "google_maps_business_search" | "google_maps_photos" | "google_maps_place" | "google_maps_reviews" | "google_news_search" | "google_patent_details" | "google_patents" | "google_play_app" | "google_play_reviews" | "google_play_search" | "google_scholar_author" | "google_trends_autocomplete" | "google_trends_explorer" | "instagram_highlight_viewer" | "instagram_profile_viewer" | "instagram_username_checker" | "snapchat_profile_viewer" | "tiktok_engagement_rate_calculator" | "tiktok_profile_viewer" | "tiktok_transcript" | "tiktok_username_checker" | "walmart_keyword_tool" | "walmart_product" | "walmart_product_search" | "walmart_reviews" | "website_traffic_checker" | "x_video_transcript" | "youtube_banner_downloader" | "youtube_channel_id_finder" | "youtube_channel_playlists" | "youtube_channel_posts" | "youtube_channel_search" | "youtube_channel_videos" | "youtube_channel_viewer" | "youtube_comment_extractor" | "youtube_comment_replies" | "youtube_frames" | "youtube_hashtag" | "youtube_playlist" | "youtube_post" | "youtube_search" | "youtube_search_suggestions" | "youtube_shorts_trending" | "youtube_tag_extractor" | "youtube_transcript" | "youtube_transcript_languages" | "youtube_video_dislikes" | "youtube_video_sponsors";
