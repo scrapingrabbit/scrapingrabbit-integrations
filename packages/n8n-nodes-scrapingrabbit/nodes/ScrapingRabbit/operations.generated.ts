@@ -73,6 +73,46 @@ export const operations: GeneratedOperation[] = [
 	{
 		"resource": "amazon",
 		"resourceName": "Amazon",
+		"value": "amazonOffers",
+		"name": "Amazon Offers",
+		"action": "Every seller's offer for an Amazon product, 10 per page: price, condition, delivery, ships from, sold by and whether Amazon fulfils it, plus the featured offer and the total count",
+		"description": "Every seller's offer for an Amazon product, 10 per page: price, condition, delivery, ships from, sold by and whether Amazon fulfils it, plus the featured offer and the total count. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send asin or url. amazon.com only for now. Each page is one call, charged separately.",
+		"path": "/amazon/offers",
+		"credits": 1,
+		"params": [
+			{
+				"name": "asin",
+				"displayName": "The product's 10-character ASIN, like 0735211299",
+				"description": "The product's 10-character ASIN, like 0735211299.",
+				"required": false,
+				"example": "0735211299"
+			},
+			{
+				"name": "url",
+				"displayName": "An amazon",
+				"description": "An amazon.com product link with /dp/<ASIN> or /gp/product/<ASIN> in it.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "domain",
+				"displayName": "The Amazon site: com (amazon",
+				"description": "The Amazon site: com (amazon.com, the only one offers work on today). Defaults to com.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "page",
+				"displayName": "Page of offers, 1 to 10",
+				"description": "Page of offers, 1 to 10. Defaults to 1.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "amazon",
+		"resourceName": "Amazon",
 		"value": "amazonProductSearch",
 		"name": "Amazon Product Search",
 		"action": "Search Amazon and compare products by rating and price",
@@ -86,6 +126,32 @@ export const operations: GeneratedOperation[] = [
 				"description": "Type what you would search for on Amazon.",
 				"required": true,
 				"example": "wireless mouse"
+			}
+		]
+	},
+	{
+		"resource": "appleAppStore",
+		"resourceName": "Apple App Store",
+		"value": "appleProduct",
+		"name": "App Store App",
+		"action": "One App Store app's full record: title, developer, description, price, ratings, genres, version and release notes, size, languages, age rating and screenshots",
+		"description": "One App Store app's full record: title, developer, description, price, ratings, genres, version and release notes, size, languages, age rating and screenshots. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"path": "/apple/product",
+		"credits": 1,
+		"params": [
+			{
+				"name": "product_id",
+				"displayName": "An App Store link, or the number after 'id' in it",
+				"description": "",
+				"required": true,
+				"example": "534220544"
+			},
+			{
+				"name": "country",
+				"displayName": "Two-letter country code, for example us",
+				"description": "Two-letter country code, for example us. Defaults to us.",
+				"required": false,
+				"example": ""
 			}
 		]
 	},
@@ -1249,6 +1315,25 @@ export const operations: GeneratedOperation[] = [
 	{
 		"resource": "walmart",
 		"resourceName": "Walmart",
+		"value": "walmartProduct",
+		"name": "Walmart Product",
+		"action": "A Walmart product's details: title, brand, price, stock, images, rating, review count, seller, UPC and description, plus its rating breakdown and top reviews",
+		"description": "A Walmart product's details: title, brand, price, stock, images, rating, review count, seller, UPC and description, plus its rating breakdown and top reviews. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"path": "/walmart/product",
+		"credits": 1,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "A walmart",
+				"description": "com product link (/ip/...) or the numeric product id.",
+				"required": true,
+				"example": "https://www.walmart.com/ip/15840257186"
+			}
+		]
+	},
+	{
+		"resource": "walmart",
+		"resourceName": "Walmart",
 		"value": "walmartProductSearch",
 		"name": "Walmart Product Search",
 		"action": "Search Walmart and compare products by price and rating",
@@ -1262,6 +1347,25 @@ export const operations: GeneratedOperation[] = [
 				"description": "Type what you would search for on Walmart.",
 				"required": true,
 				"example": "coffee maker"
+			}
+		]
+	},
+	{
+		"resource": "walmart",
+		"resourceName": "Walmart",
+		"value": "walmartReviews",
+		"name": "Walmart Reviews",
+		"action": "Reviews of a Walmart product: overall rating, review count, rating breakdown, the top positive and negative review, and a page of reviews",
+		"description": "Reviews of a Walmart product: overall rating, review count, rating breakdown, the top positive and negative review, and a page of reviews. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"path": "/walmart/reviews",
+		"credits": 1,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "A walmart",
+				"description": "com reviews link, like https://www.walmart.com/reviews/product/15840257186.",
+				"required": true,
+				"example": "https://www.walmart.com/reviews/product/15840257186"
 			}
 		]
 	},
@@ -1344,6 +1448,150 @@ export const operations: GeneratedOperation[] = [
 	{
 		"resource": "youtube",
 		"resourceName": "YouTube",
+		"value": "youtubeChannelPlaylists",
+		"name": "YouTube Channel Playlists",
+		"action": "A channel's playlists: id, title, link, type, video count and thumbnail, plus a continuation_token for more",
+		"description": "A channel's playlists: id, title, link, type, video count and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send channel_id or continuation. Each page is one call, charged separately.",
+		"path": "/youtube/channel/playlists",
+		"credits": 1,
+		"params": [
+			{
+				"name": "channel_id",
+				"displayName": "The channel's @handle or UC",
+				"description": "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link.",
+				"required": false,
+				"example": "@mkbhd"
+			},
+			{
+				"name": "continuation",
+				"displayName": "The continuation_token from the previous page's response",
+				"description": "The continuation_token from the previous page's response.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "youtube",
+		"resourceName": "YouTube",
+		"value": "youtubeChannelPosts",
+		"name": "YouTube Channel Posts",
+		"action": "A channel's community posts: text, links, date, likes, comment count and the attached images, video or poll, plus a continuation_token for more",
+		"description": "A channel's community posts: text, links, date, likes, comment count and the attached images, video or poll, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send channel_id or continuation. Each page is one call, charged separately.",
+		"path": "/youtube/channel/posts",
+		"credits": 1,
+		"params": [
+			{
+				"name": "channel_id",
+				"displayName": "The channel's @handle or UC",
+				"description": "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link.",
+				"required": false,
+				"example": "@MrBeast"
+			},
+			{
+				"name": "continuation",
+				"displayName": "The continuation_token from the previous page's response",
+				"description": "The continuation_token from the previous page's response.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "youtube",
+		"resourceName": "YouTube",
+		"value": "youtubeChannelSearch",
+		"name": "YouTube Channel Search",
+		"action": "Videos on one channel matching a search: id, title, views, date, length and thumbnail, plus a continuation_token for more",
+		"description": "Videos on one channel matching a search: id, title, views, date, length and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send channel_id and query, or continuation. With continuation, the other params are ignored: the token carries them. Each page is one call, charged separately.",
+		"path": "/youtube/channel/search",
+		"credits": 1,
+		"params": [
+			{
+				"name": "channel_id",
+				"displayName": "The channel's @handle or UC",
+				"description": "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link.",
+				"required": false,
+				"example": "@MrBeast"
+			},
+			{
+				"name": "query",
+				"displayName": "Words to find in the channel's videos, 2 to 200 characters",
+				"description": "Words to find in the channel's videos, 2 to 200 characters. Needed with channel_id.",
+				"required": false,
+				"example": "challenge"
+			},
+			{
+				"name": "continuation",
+				"displayName": "The continuation_token from the previous page's response",
+				"description": "The continuation_token from the previous page's response.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "youtube",
+		"resourceName": "YouTube",
+		"value": "youtubeChannelVideos",
+		"name": "YouTube Channel Videos",
+		"action": "Every upload on a channel's Videos, Shorts or Live tab, newest, most popular or oldest first: id, title, views, date, length and thumbnail, plus a continuation_token for more",
+		"description": "Every upload on a channel's Videos, Shorts or Live tab, newest, most popular or oldest first: id, title, views, date, length and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send channel_id or continuation. With continuation, the other params are ignored: the token carries them. Each page is one call, charged separately.",
+		"path": "/youtube/channel/videos",
+		"credits": 1,
+		"params": [
+			{
+				"name": "channel_id",
+				"displayName": "The channel's @handle or UC",
+				"description": "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link.",
+				"required": false,
+				"example": "@MrBeast"
+			},
+			{
+				"name": "continuation",
+				"displayName": "The continuation_token from the previous page's response",
+				"description": "The continuation_token from the previous page's response.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "tab",
+				"displayName": "videos, shorts or streams (Live)",
+				"description": "videos, shorts or streams (Live). Defaults to videos.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "sort",
+				"displayName": "latest, popular or oldest",
+				"description": "latest, popular or oldest. Defaults to latest.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "youtube",
+		"resourceName": "YouTube",
+		"value": "youtubeCommentReplies",
+		"name": "YouTube Comment Replies",
+		"action": "The replies to one YouTube comment: text, date, likes and the replier's channel, plus a next_page_token for more",
+		"description": "The replies to one YouTube comment: text, date, likes and the replier's channel, plus a next_page_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
+		"path": "/youtube/comments/replies",
+		"credits": 1,
+		"params": [
+			{
+				"name": "token",
+				"displayName": "A comment's replies_next_page_token from /youtube/comments, or the next_page_token from a previous page here",
+				"description": "",
+				"required": true,
+				"example": "Eg0SC2RRdzR3OVdnWGNRGAYygwEaUBIaVWd5YUVFNFJLM0xtRTA2RmVKcDRBYUFCQWciAggAKhhVQ3VBWEZrZ3N3MUw3eGFDZm5kNUpKT3cyC2RRdzR3OVdnWGNRQAFICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3lhRUU0UkszTG1FMDZGZUpwNEFhQUJBZw%3D%3D"
+			}
+		]
+	},
+	{
+		"resource": "youtube",
+		"resourceName": "YouTube",
 		"value": "youtubeCommentExtractor",
 		"name": "YouTube Comments",
 		"action": "Read the top comments of any YouTube video with likes and replies",
@@ -1362,6 +1610,178 @@ export const operations: GeneratedOperation[] = [
 				"name": "next_page_token",
 				"displayName": "Get the next page of comments",
 				"description": "Get the next page of comments. Pass the pagination.next_page_token from the previous answer, unchanged. Each page is one call.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "youtube",
+		"resourceName": "YouTube",
+		"value": "youtubePost",
+		"name": "YouTube Community Post",
+		"action": "One YouTube community post: text, links, date, exact like and comment counts, attached images, video or poll, and its author",
+		"description": "One YouTube community post: text, links, date, exact like and comment counts, attached images, video or poll, and its author. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or id.",
+		"path": "/youtube/post",
+		"credits": 1,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "A youtube",
+				"description": "A youtube.com/post/<id> link, or a channel's community link with ?lb=<id>.",
+				"required": false,
+				"example": "https://www.youtube.com/post/UgkxJp81dF9CtGKfI1syjQ0osOPpLPfJWaoC"
+			},
+			{
+				"name": "id",
+				"displayName": "The post id, like UgkxJp81dF9CtGKfI1syjQ0osOPpLPfJWaoC",
+				"description": "The post id, like UgkxJp81dF9CtGKfI1syjQ0osOPpLPfJWaoC.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "youtube",
+		"resourceName": "YouTube",
+		"value": "youtubeVideoDislikes",
+		"name": "YouTube Dislikes",
+		"action": "Estimated likes and dislikes of a YouTube video, with rating and view count, from Return YouTube Dislike",
+		"description": "Estimated likes and dislikes of a YouTube video, with rating and view count, from Return YouTube Dislike. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). YouTube no longer publishes dislikes: the numbers are estimates.",
+		"path": "/youtube/video/dislikes",
+		"credits": 1,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "A YouTube video link (watch, youtu",
+				"description": "be, Shorts or embed) or its 11-character id.",
+				"required": true,
+				"example": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+			}
+		]
+	},
+	{
+		"resource": "youtube",
+		"resourceName": "YouTube",
+		"value": "youtubeHashtag",
+		"name": "YouTube Hashtag",
+		"action": "Videos or Shorts under a YouTube hashtag, with the hashtag's video and channel counts, plus a continuation for more",
+		"description": "Videos or Shorts under a YouTube hashtag, with the hashtag's video and channel counts, plus a continuation for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send tag or continuation. With continuation, the other params are ignored: the token carries them. Each page is one call, charged separately.",
+		"path": "/youtube/hashtag",
+		"credits": 1,
+		"params": [
+			{
+				"name": "tag",
+				"displayName": "A hashtag of 1 to 100 letters, digits or underscores, with or without #",
+				"description": "A hashtag of 1 to 100 letters, digits or underscores, with or without #.",
+				"required": false,
+				"example": "cooking"
+			},
+			{
+				"name": "continuation",
+				"displayName": "The continuation from the previous page's response",
+				"description": "The continuation from the previous page's response.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "type",
+				"displayName": "videos or shorts",
+				"description": "videos or shorts. Defaults to videos.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "youtube",
+		"resourceName": "YouTube",
+		"value": "youtubeSearch",
+		"name": "YouTube Search",
+		"action": "YouTube videos or channels matching a search: title, link, video id, channel, date, views, length, description and thumbnail, plus a continuation_token for more",
+		"description": "YouTube videos or channels matching a search: title, link, video id, channel, date, views, length, description and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send query or continuation. With continuation, limit still applies; the token carries the rest. Each page is one call, charged separately.",
+		"path": "/youtube/search",
+		"credits": 1,
+		"params": [
+			{
+				"name": "query",
+				"displayName": "Search words, 2 to 200 characters",
+				"description": "Search words, 2 to 200 characters.",
+				"required": false,
+				"example": "nodejs tutorial"
+			},
+			{
+				"name": "continuation",
+				"displayName": "The continuation_token from the previous page's response",
+				"description": "The continuation_token from the previous page's response.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "type",
+				"displayName": "video or channel",
+				"description": "video or channel. Defaults to video.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "limit",
+				"displayName": "Results to return, 1 to 50",
+				"description": "Results to return, 1 to 50. Defaults to 20.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "sp",
+				"displayName": "A YouTube search filter, the sp= value of a YouTube results link, like CAI%3D (newest first)",
+				"description": "A YouTube search filter, the sp= value of a YouTube results link, like CAI%3D (newest first).",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "country",
+				"displayName": "Two-letter country code, for example us",
+				"description": "Two-letter country code, for example us. Defaults to us.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "language",
+				"displayName": "Language code like en or en-US",
+				"description": "Language code like en or en-US. Defaults to en.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "youtube",
+		"resourceName": "YouTube",
+		"value": "youtubeSearchSuggestions",
+		"name": "YouTube Search Suggestions",
+		"action": "The searches YouTube suggests as someone types: up to 10 suggestions for the words given",
+		"description": "The searches YouTube suggests as someone types: up to 10 suggestions for the words given. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"path": "/youtube/search/suggestions",
+		"credits": 1,
+		"params": [
+			{
+				"name": "query",
+				"displayName": "Search words, up to 200 characters",
+				"description": "",
+				"required": true,
+				"example": "minecraft"
+			},
+			{
+				"name": "country",
+				"displayName": "Two-letter country code, for example us",
+				"description": "Two-letter country code, for example us. Defaults to us.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "language",
+				"displayName": "Language code like en or en-US",
+				"description": "Language code like en or en-US. Defaults to en.",
 				"required": false,
 				"example": ""
 			}
@@ -1400,6 +1820,89 @@ export const operations: GeneratedOperation[] = [
 				"name": "url",
 				"displayName": "YouTube video link",
 				"description": "Works with watch, youtu.be, Shorts and embed links, or a bare video ID.",
+				"required": true,
+				"example": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+			}
+		]
+	},
+	{
+		"resource": "youtube",
+		"resourceName": "YouTube",
+		"value": "youtubeTranscriptLanguages",
+		"name": "YouTube Transcript Languages",
+		"action": "The caption languages a YouTube video has, including auto-generated ones, to pick a language for the transcript endpoint",
+		"description": "The caption languages a YouTube video has, including auto-generated ones, to pick a language for the transcript endpoint. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"path": "/youtube/transcript/languages",
+		"credits": 1,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "A YouTube video link (watch, youtu",
+				"description": "be, Shorts or embed) or its 11-character id.",
+				"required": true,
+				"example": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+			}
+		]
+	},
+	{
+		"resource": "youtube",
+		"resourceName": "YouTube",
+		"value": "youtubeShortsTrending",
+		"name": "YouTube Trending Shorts",
+		"action": "The Shorts YouTube's logged-out feed shows now: id, title, channel, views, likes, date, length and category, plus a continuation for more",
+		"description": "The Shorts YouTube's logged-out feed shows now: id, title, channel, views, likes, date, length and category, plus a continuation for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
+		"path": "/youtube/shorts/trending",
+		"credits": 1,
+		"params": [
+			{
+				"name": "limit",
+				"displayName": "Shorts to return, 1 to 24",
+				"description": "Shorts to return, 1 to 24. Defaults to 24.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "continuation",
+				"displayName": "The continuation from the previous page's response",
+				"description": "The continuation from the previous page's response.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "youtube",
+		"resourceName": "YouTube",
+		"value": "youtubeFrames",
+		"name": "YouTube Video Frames",
+		"action": "Links to a video's sampled frames (YouTube's storyboard sheets) with each frame's position and time, to read what is on screen",
+		"description": "Links to a video's sampled frames (YouTube's storyboard sheets) with each frame's position and time, to read what is on screen. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Frames are small (about 160x90), one every few seconds.",
+		"path": "/youtube/frames",
+		"credits": 1,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "A YouTube video link (watch, youtu",
+				"description": "be, Shorts or embed) or its 11-character id.",
+				"required": true,
+				"example": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+			}
+		]
+	},
+	{
+		"resource": "youtube",
+		"resourceName": "YouTube",
+		"value": "youtubeVideoSponsors",
+		"name": "YouTube Video Sponsors",
+		"action": "Whether a YouTube video is marked as paid promotion, the sponsors its description suggests, the products tagged in it, its merch shelf and its description links",
+		"description": "Whether a YouTube video is marked as paid promotion, the sponsors its description suggests, the products tagged in it, its merch shelf and its description links. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"path": "/youtube/video/sponsors",
+		"credits": 1,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "A YouTube video link (watch, youtu",
+				"description": "be, Shorts or embed) or its 11-character id.",
 				"required": true,
 				"example": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
 			}

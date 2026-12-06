@@ -63,6 +63,44 @@ export const ENDPOINTS: Endpoint[] = [
     ]
   },
   {
+    "name": "amazon_offers",
+    "path": "/amazon/offers",
+    "title": "Amazon Offers API",
+    "group": "Amazon",
+    "description": "Every seller's offer for an Amazon product, 10 per page: price, condition, delivery, ships from, sold by and whether Amazon fulfils it, plus the featured offer and the total count. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send asin or url. amazon.com only for now. Each page is one call, charged separately.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "asin",
+        "required": false,
+        "description": "The product's 10-character ASIN, like 0735211299.",
+        "maxLength": 10,
+        "pattern": "^[A-Za-z0-9]{10}$"
+      },
+      {
+        "name": "url",
+        "required": false,
+        "description": "An amazon.com product link with /dp/<ASIN> or /gp/product/<ASIN> in it.",
+        "maxLength": 2000,
+        "pattern": "^https?:\\/\\/(www\\.|smile\\.)?amazon\\.com(\\/[^\\s?#]*)?\\/(dp|gp\\/product)\\/[A-Za-z0-9]{10}([/?#]\\S*)?$"
+      },
+      {
+        "name": "domain",
+        "required": false,
+        "description": "The Amazon site: com (amazon.com, the only one offers work on today). Defaults to com.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Page of offers, 1 to 10. Defaults to 1.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
     "name": "amazon_product_search",
     "path": "/amazon/search",
     "title": "Amazon Product Search API",
@@ -110,6 +148,30 @@ export const ENDPOINTS: Endpoint[] = [
         "description": "App name or topic. Type an app name or what the app does.",
         "maxLength": 300,
         "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "apple_product",
+    "path": "/apple/product",
+    "title": "App Store App API",
+    "group": "Apple App Store",
+    "description": "One App Store app's full record: title, developer, description, price, ratings, genres, version and release notes, size, languages, age rating and screenshots. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+    "credits": 1,
+    "params": [
+      {
+        "name": "product_id",
+        "required": true,
+        "description": "An App Store link, or the number after 'id' in it.",
+        "maxLength": 300,
+        "pattern": null
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us.",
+        "maxLength": 2,
+        "pattern": "^[A-Za-z]{2}$"
       }
     ]
   },
@@ -1152,6 +1214,23 @@ export const ENDPOINTS: Endpoint[] = [
     ]
   },
   {
+    "name": "walmart_product",
+    "path": "/walmart/product",
+    "title": "Walmart Product API",
+    "group": "Walmart",
+    "description": "A Walmart product's details: title, brand, price, stock, images, rating, review count, seller, UPC and description, plus its rating breakdown and top reviews. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A walmart.com product link (/ip/...) or the numeric product id.",
+        "maxLength": 2000,
+        "pattern": "^(\\d{1,20}|https?:\\/\\/(www\\.)?walmart\\.com\\/ip\\/([^\\s/?#]+\\/)?\\d{1,20}([/?#]\\S*)?)$"
+      }
+    ]
+  },
+  {
     "name": "walmart_product_search",
     "path": "/walmart/search",
     "title": "Walmart Product Search API",
@@ -1165,6 +1244,23 @@ export const ENDPOINTS: Endpoint[] = [
         "description": "Product search. Type what you would search for on Walmart.",
         "maxLength": 300,
         "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "walmart_reviews",
+    "path": "/walmart/reviews",
+    "title": "Walmart Reviews API",
+    "group": "Walmart",
+    "description": "Reviews of a Walmart product: overall rating, review count, rating breakdown, the top positive and negative review, and a page of reviews. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A walmart.com reviews link, like https://www.walmart.com/reviews/product/15840257186.",
+        "maxLength": 2000,
+        "pattern": "^https?:\\/\\/(www\\.)?walmart\\.com\\/reviews\\/product\\/\\d{1,20}([/?#]\\S*)?$"
       }
     ]
   },
@@ -1237,6 +1333,123 @@ export const ENDPOINTS: Endpoint[] = [
     ]
   },
   {
+    "name": "youtube_channel_playlists",
+    "path": "/youtube/channel/playlists",
+    "title": "YouTube Channel Playlists API",
+    "group": "YouTube",
+    "description": "A channel's playlists: id, title, link, type, video count and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send channel_id or continuation. Each page is one call, charged separately.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "channel_id",
+        "required": false,
+        "description": "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link.",
+        "maxLength": 300,
+        "pattern": null
+      },
+      {
+        "name": "continuation",
+        "required": false,
+        "description": "The continuation_token from the previous page's response.",
+        "maxLength": 8003,
+        "pattern": "^v[12]\\.[A-Za-z0-9_-]{20,8000}$"
+      }
+    ]
+  },
+  {
+    "name": "youtube_channel_posts",
+    "path": "/youtube/channel/posts",
+    "title": "YouTube Channel Posts API",
+    "group": "YouTube",
+    "description": "A channel's community posts: text, links, date, likes, comment count and the attached images, video or poll, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send channel_id or continuation. Each page is one call, charged separately.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "channel_id",
+        "required": false,
+        "description": "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link.",
+        "maxLength": 300,
+        "pattern": null
+      },
+      {
+        "name": "continuation",
+        "required": false,
+        "description": "The continuation_token from the previous page's response.",
+        "maxLength": 8003,
+        "pattern": "^v[12]\\.[A-Za-z0-9_-]{20,8000}$"
+      }
+    ]
+  },
+  {
+    "name": "youtube_channel_search",
+    "path": "/youtube/channel/search",
+    "title": "YouTube Channel Search API",
+    "group": "YouTube",
+    "description": "Videos on one channel matching a search: id, title, views, date, length and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send channel_id and query, or continuation. With continuation, the other params are ignored: the token carries them. Each page is one call, charged separately.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "channel_id",
+        "required": false,
+        "description": "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link.",
+        "maxLength": 300,
+        "pattern": null
+      },
+      {
+        "name": "query",
+        "required": false,
+        "description": "Words to find in the channel's videos, 2 to 200 characters. Needed with channel_id.",
+        "maxLength": 200,
+        "pattern": "^(?=.*\\S.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "continuation",
+        "required": false,
+        "description": "The continuation_token from the previous page's response.",
+        "maxLength": 8003,
+        "pattern": "^v[12]\\.[A-Za-z0-9_-]{20,8000}$"
+      }
+    ]
+  },
+  {
+    "name": "youtube_channel_videos",
+    "path": "/youtube/channel/videos",
+    "title": "YouTube Channel Videos API",
+    "group": "YouTube",
+    "description": "Every upload on a channel's Videos, Shorts or Live tab, newest, most popular or oldest first: id, title, views, date, length and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send channel_id or continuation. With continuation, the other params are ignored: the token carries them. Each page is one call, charged separately.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "channel_id",
+        "required": false,
+        "description": "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link.",
+        "maxLength": 300,
+        "pattern": null
+      },
+      {
+        "name": "continuation",
+        "required": false,
+        "description": "The continuation_token from the previous page's response.",
+        "maxLength": 8003,
+        "pattern": "^v[12]\\.[A-Za-z0-9_-]{20,8000}$"
+      },
+      {
+        "name": "tab",
+        "required": false,
+        "description": "videos, shorts or streams (Live). Defaults to videos.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "sort",
+        "required": false,
+        "description": "latest, popular or oldest. Defaults to latest.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
     "name": "youtube_channel_viewer",
     "path": "/youtube/channel",
     "title": "YouTube Channel API",
@@ -1278,6 +1491,209 @@ export const ENDPOINTS: Endpoint[] = [
     ]
   },
   {
+    "name": "youtube_comment_replies",
+    "path": "/youtube/comments/replies",
+    "title": "YouTube Comment Replies API",
+    "group": "YouTube",
+    "description": "The replies to one YouTube comment: text, date, likes and the replier's channel, plus a next_page_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "token",
+        "required": true,
+        "description": "A comment's replies_next_page_token from /youtube/comments, or the next_page_token from a previous page here.",
+        "maxLength": 6000,
+        "pattern": "^[A-Za-z0-9_%=-]{16,6000}$"
+      }
+    ]
+  },
+  {
+    "name": "youtube_frames",
+    "path": "/youtube/frames",
+    "title": "YouTube Video Frames API",
+    "group": "YouTube",
+    "description": "Links to a video's sampled frames (YouTube's storyboard sheets) with each frame's position and time, to read what is on screen. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Frames are small (about 160x90), one every few seconds.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A YouTube video link (watch, youtu.be, Shorts or embed) or its 11-character id.",
+        "maxLength": 300,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "youtube_hashtag",
+    "path": "/youtube/hashtag",
+    "title": "YouTube Hashtag API",
+    "group": "YouTube",
+    "description": "Videos or Shorts under a YouTube hashtag, with the hashtag's video and channel counts, plus a continuation for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send tag or continuation. With continuation, the other params are ignored: the token carries them. Each page is one call, charged separately.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "tag",
+        "required": false,
+        "description": "A hashtag of 1 to 100 letters, digits or underscores, with or without #.",
+        "maxLength": 300,
+        "pattern": null
+      },
+      {
+        "name": "continuation",
+        "required": false,
+        "description": "The continuation from the previous page's response.",
+        "maxLength": 6000,
+        "pattern": "^[A-Za-z0-9_%=-]{16,6000}$"
+      },
+      {
+        "name": "type",
+        "required": false,
+        "description": "videos or shorts. Defaults to videos.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "youtube_post",
+    "path": "/youtube/post",
+    "title": "YouTube Community Post API",
+    "group": "YouTube",
+    "description": "One YouTube community post: text, links, date, exact like and comment counts, attached images, video or poll, and its author. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or id.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": false,
+        "description": "A youtube.com/post/<id> link, or a channel's community link with ?lb=<id>.",
+        "maxLength": 500,
+        "pattern": "^https:\\/\\/(www\\.|m\\.)?youtube\\.com\\/(post\\/Ug[A-Za-z0-9_-]{16,60}([/?#]\\S*)?|(?!post\\/)[^\\s?#]*\\?((?!lb=)[^\\s&#]*&)*lb=Ug[A-Za-z0-9_-]{16,60}([&#]\\S*)?)$"
+      },
+      {
+        "name": "id",
+        "required": false,
+        "description": "The post id, like UgkxJp81dF9CtGKfI1syjQ0osOPpLPfJWaoC.",
+        "maxLength": 62,
+        "pattern": "^Ug[A-Za-z0-9_-]{16,60}$"
+      }
+    ]
+  },
+  {
+    "name": "youtube_search",
+    "path": "/youtube/search",
+    "title": "YouTube Search API",
+    "group": "YouTube",
+    "description": "YouTube videos or channels matching a search: title, link, video id, channel, date, views, length, description and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send query or continuation. With continuation, limit still applies; the token carries the rest. Each page is one call, charged separately.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "query",
+        "required": false,
+        "description": "Search words, 2 to 200 characters.",
+        "maxLength": 200,
+        "pattern": "^(?=.*\\S.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "continuation",
+        "required": false,
+        "description": "The continuation_token from the previous page's response.",
+        "maxLength": 8003,
+        "pattern": "^v[12]\\.[A-Za-z0-9_-]{20,8000}$"
+      },
+      {
+        "name": "type",
+        "required": false,
+        "description": "video or channel. Defaults to video.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "limit",
+        "required": false,
+        "description": "Results to return, 1 to 50. Defaults to 20.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "sp",
+        "required": false,
+        "description": "A YouTube search filter, the sp= value of a YouTube results link, like CAI%3D (newest first).",
+        "maxLength": 200,
+        "pattern": "^[A-Za-z0-9_%=+/-]{2,200}$"
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us.",
+        "maxLength": 2,
+        "pattern": "^[A-Za-z]{2}$"
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en.",
+        "maxLength": 5,
+        "pattern": "^[a-z]{2}(-[A-Za-z]{2})?$"
+      }
+    ]
+  },
+  {
+    "name": "youtube_search_suggestions",
+    "path": "/youtube/search/suggestions",
+    "title": "YouTube Search Suggestions API",
+    "group": "YouTube",
+    "description": "The searches YouTube suggests as someone types: up to 10 suggestions for the words given. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+    "credits": 1,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 200 characters.",
+        "maxLength": 200,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us.",
+        "maxLength": 2,
+        "pattern": "^[A-Za-z]{2}$"
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en.",
+        "maxLength": 5,
+        "pattern": "^[a-z]{2}(-[A-Za-z]{2})?$"
+      }
+    ]
+  },
+  {
+    "name": "youtube_shorts_trending",
+    "path": "/youtube/shorts/trending",
+    "title": "YouTube Trending Shorts API",
+    "group": "YouTube",
+    "description": "The Shorts YouTube's logged-out feed shows now: id, title, channel, views, likes, date, length and category, plus a continuation for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "limit",
+        "required": false,
+        "description": "Shorts to return, 1 to 24. Defaults to 24.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "continuation",
+        "required": false,
+        "description": "The continuation from the previous page's response.",
+        "maxLength": 6000,
+        "pattern": "^[A-Za-z0-9_%=-]{16,6000}$"
+      }
+    ]
+  },
+  {
     "name": "youtube_tag_extractor",
     "path": "/youtube/video",
     "title": "YouTube Tags API",
@@ -1310,7 +1726,58 @@ export const ENDPOINTS: Endpoint[] = [
         "pattern": null
       }
     ]
+  },
+  {
+    "name": "youtube_transcript_languages",
+    "path": "/youtube/transcript/languages",
+    "title": "YouTube Transcript Languages API",
+    "group": "YouTube",
+    "description": "The caption languages a YouTube video has, including auto-generated ones, to pick a language for the transcript endpoint. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A YouTube video link (watch, youtu.be, Shorts or embed) or its 11-character id.",
+        "maxLength": 300,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "youtube_video_dislikes",
+    "path": "/youtube/video/dislikes",
+    "title": "YouTube Dislikes API",
+    "group": "YouTube",
+    "description": "Estimated likes and dislikes of a YouTube video, with rating and view count, from Return YouTube Dislike. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). YouTube no longer publishes dislikes: the numbers are estimates.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A YouTube video link (watch, youtu.be, Shorts or embed) or its 11-character id.",
+        "maxLength": 300,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "youtube_video_sponsors",
+    "path": "/youtube/video/sponsors",
+    "title": "YouTube Video Sponsors API",
+    "group": "YouTube",
+    "description": "Whether a YouTube video is marked as paid promotion, the sponsors its description suggests, the products tagged in it, its merch shelf and its description links. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A YouTube video link (watch, youtu.be, Shorts or embed) or its 11-character id.",
+        "maxLength": 300,
+        "pattern": null
+      }
+    ]
   }
 ];
 
-export type EndpointName = "account_credits" | "amazon_best_sellers_viewer" | "amazon_keyword_tool" | "amazon_product_search" | "app_store_reviews_viewer" | "app_store_search" | "domain_age_checker" | "domain_authority_checker" | "email_verifier" | "google_ads_ads" | "google_ads_advertisers" | "google_autocomplete" | "google_finance" | "google_flights" | "google_hotels" | "google_maps_business_search" | "google_maps_photos" | "google_maps_place" | "google_maps_reviews" | "google_news_search" | "google_patent_details" | "google_patents" | "google_play_app" | "google_play_reviews" | "google_play_search" | "google_scholar_author" | "google_trends_autocomplete" | "google_trends_explorer" | "instagram_highlight_viewer" | "instagram_profile_viewer" | "instagram_username_checker" | "snapchat_profile_viewer" | "tiktok_engagement_rate_calculator" | "tiktok_profile_viewer" | "tiktok_transcript" | "tiktok_username_checker" | "walmart_keyword_tool" | "walmart_product_search" | "website_traffic_checker" | "x_video_transcript" | "youtube_banner_downloader" | "youtube_channel_id_finder" | "youtube_channel_viewer" | "youtube_comment_extractor" | "youtube_tag_extractor" | "youtube_transcript";
+export type EndpointName = "account_credits" | "amazon_best_sellers_viewer" | "amazon_keyword_tool" | "amazon_offers" | "amazon_product_search" | "app_store_reviews_viewer" | "app_store_search" | "apple_product" | "domain_age_checker" | "domain_authority_checker" | "email_verifier" | "google_ads_ads" | "google_ads_advertisers" | "google_autocomplete" | "google_finance" | "google_flights" | "google_hotels" | "google_maps_business_search" | "google_maps_photos" | "google_maps_place" | "google_maps_reviews" | "google_news_search" | "google_patent_details" | "google_patents" | "google_play_app" | "google_play_reviews" | "google_play_search" | "google_scholar_author" | "google_trends_autocomplete" | "google_trends_explorer" | "instagram_highlight_viewer" | "instagram_profile_viewer" | "instagram_username_checker" | "snapchat_profile_viewer" | "tiktok_engagement_rate_calculator" | "tiktok_profile_viewer" | "tiktok_transcript" | "tiktok_username_checker" | "walmart_keyword_tool" | "walmart_product" | "walmart_product_search" | "walmart_reviews" | "website_traffic_checker" | "x_video_transcript" | "youtube_banner_downloader" | "youtube_channel_id_finder" | "youtube_channel_playlists" | "youtube_channel_posts" | "youtube_channel_search" | "youtube_channel_videos" | "youtube_channel_viewer" | "youtube_comment_extractor" | "youtube_comment_replies" | "youtube_frames" | "youtube_hashtag" | "youtube_post" | "youtube_search" | "youtube_search_suggestions" | "youtube_shorts_trending" | "youtube_tag_extractor" | "youtube_transcript" | "youtube_transcript_languages" | "youtube_video_dislikes" | "youtube_video_sponsors";
