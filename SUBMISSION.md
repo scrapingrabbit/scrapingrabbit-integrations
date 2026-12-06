@@ -13,8 +13,8 @@ GitHub: everything lives in ONE public monorepo, `github.com/pushkarsingh32/scra
 **Path:** public GitHub repo, then npm publish from GitHub Actions with provenance, then the Creator Portal form.
 
 1. Push the monorepo (see GitHub above).
-2. npm: log in, and either publish once by hand to create the package, then add a **Trusted Publisher** (Settings > Publish access > Trusted Publishers > GitHub Actions, repo `n8n-nodes-scrapingrabbit`, workflow `publish.yml`), or store a granular token as the `NPM_TOKEN` Actions secret.
-3. Run `npm run release` locally: it lints, builds, bumps the version, tags and pushes; the tag triggers the publish.
+2. npm: first release through `.github/workflows/publish-n8n.yml` with a one-time `NPM_TOKEN` secret, then switch to a trusted publisher (see the npm section in the owner checklist).
+3. Release: set the version in `package.json`, commit, push a tag `n8n-v<version>`. The workflow checks the tag matches, lints, tests and runs `npm publish --provenance --access public` on Node 24.
 4. After it is on npm, run `npx @n8n/scan-community-package n8n-nodes-scrapingrabbit` (only works on a published package).
 5. Submit at https://creators.n8n.io/nodes (sign up, submit). Review takes up to 4 weeks.
 
