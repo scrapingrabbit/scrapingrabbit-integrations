@@ -78,6 +78,13 @@ test('out of credits and rate limit become Zapier errors', async () => {
   );
 });
 
+test('list answers become first row plus results in an action', async () => {
+  const rows = [{ domain_name: 'a.com', domain_authority: 90 }];
+  nock(API).get('/v1/seo/domain-authority').query({ domain: 'a.com' }).reply(200, { success: true, data: rows });
+  const result = await appTester(App.creates.domain_authority_checker.operation.perform, { authData, inputData: { domain: 'a.com' } });
+  assert.deepEqual(result, { domain_name: 'a.com', domain_authority: 90, results: rows });
+});
+
 test('empty optional inputs are not sent', async () => {
   nock(API).get('/v1/google/news').query((q) => Object.keys(q).length === 1 && q.query === 'ai').reply(200, { success: true, data: { items: [] } });
   const result = await appTester(App.creates.google_news_search.operation.perform, { authData, inputData: { query: 'ai', extra: '' } });

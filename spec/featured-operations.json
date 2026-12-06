@@ -1,0 +1,15 @@
+{
+  "_comment": "The OpenAPI operationIds the Zapier and Make apps expose. search = a lookup (Zapier search); create = an action. Everything else about each one comes from openapi.json.",
+  "youtubeTranscript": "create",
+  "tiktokTranscript": "create",
+  "xVideoTranscript": "create",
+  "youtubeTagExtractor": "create",
+  "googleNewsSearch": "create",
+  "googleMapsBusinessSearch": "create",
+  "domainAuthorityChecker": "create",
+  "emailVerifier": "create",
+  "youtubeChannelViewer": "search",
+  "tiktokProfileViewer": "search",
+  "instagramProfileViewer": "search",
+  "snapchatProfileViewer": "search"
+}

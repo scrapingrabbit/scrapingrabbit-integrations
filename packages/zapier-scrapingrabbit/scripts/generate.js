@@ -1,27 +1,17 @@
 // Run: npm run generate
 //
 // Writes lib/operations.generated.json from the ScrapingRabbit OpenAPI file. Which endpoints become Zapier actions or
-// searches is the short list below; everything else about them (path, label, help text, input fields, sample output)
+// searches is a short shared list; everything else about them (path, label, help text, input fields, sample output)
 // comes from the spec, so nothing is hand-copied. Source, in order: SCRAPINGRABBIT_SPEC (a path or URL), the repo
 // snapshot at ../../spec/openapi.json, then https://scrapingrabbit.com/openapi.json. Commit the result.
+// The short list lives in ../../spec/featured-operations.json.
 const { existsSync, readFileSync, writeFileSync } = require('node:fs');
 const { join } = require('node:path');
 
-// operationId -> kind. Searches look something up and return a list (Zapier's rule); creates are actions.
-const SELECTED = {
-  youtubeTranscript: 'create',
-  tiktokTranscript: 'create',
-  xVideoTranscript: 'create',
-  youtubeTagExtractor: 'create',
-  googleNewsSearch: 'create',
-  googleMapsBusinessSearch: 'create',
-  domainAuthorityChecker: 'create',
-  emailVerifier: 'create',
-  youtubeChannelViewer: 'search',
-  tiktokProfileViewer: 'search',
-  instagramProfileViewer: 'search',
-  snapchatProfileViewer: 'search',
-};
+// operationId -> kind, shared with the Make app: ../../spec/featured-operations.json.
+const SELECTED = Object.fromEntries(
+  Object.entries(JSON.parse(readFileSync(join(__dirname, '..', '..', '..', 'spec', 'featured-operations.json'), 'utf8'))).filter(([key]) => !key.startsWith('_')),
+);
 
 const snapshot = join(__dirname, '..', '..', '..', 'spec', 'openapi.json');
 const source = process.env.SCRAPINGRABBIT_SPEC || (existsSync(snapshot) ? snapshot : 'https://scrapingrabbit.com/openapi.json');
@@ -33,6 +23,7 @@ async function loadSpec(from) {
   return response.json();
 }
 
+const shape = (data) => (Array.isArray(data) ? { ...(data[0] || {}), results: data } : data && typeof data === 'object' ? data : { id: 'sample' });
 const snake = (id) => id.replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase();
 const firstSentence = (text) => (text.match(/^[^.]*\./) || [text])[0].replace(/\.$/, '').trim();
 
@@ -65,7 +56,8 @@ const firstSentence = (text) => (text.match(/^[^.]*\./) || [text])[0].replace(/\
           type: 'string',
           ...(p.example ? { placeholder: String(p.example) } : {}),
         })),
-      sample: example && typeof example.data === 'object' && !Array.isArray(example.data) ? example.data : { id: 'sample' },
+      // List answers (one row per domain) are flattened to the first row plus a results list; see lib/operations.js.
+      sample: shape(example && example.data),
     };
   });
 

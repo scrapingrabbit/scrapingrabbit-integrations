@@ -22,7 +22,7 @@ Not included because the public API does not offer them yet: Google web search a
 
 ## How the actions are generated
 
-`scripts/generate.js` reads the OpenAPI file and writes `lib/operations.generated.json`. The only hand-written part is the short list of which operationIds become actions or searches; paths, labels, help text, input fields and sample output all come from the spec, and the script fails if a selected operation disappears from the spec. To add an endpoint, add its operationId to `SELECTED` and run `npm run generate`.
+`scripts/generate.js` reads the OpenAPI file and writes `lib/operations.generated.json`. The only hand-written part is the short list of which operationIds become actions or searches; paths, labels, help text, input fields and sample output all come from the spec, and the script fails if a selected operation disappears from the spec. To add an endpoint, add its operationId to `spec/featured-operations.json` at the repo root and run `npm run generate`.
 
 ## Develop
 
