@@ -17,7 +17,7 @@ Get a free key (100 credits, no card) at https://scrapingrabbit.com/dashboard/ke
 ```ts
 import { getScrapingRabbitTools, ScrapingRabbitTool } from "langchain-scrapingrabbit";
 
-// Every endpoint as a tool (31 today), or filter by group or name.
+// Every data endpoint as a tool (45 today), or filter by group or name.
 const tools = getScrapingRabbitTools({ groups: ["YouTube", "SEO"] });
 
 // One endpoint

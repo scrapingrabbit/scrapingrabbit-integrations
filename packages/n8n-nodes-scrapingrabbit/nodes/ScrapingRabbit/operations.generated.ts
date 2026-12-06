@@ -38,7 +38,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "amazonKeywordTool",
 		"name": "Amazon Autocomplete",
 		"action": "See the searches Amazon suggests as shoppers type",
-		"description": "See the searches Amazon suggests as shoppers type. Costs 1 credit per successful call. Suggestions show what is popular, not how many searches happen. Results can differ by country and change over time.",
+		"description": "See the searches Amazon suggests as shoppers type. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Suggestions show what is popular, not how many searches happen. Results can differ by country and change over time.",
 		"path": "/amazon/autocomplete",
 		"credits": 1,
 		"params": [
@@ -57,7 +57,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "amazonBestSellersViewer",
 		"name": "Amazon Best Sellers",
 		"action": "See the top-selling products in any Amazon category",
-		"description": "See the top-selling products in any Amazon category. Costs 1 credit per successful call. Amazon.com only, and the list changes through the day. A wrong category id returns no results.",
+		"description": "See the top-selling products in any Amazon category. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Amazon.com only, and the list changes through the day. A wrong category id returns no results.",
 		"path": "/amazon/bestsellers",
 		"credits": 1,
 		"params": [
@@ -76,7 +76,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "amazonProductSearch",
 		"name": "Amazon Product Search",
 		"action": "Search Amazon and compare products by rating and price",
-		"description": "Search Amazon and compare products by rating and price. Costs 1 credit per successful call. One page of results per search, from Amazon.com. Prices and stock change often, and some listings show no price.",
+		"description": "Search Amazon and compare products by rating and price. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of results per search, from Amazon.com. Prices and stock change often, and some listings show no price.",
 		"path": "/amazon/search",
 		"credits": 1,
 		"params": [
@@ -95,7 +95,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "appStoreReviewsViewer",
 		"name": "App Store Reviews",
 		"action": "Read what users say about any app on the App Store",
-		"description": "Read what users say about any app on the App Store. Costs 1 credit per successful call. Shows one page of the most helpful reviews from the US store. Reviews are as the store shows them. We do not edit them.",
+		"description": "Read what users say about any app on the App Store. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Shows one page of the most helpful reviews from the US store. Reviews are as the store shows them. We do not edit them.",
 		"path": "/apple/reviews",
 		"credits": 1,
 		"params": [
@@ -114,7 +114,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "appStoreSearch",
 		"name": "App Store Search",
 		"action": "Search the App Store and compare apps by rating and price",
-		"description": "Search the App Store and compare apps by rating and price. Costs 1 credit per successful call. Results are from the US App Store. The order is the store's own and changes over time.",
+		"description": "Search the App Store and compare apps by rating and price. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results are from the US App Store. The order is the store's own and changes over time.",
 		"path": "/apple/search",
 		"credits": 1,
 		"params": [
@@ -130,10 +130,442 @@ export const operations: GeneratedOperation[] = [
 	{
 		"resource": "google",
 		"resourceName": "Google",
+		"value": "googleAdsAds",
+		"name": "Google Ads Transparency Ads",
+		"action": "Ads from the Google Ads Transparency Center for an advertiser or a domain, 40 per page: advertiser, creative id, format, first and last shown",
+		"description": "Ads from the Google Ads Transparency Center for an advertiser or a domain, 40 per page: advertiser, creative id, format, first and last shown. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send advertiser_id or domain. Each page is one call, charged separately.",
+		"path": "/google/ads-transparency/ads",
+		"credits": 5,
+		"params": [
+			{
+				"name": "advertiser_id",
+				"displayName": "The advertiser id, like AR16735076323512287233 (from the advertisers endpoint)",
+				"description": "The advertiser id, like AR16735076323512287233 (from the advertisers endpoint).",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "domain",
+				"displayName": "A domain name, like nike",
+				"description": "A domain name, like nike.com.",
+				"required": false,
+				"example": "nike.com"
+			},
+			{
+				"name": "region",
+				"displayName": "Two-letter country code to show ads shown there, for example us",
+				"description": "Two-letter country code to show ads shown there, for example us.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "format",
+				"displayName": "text, image or video",
+				"description": "text, image or video.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "page_token",
+				"displayName": "The next_page_token from the previous page's response",
+				"description": "The next_page_token from the previous page's response.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "google",
+		"resourceName": "Google",
+		"value": "googleAdsAdvertisers",
+		"name": "Google Ads Transparency Advertisers",
+		"action": "Advertisers in the Google Ads Transparency Center whose name matches a search: advertiser id, name, country and ad count",
+		"description": "Advertisers in the Google Ads Transparency Center whose name matches a search: advertiser id, name, country and ad count. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"path": "/google/ads-transparency/advertisers",
+		"credits": 5,
+		"params": [
+			{
+				"name": "query",
+				"displayName": "Search words, up to 100 characters",
+				"description": "",
+				"required": true,
+				"example": "nike"
+			}
+		]
+	},
+	{
+		"resource": "google",
+		"resourceName": "Google",
+		"value": "googleFinance",
+		"name": "Google Finance",
+		"action": "A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs",
+		"description": "A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"path": "/google/finance",
+		"credits": 5,
+		"params": [
+			{
+				"name": "ticker",
+				"displayName": "The ticker with its exchange, like AAPL:NASDAQ, an index like",
+				"description": "DJI:INDEXDJX, or a pair like BTC-USD.",
+				"required": true,
+				"example": "AAPL:NASDAQ"
+			},
+			{
+				"name": "language",
+				"displayName": "Language code like en or en-US",
+				"description": "Language code like en or en-US. Defaults to en.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "google",
+		"resourceName": "Google",
+		"value": "googleFlights",
+		"name": "Google Flights",
+		"action": "Flights between two airports on a date: the best and other options with price, airlines, times, duration, stops and legs",
+		"description": "Flights between two airports on a date: the best and other options with price, airlines, times, duration, stops and legs. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). At most 9 travellers in total.",
+		"path": "/google/flights",
+		"credits": 5,
+		"params": [
+			{
+				"name": "departure_id",
+				"displayName": "Three-letter airport code to fly from, for example JFK",
+				"description": "",
+				"required": true,
+				"example": "JFK"
+			},
+			{
+				"name": "arrival_id",
+				"displayName": "Three-letter airport code to fly to, for example LAX",
+				"description": "",
+				"required": true,
+				"example": "LAX"
+			},
+			{
+				"name": "outbound_date",
+				"displayName": "Departure date, YYYY-MM-DD, from today to a year ahead",
+				"description": "",
+				"required": true,
+				"example": "2027-06-15"
+			},
+			{
+				"name": "return_date",
+				"displayName": "Return date for a round trip, YYYY-MM-DD, on or after outbound_date",
+				"description": "Return date for a round trip, YYYY-MM-DD, on or after outbound_date. Leave out for one way.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "adults",
+				"displayName": "Adults, 1 to 9",
+				"description": "Adults, 1 to 9. Defaults to 1.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "children",
+				"displayName": "Children, 0 to 8",
+				"description": "Children, 0 to 8. Defaults to 0.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "infants_in_seat",
+				"displayName": "Infants with their own seat, 0 to 8",
+				"description": "Infants with their own seat, 0 to 8. Defaults to 0.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "infants_on_lap",
+				"displayName": "Infants on a lap, 0 to 8, at most one per adult",
+				"description": "Infants on a lap, 0 to 8, at most one per adult. Defaults to 0.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "travel_class",
+				"displayName": "economy, premium_economy, business or first",
+				"description": "economy, premium_economy, business or first. Defaults to economy.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "stops",
+				"displayName": "any, nonstop, 1 (up to one stop) or 2 (up to two)",
+				"description": "any, nonstop, 1 (up to one stop) or 2 (up to two). Defaults to any.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "currency",
+				"displayName": "Three-letter currency code, for example USD",
+				"description": "Three-letter currency code, for example USD. Defaults to USD.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "country",
+				"displayName": "Two-letter country code, for example us",
+				"description": "Two-letter country code, for example us. Defaults to us.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "language",
+				"displayName": "Language code like en or en-US",
+				"description": "Language code like en or en-US. Defaults to en.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "google",
+		"resourceName": "Google",
+		"value": "googleHotels",
+		"name": "Google Hotels",
+		"action": "Hotels for a place and dates: name, price per night and total, rating, reviews, class, amenities and location, plus a next_page_token for more",
+		"description": "Hotels for a place and dates: name, price per night and total, rating, reviews, class, amenities and location, plus a next_page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
+		"path": "/google/hotels",
+		"credits": 5,
+		"params": [
+			{
+				"name": "query",
+				"displayName": "Search words, up to 150 characters",
+				"description": "",
+				"required": true,
+				"example": "Paris"
+			},
+			{
+				"name": "check_in_date",
+				"displayName": "Check-in date, YYYY-MM-DD, from today to a year ahead",
+				"description": "",
+				"required": true,
+				"example": "2027-06-15"
+			},
+			{
+				"name": "check_out_date",
+				"displayName": "Check-out date, YYYY-MM-DD, 1 to 30 nights after check_in_date",
+				"description": "",
+				"required": true,
+				"example": "2027-06-22"
+			},
+			{
+				"name": "adults",
+				"displayName": "Adults, 1 to 6",
+				"description": "Adults, 1 to 6. Defaults to 2.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "children_ages",
+				"displayName": "Up to 6 children's ages from 0 to 17, comma separated, like 5,9",
+				"description": "Up to 6 children's ages from 0 to 17, comma separated, like 5,9.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "currency",
+				"displayName": "Three-letter currency code, for example USD",
+				"description": "Three-letter currency code, for example USD. Defaults to USD.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "sort",
+				"displayName": "relevance, lowest_price, highest_rating or most_reviewed",
+				"description": "relevance, lowest_price, highest_rating or most_reviewed. Defaults to relevance.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "min_rating",
+				"displayName": "Lowest guest rating: 3",
+				"description": "Lowest guest rating: 3.5, 4 or 4.5.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "hotel_class",
+				"displayName": "Star classes from 2 to 5, comma separated, like 4,5",
+				"description": "Star classes from 2 to 5, comma separated, like 4,5.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "next_page_token",
+				"displayName": "The next_page_token from the previous page's response",
+				"description": "The next_page_token from the previous page's response.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "country",
+				"displayName": "Two-letter country code, for example us",
+				"description": "Two-letter country code, for example us. Defaults to us.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "language",
+				"displayName": "Language code like en or en-US",
+				"description": "Language code like en or en-US. Defaults to en.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "google",
+		"resourceName": "Google",
+		"value": "googleMapsPhotos",
+		"name": "Google Maps Photos",
+		"action": "Photos of a Google Maps place, 10 per page, with the full-size image link, plus a next_page_token for more",
+		"description": "Photos of a Google Maps place, 10 per page, with the full-size image link, plus a next_page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send data_id or url. Each page is one call, charged separately.",
+		"path": "/google/maps/photos",
+		"credits": 5,
+		"params": [
+			{
+				"name": "data_id",
+				"displayName": "The place's data_id, like 0x89c259a61c75684f:0x79d31adb123348d2 (from a Google Maps result)",
+				"description": "The place's data_id, like 0x89c259a61c75684f:0x79d31adb123348d2 (from a Google Maps result).",
+				"required": false,
+				"example": "0x89c259a61c75684f:0x79d31adb123348d2"
+			},
+			{
+				"name": "url",
+				"displayName": "A Google Maps place link that contains the place's data id (0x",
+				"description": "A Google Maps place link that contains the place's data id (0x...:0x...).",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "next_page_token",
+				"displayName": "The next_page_token from the previous page's response",
+				"description": "The next_page_token from the previous page's response.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "language",
+				"displayName": "Language code like en or en-US",
+				"description": "Language code like en or en-US. Defaults to en.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "google",
+		"resourceName": "Google",
+		"value": "googleMapsPlace",
+		"name": "Google Maps Place",
+		"action": "One Google Maps place: name, data_id and place_id, rating and review count, category, address, coordinates, phone, website, opening hours, description and attributes",
+		"description": "One Google Maps place: name, data_id and place_id, rating and review count, category, address, coordinates, phone, website, opening hours, description and attributes. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send one of query (the place's name; the first Maps match is used), data_id or url.",
+		"path": "/google/maps/place",
+		"credits": 5,
+		"params": [
+			{
+				"name": "query",
+				"displayName": "Search words, up to 200 characters",
+				"description": "Search words, up to 200 characters.",
+				"required": false,
+				"example": "Blue Bottle Coffee Hayes Valley San Francisco"
+			},
+			{
+				"name": "data_id",
+				"displayName": "The place's data_id, like 0x89c259a61c75684f:0x79d31adb123348d2 (from a Google Maps result)",
+				"description": "The place's data_id, like 0x89c259a61c75684f:0x79d31adb123348d2 (from a Google Maps result).",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "url",
+				"displayName": "A Google Maps place link that contains the place's data id (0x",
+				"description": "A Google Maps place link that contains the place's data id (0x...:0x...).",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "country",
+				"displayName": "Two-letter country code, for example us",
+				"description": "Two-letter country code, for example us. Defaults to us.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "language",
+				"displayName": "Language code like en or en-US",
+				"description": "Language code like en or en-US. Defaults to en.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "google",
+		"resourceName": "Google",
+		"value": "googleMapsReviews",
+		"name": "Google Maps Reviews",
+		"action": "Reviews of a Google Maps place: rating, text, date, the reviewer and the owner's reply, plus a next_page_token for more",
+		"description": "Reviews of a Google Maps place: rating, text, date, the reviewer and the owner's reply, plus a next_page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send data_id or url. Each page is one call, charged separately.",
+		"path": "/google/maps/reviews",
+		"credits": 5,
+		"params": [
+			{
+				"name": "data_id",
+				"displayName": "The place's data_id, like 0x89c259a61c75684f:0x79d31adb123348d2 (from a Google Maps result)",
+				"description": "The place's data_id, like 0x89c259a61c75684f:0x79d31adb123348d2 (from a Google Maps result).",
+				"required": false,
+				"example": "0x89c259a61c75684f:0x79d31adb123348d2"
+			},
+			{
+				"name": "url",
+				"displayName": "A Google Maps place link that contains the place's data id (0x",
+				"description": "A Google Maps place link that contains the place's data id (0x...:0x...).",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "sort",
+				"displayName": "relevant, newest, highest or lowest",
+				"description": "relevant, newest, highest or lowest. Defaults to relevant.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "next_page_token",
+				"displayName": "The next_page_token from the previous page's response",
+				"description": "The next_page_token from the previous page's response.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "country",
+				"displayName": "Two-letter country code, for example us",
+				"description": "Two-letter country code, for example us. Defaults to us.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "language",
+				"displayName": "Language code like en or en-US",
+				"description": "Language code like en or en-US. Defaults to en.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "google",
+		"resourceName": "Google",
 		"value": "googleMapsBusinessSearch",
 		"name": "Google Maps Search",
 		"action": "Find local businesses with their ratings, phone numbers and websites",
-		"description": "Find local businesses with their ratings, phone numbers and websites. Costs 5 credits per successful call. Each search returns one page of results, around 20 businesses. Phone numbers and websites appear only where the business published them.",
+		"description": "Find local businesses with their ratings, phone numbers and websites. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each search returns one page of results, around 20 businesses. Phone numbers and websites appear only where the business published them.",
 		"path": "/google/maps",
 		"credits": 5,
 		"params": [
@@ -152,7 +584,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "googleNewsSearch",
 		"name": "Google News",
 		"action": "Get the latest headlines on any topic from Google News",
-		"description": "Get the latest headlines on any topic from Google News. Costs 5 credits per successful call. Headlines come from Google News and link to the publisher's own page. Results change often, so the list can differ from one hour to the next.",
+		"description": "Get the latest headlines on any topic from Google News. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Headlines come from Google News and link to the publisher's own page. Results change often, so the list can differ from one hour to the next.",
 		"path": "/google/news",
 		"credits": 5,
 		"params": [
@@ -168,10 +600,348 @@ export const operations: GeneratedOperation[] = [
 	{
 		"resource": "google",
 		"resourceName": "Google",
+		"value": "googlePatentDetails",
+		"name": "Google Patent Details",
+		"action": "One patent in full: title, abstract, claims, description, inventors, assignees, dates, PDF link, citations and the patents that cite it",
+		"description": "One patent in full: title, abstract, claims, description, inventors, assignees, dates, PDF link, citations and the patents that cite it. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"path": "/google/patents/details",
+		"credits": 5,
+		"params": [
+			{
+				"name": "patent_id",
+				"displayName": "The patent number, like US10000000B2 (a patent/US10000000B2/en id from a search works too)",
+				"description": "",
+				"required": true,
+				"example": "US10000000B2"
+			},
+			{
+				"name": "language",
+				"displayName": "Two-letter language code",
+				"description": "Two-letter language code. Defaults to en.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "google",
+		"resourceName": "Google",
+		"value": "googlePatents",
+		"name": "Google Patents Search",
+		"action": "Patents matching a search: patent id and link, title, snippet, dates, inventor, assignee and the total count",
+		"description": "Patents matching a search: patent id and link, title, snippet, dates, inventor, assignee and the total count. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
+		"path": "/google/patents",
+		"credits": 5,
+		"params": [
+			{
+				"name": "query",
+				"displayName": "Search words, up to 500 characters",
+				"description": "Separate several terms with ;.",
+				"required": true,
+				"example": "drone delivery"
+			},
+			{
+				"name": "page",
+				"displayName": "Page, 0 to 100",
+				"description": "Page, 0 to 100. Defaults to 0.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "num",
+				"displayName": "Results per page, 1 to 100",
+				"description": "Results per page, 1 to 100. Defaults to 10.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "sort",
+				"displayName": "new or old",
+				"description": "new or old. Leave out for relevance.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "before",
+				"displayName": "Only before this date, like priority:20200101 (or filing: or publication:)",
+				"description": "Only before this date, like priority:20200101 (or filing: or publication:).",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "after",
+				"displayName": "Only after this date, like priority:20200101 (or filing: or publication:)",
+				"description": "Only after this date, like priority:20200101 (or filing: or publication:).",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "inventor",
+				"displayName": "Inventor name, up to 200 characters, without & or #",
+				"description": "Inventor name, up to 200 characters, without & or #.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "assignee",
+				"displayName": "Assignee name, up to 200 characters, without & or #",
+				"description": "Assignee name, up to 200 characters, without & or #.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "country",
+				"displayName": "Patent offices as comma-separated 2-letter codes, like US,WO",
+				"description": "Patent offices as comma-separated 2-letter codes, like US,WO.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "language",
+				"displayName": "Patent languages as comma-separated names, like ENGLISH,GERMAN",
+				"description": "Patent languages as comma-separated names, like ENGLISH,GERMAN.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "status",
+				"displayName": "GRANT or APPLICATION",
+				"description": "GRANT or APPLICATION.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "type",
+				"displayName": "PATENT or DESIGN",
+				"description": "PATENT or DESIGN.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "litigation",
+				"displayName": "YES or NO",
+				"description": "YES or NO.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "clustered",
+				"displayName": "true to group results by classification",
+				"description": "true to group results by classification. Defaults to false.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "dups",
+				"displayName": "language to group results by family language",
+				"description": "language to group results by family language.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "scholar",
+				"displayName": "true to include Google Scholar results",
+				"description": "true to include Google Scholar results. Defaults to false.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "google",
+		"resourceName": "Google",
+		"value": "googlePlayApp",
+		"name": "Google Play App",
+		"action": "A Google Play app's details: title, developer, description, rating, reviews, installs, price, version, updated date and screenshots",
+		"description": "A Google Play app's details: title, developer, description, rating, reviews, installs, price, version, updated date and screenshots. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"path": "/google/play/app",
+		"credits": 5,
+		"params": [
+			{
+				"name": "app_id",
+				"displayName": "The app's package name, like com",
+				"description": "whatsapp, or its Google Play link.",
+				"required": true,
+				"example": "com.whatsapp"
+			},
+			{
+				"name": "country",
+				"displayName": "Two-letter country code, for example us",
+				"description": "Two-letter country code, for example us. Defaults to us.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "language",
+				"displayName": "Language code like en or en-US",
+				"description": "Language code like en or en-US. Defaults to en.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "google",
+		"resourceName": "Google",
+		"value": "googlePlayReviews",
+		"name": "Google Play Reviews",
+		"action": "Reviews of a Google Play app: rating, text, date, likes, app version and the developer's reply, plus a page_token for more",
+		"description": "Reviews of a Google Play app: rating, text, date, likes, app version and the developer's reply, plus a page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
+		"path": "/google/play/reviews",
+		"credits": 5,
+		"params": [
+			{
+				"name": "app_id",
+				"displayName": "The app's package name, like com",
+				"description": "whatsapp, or its Google Play link.",
+				"required": true,
+				"example": "com.whatsapp"
+			},
+			{
+				"name": "sort",
+				"displayName": "newest, rating or helpfulness",
+				"description": "newest, rating or helpfulness. Defaults to newest.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "num",
+				"displayName": "Reviews per page, 1 to 150",
+				"description": "Reviews per page, 1 to 150. Defaults to 40.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "rating",
+				"displayName": "Only reviews with this star rating, 1 to 5",
+				"description": "Only reviews with this star rating, 1 to 5.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "page_token",
+				"displayName": "The next_page_token from the previous page's response",
+				"description": "The next_page_token from the previous page's response.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "country",
+				"displayName": "Two-letter country code, for example us",
+				"description": "Two-letter country code, for example us. Defaults to us.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "language",
+				"displayName": "Language code like en or en-US",
+				"description": "Language code like en or en-US. Defaults to en.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "google",
+		"resourceName": "Google",
+		"value": "googlePlaySearch",
+		"name": "Google Play Search",
+		"action": "Google Play apps matching a search: app id, title, developer, icon, rating and price",
+		"description": "Google Play apps matching a search: app id, title, developer, icon, rating and price. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"path": "/google/play/search",
+		"credits": 5,
+		"params": [
+			{
+				"name": "query",
+				"displayName": "Search words, up to 200 characters",
+				"description": "",
+				"required": true,
+				"example": "notes"
+			},
+			{
+				"name": "num",
+				"displayName": "Apps to return, 1 to 50",
+				"description": "Apps to return, 1 to 50. Defaults to 20.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "price",
+				"displayName": "all, free or paid",
+				"description": "all, free or paid. Defaults to all.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "country",
+				"displayName": "Two-letter country code, for example us",
+				"description": "Two-letter country code, for example us. Defaults to us.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "language",
+				"displayName": "Language code like en or en-US",
+				"description": "Language code like en or en-US. Defaults to en.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "google",
+		"resourceName": "Google",
+		"value": "googleScholarAuthor",
+		"name": "Google Scholar Author",
+		"action": "A Google Scholar author profile: name, affiliation, interests, the citation table (citations, h-index, i10-index) and their articles with citation counts",
+		"description": "A Google Scholar author profile: name, affiliation, interests, the citation table (citations, h-index, i10-index) and their articles with citation counts. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
+		"path": "/google/scholar/author",
+		"credits": 5,
+		"params": [
+			{
+				"name": "author_id",
+				"displayName": "The author's Scholar id, like JicYPdAAAAAJ (the user= value in a profile link)",
+				"description": "",
+				"required": true,
+				"example": "JicYPdAAAAAJ"
+			},
+			{
+				"name": "results",
+				"displayName": "Articles per page, 1 to 100",
+				"description": "Articles per page, 1 to 100. Defaults to 20.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "page",
+				"displayName": "Page of articles, 0 to 50",
+				"description": "Page of articles, 0 to 50. Defaults to 0.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "sort",
+				"displayName": "title or pubdate",
+				"description": "title or pubdate. Leave out for most cited first.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "language",
+				"displayName": "Language code like en or en-US",
+				"description": "Language code like en or en-US. Defaults to en.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "google",
+		"resourceName": "Google",
 		"value": "googleTrendsExplorer",
 		"name": "Google Trends",
 		"action": "See how interest in a search term moved over the past year",
-		"description": "See how interest in a search term moved over the past year. Costs 5 credits per successful call. Values are relative on a 0 to 100 scale, where 100 is the term's own peak. They are not search counts. Very rare terms may have too little data to chart.",
+		"description": "See how interest in a search term moved over the past year. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Values are relative on a 0 to 100 scale, where 100 is the term's own peak. They are not search counts. Very rare terms may have too little data to chart.",
 		"path": "/google/trends",
 		"credits": 5,
 		"params": [
@@ -185,12 +955,38 @@ export const operations: GeneratedOperation[] = [
 		]
 	},
 	{
+		"resource": "google",
+		"resourceName": "Google",
+		"value": "googleTrendsAutocomplete",
+		"name": "Google Trends Autocomplete",
+		"action": "The topics Google Trends suggests for a search: each with its topic id, title and type",
+		"description": "The topics Google Trends suggests for a search: each with its topic id, title and type. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"path": "/google/trends/autocomplete",
+		"credits": 5,
+		"params": [
+			{
+				"name": "query",
+				"displayName": "Search words, up to 100 characters",
+				"description": "",
+				"required": true,
+				"example": "openai"
+			},
+			{
+				"name": "language",
+				"displayName": "Language code like en or en-US",
+				"description": "Language code like en or en-US. Defaults to en.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
 		"resource": "instagram",
 		"resourceName": "Instagram",
 		"value": "instagramHighlightViewer",
 		"name": "Instagram Highlights",
 		"action": "Browse a profile's Instagram highlights and the stories inside them",
-		"description": "Browse a profile's Instagram highlights and the stories inside them. Costs 5 credits per successful call. Photo and video links come from Instagram's own servers and may stop working after a while, so open them while you need them. A private account may show no highlights.",
+		"description": "Browse a profile's Instagram highlights and the stories inside them. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Photo and video links come from Instagram's own servers and may stop working after a while, so open them while you need them. A private account may show no highlights.",
 		"path": "/instagram/highlights",
 		"credits": 5,
 		"params": [
@@ -209,7 +1005,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "instagramProfileViewer",
 		"name": "Instagram Profile",
 		"action": "View the public stats, bio and links of an Instagram profile",
-		"description": "View the public stats, bio and links of an Instagram profile. Costs 5 credits per successful call. Only public information is returned. Private accounts show their public header only. Counts are a snapshot and can differ slightly from the app.",
+		"description": "View the public stats, bio and links of an Instagram profile. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Private accounts show their public header only. Counts are a snapshot and can differ slightly from the app.",
 		"path": "/instagram/profile",
 		"credits": 5,
 		"params": [
@@ -228,7 +1024,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "instagramUsernameChecker",
 		"name": "Instagram Username Availability",
 		"action": "See if an Instagram username is free, or who has it",
-		"description": "See if an Instagram username is free, or who has it. Costs 5 credits per successful call. Results come from public Instagram data at the time of the search. A name shown as available can still be blocked by Instagram at sign-up.",
+		"description": "See if an Instagram username is free, or who has it. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public Instagram data at the time of the search. A name shown as available can still be blocked by Instagram at sign-up.",
 		"path": "/instagram/username/check",
 		"credits": 5,
 		"params": [
@@ -247,7 +1043,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "domainAgeChecker",
 		"name": "Domain Age",
 		"action": "See when a domain was registered and how old it is",
-		"description": "See when a domain was registered and how old it is. Costs 1 credit per successful call. The date is when the domain was first registered, not when the website launched. Some registries do not publish creation dates, so a few domains return no result.",
+		"description": "See when a domain was registered and how old it is. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The date is when the domain was first registered, not when the website launched. Some registries do not publish creation dates, so a few domains return no result.",
 		"path": "/seo/domain-age",
 		"credits": 1,
 		"params": [
@@ -266,7 +1062,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "domainAuthorityChecker",
 		"name": "Domain Authority",
 		"action": "See a website's Moz Domain Authority, Page Authority and spam score",
-		"description": "See a website's Moz Domain Authority, Page Authority and spam score. Costs 1 credit per successful call. Domain Authority is a Moz score. It is a rough guide to link strength, not a Google ranking factor. Scores move as Moz updates its index, so compare sites on the same day. A new site with few links usually scores low even if its content is good.",
+		"description": "See a website's Moz Domain Authority, Page Authority and spam score. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Domain Authority is a Moz score. It is a rough guide to link strength, not a Google ranking factor. Scores move as Moz updates its index, so compare sites on the same day. A new site with few links usually scores low even if its content is good.",
 		"path": "/seo/domain-authority",
 		"credits": 1,
 		"params": [
@@ -285,7 +1081,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "emailVerifier",
 		"name": "Email Verification",
 		"action": "Check the format, mail servers and type of any email address",
-		"description": "Check the format, mail servers and type of any email address. Costs 1 credit per successful call. This checks the format and the domain's mail setup. It does not connect to the mailbox, so it cannot prove a specific inbox exists. Catch-all domains accept every address, so a valid result there is not a guarantee.",
+		"description": "Check the format, mail servers and type of any email address. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). This checks the format and the domain's mail setup. It does not connect to the mailbox, so it cannot prove a specific inbox exists. Catch-all domains accept every address, so a valid result there is not a guarantee.",
 		"path": "/email/verify",
 		"credits": 1,
 		"params": [
@@ -304,7 +1100,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "googleAutocomplete",
 		"name": "Google Autocomplete",
 		"action": "See the searches Google suggests as people type",
-		"description": "See the searches Google suggests as people type. Costs 1 credit per successful call. Suggestions are not search volumes. They show what is popular, not how many searches happen. Results can differ by country, language and time.",
+		"description": "See the searches Google suggests as people type. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Suggestions are not search volumes. They show what is popular, not how many searches happen. Results can differ by country, language and time.",
 		"path": "/google/autocomplete",
 		"credits": 1,
 		"params": [
@@ -323,7 +1119,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "websiteTrafficChecker",
 		"name": "Website Traffic",
 		"action": "Estimate a site's organic search traffic and ranking keywords",
-		"description": "Estimate a site's organic search traffic and ranking keywords. Costs 1 credit per successful call. These are estimates built from the keywords a site ranks for. They are not the site's own analytics. Brand-new sites and very small sites often show no data.",
+		"description": "Estimate a site's organic search traffic and ranking keywords. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). These are estimates built from the keywords a site ranks for. They are not the site's own analytics. Brand-new sites and very small sites often show no data.",
 		"path": "/seo/website-traffic",
 		"credits": 1,
 		"params": [
@@ -342,7 +1138,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "snapchatProfileViewer",
 		"name": "Snapchat Profile",
 		"action": "See a public Snapchat profile without an account",
-		"description": "See a public Snapchat profile without an account. Costs 5 credits per successful call. Only public profiles can be read. Private accounts show no data. Subscriber counts shown are the ones Snapchat publishes on the profile.",
+		"description": "See a public Snapchat profile without an account. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles can be read. Private accounts show no data. Subscriber counts shown are the ones Snapchat publishes on the profile.",
 		"path": "/snapchat/profile",
 		"credits": 5,
 		"params": [
@@ -361,7 +1157,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "tiktokEngagementRateCalculator",
 		"name": "TikTok Engagement Rate",
 		"action": "See an account's engagement rate from its recent videos",
-		"description": "See an account's engagement rate from its recent videos. Costs 5 credits per successful call. The rate uses only the latest 10 videos, so a recent viral or flop video moves it a lot. Very large accounts often have a low rate by followers but a high rate by views, so read both numbers. Only public data is used.",
+		"description": "See an account's engagement rate from its recent videos. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The rate uses only the latest 10 videos, so a recent viral or flop video moves it a lot. Very large accounts often have a low rate by followers but a high rate by views, so read both numbers. Only public data is used.",
 		"path": "/tiktok/engagement",
 		"credits": 5,
 		"params": [
@@ -380,7 +1176,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "tiktokProfileViewer",
 		"name": "TikTok Profile",
 		"action": "View the public stats, bio and link of a TikTok profile",
-		"description": "View the public stats, bio and link of a TikTok profile. Costs 5 credits per successful call. Only public information is returned. Counts are a snapshot and can differ slightly from the app.",
+		"description": "View the public stats, bio and link of a TikTok profile. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Counts are a snapshot and can differ slightly from the app.",
 		"path": "/tiktok/profile",
 		"credits": 5,
 		"params": [
@@ -399,7 +1195,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "tiktokTranscript",
 		"name": "TikTok Transcript",
 		"action": "Get the spoken words of any TikTok video as text",
-		"description": "Get the spoken words of any TikTok video as text. Costs 5 credits per successful call. A transcript exists only when TikTok has captions for the video. Videos with no speech or no captions return nothing. Auto-generated captions can contain mistakes. Photo posts and private videos have no transcript.",
+		"description": "Get the spoken words of any TikTok video as text. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when TikTok has captions for the video. Videos with no speech or no captions return nothing. Auto-generated captions can contain mistakes. Photo posts and private videos have no transcript.",
 		"path": "/tiktok/transcript",
 		"credits": 5,
 		"params": [
@@ -418,7 +1214,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "tiktokUsernameChecker",
 		"name": "TikTok Username Availability",
 		"action": "See if a TikTok username is free, or who has it",
-		"description": "See if a TikTok username is free, or who has it. Costs 5 credits per successful call. Results come from public TikTok data at the time of the search. A name shown as available can still be blocked by TikTok at sign-up.",
+		"description": "See if a TikTok username is free, or who has it. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public TikTok data at the time of the search. A name shown as available can still be blocked by TikTok at sign-up.",
 		"path": "/tiktok/username/check",
 		"credits": 5,
 		"params": [
@@ -437,7 +1233,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "walmartKeywordTool",
 		"name": "Walmart Autocomplete",
 		"action": "See the searches Walmart suggests as shoppers type",
-		"description": "See the searches Walmart suggests as shoppers type. Costs 1 credit per successful call. Suggestions show what is popular, not how many searches happen. Results can differ over time.",
+		"description": "See the searches Walmart suggests as shoppers type. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Suggestions show what is popular, not how many searches happen. Results can differ over time.",
 		"path": "/walmart/autocomplete",
 		"credits": 1,
 		"params": [
@@ -456,7 +1252,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "walmartProductSearch",
 		"name": "Walmart Product Search",
 		"action": "Search Walmart and compare products by price and rating",
-		"description": "Search Walmart and compare products by price and rating. Costs 1 credit per successful call. One page of results per search. Prices and stock change often, and some listings show a price range or no price. Walmart sometimes blocks a lookup. If you see an error, try again.",
+		"description": "Search Walmart and compare products by price and rating. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of results per search. Prices and stock change often, and some listings show a price range or no price. Walmart sometimes blocks a lookup. If you see an error, try again.",
 		"path": "/walmart/search",
 		"credits": 1,
 		"params": [
@@ -475,7 +1271,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "xVideoTranscript",
 		"name": "X Video Transcript",
 		"action": "Get the spoken words of any X video as text",
-		"description": "Get the spoken words of any X video as text. Costs 5 credits per successful call. A transcript exists only when X has captions for the video. Many videos have none. Auto-generated captions can contain mistakes. Posts without a video, and private accounts, have no transcript.",
+		"description": "Get the spoken words of any X video as text. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when X has captions for the video. Many videos have none. Auto-generated captions can contain mistakes. Posts without a video, and private accounts, have no transcript.",
 		"path": "/twitter/transcript",
 		"credits": 5,
 		"params": [
@@ -494,7 +1290,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "youtubeChannelViewer",
 		"name": "YouTube Channel",
 		"action": "See a channel's subscribers, views, video count and links",
-		"description": "See a channel's subscribers, views, video count and links. Costs 1 credit per successful call. Only public information is returned. Hidden subscriber counts show as unavailable. YouTube rounds large counts, so figures are close but not exact.",
+		"description": "See a channel's subscribers, views, video count and links. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Hidden subscriber counts show as unavailable. YouTube rounds large counts, so figures are close but not exact.",
 		"path": "/youtube/channel",
 		"credits": 1,
 		"params": [
@@ -513,7 +1309,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "youtubeBannerDownloader",
 		"name": "YouTube Channel Banner",
 		"action": "Get a channel's full-size banner and profile picture",
-		"description": "Get a channel's full-size banner and profile picture. Costs 1 credit per successful call. Channels without a banner show only the profile picture. Images belong to the channel owner. Use them only as the owner allows.",
+		"description": "Get a channel's full-size banner and profile picture. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Channels without a banner show only the profile picture. Images belong to the channel owner. Use them only as the owner allows.",
 		"path": "/youtube/channel/banner",
 		"credits": 1,
 		"params": [
@@ -532,7 +1328,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "youtubeChannelIdFinder",
 		"name": "YouTube Channel ID",
 		"action": "Turn a YouTube @handle into the channel ID",
-		"description": "Turn a YouTube @handle into the channel ID. Costs 1 credit per successful call. Needs a channel handle (starting with @) or a link that contains one. Channels that have no handle cannot be looked up this way.",
+		"description": "Turn a YouTube @handle into the channel ID. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Needs a channel handle (starting with @) or a link that contains one. Channels that have no handle cannot be looked up this way.",
 		"path": "/youtube/resolve",
 		"credits": 1,
 		"params": [
@@ -551,7 +1347,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "youtubeCommentExtractor",
 		"name": "YouTube Comments",
 		"action": "Read the top comments of any YouTube video with likes and replies",
-		"description": "Read the top comments of any YouTube video with likes and replies. Costs 1 credit per successful call. This page shows the first page of top comments, not every comment on the video. Videos with comments turned off return nothing.",
+		"description": "Read the top comments of any YouTube video with likes and replies. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). This page shows the first page of top comments, not every comment on the video. Videos with comments turned off return nothing.",
 		"path": "/youtube/comments",
 		"credits": 1,
 		"params": [
@@ -577,7 +1373,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "youtubeTagExtractor",
 		"name": "YouTube Tags",
 		"action": "See the tags and keywords any YouTube video uses",
-		"description": "See the tags and keywords any YouTube video uses. Costs 1 credit per successful call. Tags are only shown when the creator added them. Many videos have none. Tags are a small signal for YouTube search. Title, description and viewer behavior matter far more.",
+		"description": "See the tags and keywords any YouTube video uses. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Tags are only shown when the creator added them. Many videos have none. Tags are a small signal for YouTube search. Title, description and viewer behavior matter far more.",
 		"path": "/youtube/video",
 		"credits": 1,
 		"params": [
@@ -596,7 +1392,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "youtubeTranscript",
 		"name": "YouTube Transcript",
 		"action": "Convert any YouTube video to a transcript with timestamps",
-		"description": "Convert any YouTube video to a transcript with timestamps. Costs 1 credit per successful call. A transcript exists only when the video has captions, written by the creator or generated by YouTube. Private videos and videos with captions turned off return no transcript. Auto-generated captions can contain mistakes, especially with names and technical terms.",
+		"description": "Convert any YouTube video to a transcript with timestamps. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when the video has captions, written by the creator or generated by YouTube. Private videos and videos with captions turned off return no transcript. Auto-generated captions can contain mistakes, especially with names and technical terms.",
 		"path": "/youtube/transcript",
 		"credits": 1,
 		"params": [
