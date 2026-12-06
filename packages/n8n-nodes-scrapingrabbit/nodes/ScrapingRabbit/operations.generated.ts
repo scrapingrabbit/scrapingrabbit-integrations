@@ -1369,6 +1369,70 @@ export const operations: GeneratedOperation[] = [
 		]
 	},
 	{
+		"resource": "kwai",
+		"resourceName": "Kwai",
+		"value": "kwaiPost",
+		"name": "Kwai Post",
+		"action": "One Kwai post: caption, hashtags, date, views, likes, comments, shares, length, size, cover, video link and author",
+		"description": "One Kwai post: caption, hashtags, date, views, likes, comments, shares, length, size, cover, video link and author. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The video and cover links are Kwai CDN links: save the file if you need it, do not rely on the link staying valid. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"path": "/kwai/post",
+		"credits": 1,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "A Kwai post link like https://www.kwai.com/@<user>/video/<id>",
+				"description": "",
+				"required": true,
+				"example": "https://www.kwai.com/@dicademeikefacil/video/5201807681780046313"
+			}
+		]
+	},
+	{
+		"resource": "kwai",
+		"resourceName": "Kwai",
+		"value": "kwaiPosts",
+		"name": "Kwai Posts",
+		"action": "A Kwai account's posts, 20 per page, newest first, with caption, hashtags, date, views, likes, comments, shares, size, cover and video link",
+		"description": "A Kwai account's posts, 20 per page, newest first, with caption, hashtags, date, views, likes, comments, shares, size, cover and video link. Pinned post ids are listed separately, on the first page only. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A private account's posts are answered with an error and are not charged. The video and cover links are Kwai CDN links: save the file if you need it, do not rely on the link staying valid. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"path": "/kwai/posts",
+		"credits": 1,
+		"params": [
+			{
+				"name": "username",
+				"displayName": "A Kwai handle, 2 to 40 letters, digits, periods, underscores or hyphens (a leading @ is fine)",
+				"description": "",
+				"required": true,
+				"example": "dicademeikefacil"
+			},
+			{
+				"name": "cursor",
+				"displayName": "The next_cursor from the previous page's response",
+				"description": "The next_cursor from the previous page's response.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "kwai",
+		"resourceName": "Kwai",
+		"value": "kwaiProfile",
+		"name": "Kwai Profile",
+		"action": "A Kwai profile: name, bio, avatar, verification, whether it is private, and follower, following, like and post counts",
+		"description": "A Kwai profile: name, bio, avatar, verification, whether it is private, and follower, following, like and post counts. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A private account still returns its profile, with private set to true. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"path": "/kwai/profile",
+		"credits": 1,
+		"params": [
+			{
+				"name": "username",
+				"displayName": "A Kwai handle, 2 to 40 letters, digits, periods, underscores or hyphens (a leading @ is fine)",
+				"description": "",
+				"required": true,
+				"example": "dicademeikefacil"
+			}
+		]
+	},
+	{
 		"resource": "pinterest",
 		"resourceName": "Pinterest",
 		"value": "pinterestBoard",
