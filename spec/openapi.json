@@ -15433,6 +15433,241 @@
         }
       }
     },
+    "/snapchat/spotlight": {
+      "get": {
+        "operationId": "snapchatSpotlight",
+        "summary": "Snapchat Spotlight API",
+        "description": "One Snapchat Spotlight video: creator, description, upload date, views, likes, comments, shares, recommends, video and thumbnail links, sound and topics. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The description is Snapchat's own auto-generated summary of the video. The caption and transcript are null when the video has none. An id that does not exist returns 404. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+        "tags": [
+          "Snapchat"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "description": "A Spotlight link like https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<creator>/spotlight/<id>.",
+            "schema": {
+              "type": "string",
+              "maxLength": 2000,
+              "pattern": "^https:\\/\\/(www\\.)?snapchat\\.com\\/(@[A-Za-z0-9._-]{1,40}\\/)?spotlight\\/[A-Za-z0-9_-]{20,120}\\/?([?#]\\S*)?$"
+            },
+            "example": "https://www.snapchat.com/@djkhaled305/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYY3d6dXhramllAaI_6wdgAaI_aMP2AAAAAA"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                },
+                "example": {
+                  "success": true,
+                  "message": "OK",
+                  "data": {
+                    "id": "W7_EDlXWTBiXAEEniNoMPwAAYY3d6dXhramllAaI_6wdgAaI_aMP2AAAAAA",
+                    "url": "https://www.snapchat.com/@djkhaled305/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYY3d6dXhramllAaI_6wdgAaI_aMP2AAAAAA",
+                    "creator": {
+                      "username": "djkhaled305",
+                      "name": "DJ Khaled",
+                      "avatar": "https://cf-st.sc-cdn.net/aps/bolt/aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvQ2lTVUFMWnBQRHFRdFFyMTBzZW4yP2JvPUVnMGFBQm9BTWdFRVNBSlFHV0FCJnVjPTI1._RS0,640_FMjpeg",
+                      "badge": true
+                    },
+                    "caption": null,
+                    "description": "A close-up shot of DJ Khaled highlights his signature style, focusing on his gold chains and luxury watches. The camera pans across his acce...",
+                    "transcript": null,
+                    "uploaded_at": "2026-12-04T04:56:00.246Z",
+                    "thumbnail": "https://bolt-gcdn.sc-cdn.net/4/7lc0ODzIcYhZPoEVT1C9e.256.IRZXSOY",
+                    "video_url": "https://cf-st.sc-cdn.net/d/7lc0ODzIcYhZPoEVT1C9e.27.IRZXSOY",
+                    "transcript_url": null,
+                    "stats": {
+                      "views": 14010,
+                      "likes": 1541,
+                      "comments": 84,
+                      "shares": 115,
+                      "recommends": 82
+                    },
+                    "sound": {
+                      "title": "Original Sound",
+                      "artist": "djkhaled305"
+                    },
+                    "topics": [
+                      "DJ Khaled jewelry",
+                      "DJ Khaled style",
+                      "DJ Khaled fashion"
+                    ]
+                  },
+                  "meta": {
+                    "timestamp": "2026-12-06T21:42:45.670Z",
+                    "apiVersion": "1.0",
+                    "engine": "snapchat_spotlight"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/snapchat/spotlight/comments": {
+      "get": {
+        "operationId": "snapchatSpotlightComments",
+        "summary": "Snapchat Spotlight Comments API",
+        "description": "The comments Snapchat shows a logged-out visitor under a Spotlight video: the total, and the first page (about 20 to 25) with text, author, likes, replies and time. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only the first page is public: later pages are not available without the app, so has_more can be true while there is no way to read on. Author names are Snapchat display names. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+        "tags": [
+          "Snapchat"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "description": "A Spotlight link like https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<creator>/spotlight/<id>.",
+            "schema": {
+              "type": "string",
+              "maxLength": 2000,
+              "pattern": "^https:\\/\\/(www\\.)?snapchat\\.com\\/(@[A-Za-z0-9._-]{1,40}\\/)?spotlight\\/[A-Za-z0-9_-]{20,120}\\/?([?#]\\S*)?$"
+            },
+            "example": "https://www.snapchat.com/@djkhaled305/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYY3d6dXhramllAaI_6wdgAaI_aMP2AAAAAA"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                },
+                "example": {
+                  "success": true,
+                  "message": "OK",
+                  "data": {
+                    "id": "W7_EDlXWTBiXAEEniNoMPwAAYY3d6dXhramllAaI_6wdgAaI_aMP2AAAAAA",
+                    "total_comments": 84,
+                    "comments": [
+                      {
+                        "id": "13511600222035199800_10984895441844568405",
+                        "text": "🔥😍",
+                        "author": "Example Viewer 1",
+                        "likes": 0,
+                        "replies": 0,
+                        "posted_at": "2026-12-06T21:26:41.302Z"
+                      },
+                      {
+                        "id": "15238283541310227665_11535691836637105041",
+                        "text": "🔥🔥🔥🔥🙏",
+                        "author": "Example Viewer 2",
+                        "likes": 0,
+                        "replies": 0,
+                        "posted_at": "2026-12-06T15:16:41.911Z"
+                      },
+                      {
+                        "id": "3204854669289146184_11357112318479938293",
+                        "text": "🔥🔥🔥",
+                        "author": "Example Viewer 3",
+                        "likes": 0,
+                        "replies": 0,
+                        "posted_at": "2026-12-06T14:12:54.687Z"
+                      }
+                    ],
+                    "has_more": true,
+                    "note": "Snapchat shows logged-out visitors only the first page of comments; the rest open in the app."
+                  },
+                  "meta": {
+                    "timestamp": "2026-12-06T21:42:46.263Z",
+                    "apiVersion": "1.0",
+                    "engine": "snapchat_spotlight_comments"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
     "/account/credits": {
       "get": {
         "operationId": "accountCredits",
