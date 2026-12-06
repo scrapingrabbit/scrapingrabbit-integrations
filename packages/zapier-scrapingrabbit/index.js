@@ -1,6 +1,6 @@
 const authentication = require('./lib/authentication');
 const { addApiKey, handleErrors } = require('./lib/api');
-const { creates, searches } = require('./lib/operations');
+const { creates, searches } = require('./lib/actions');
 
 module.exports = {
   version: require('./package.json').version,

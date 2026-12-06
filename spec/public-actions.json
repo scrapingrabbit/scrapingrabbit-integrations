@@ -1,0 +1,149 @@
+{
+  "_comment": "The task-based actions the Zapier and Make apps expose (both built for public review). Labels, descriptions and help text here are user-facing: they must not name third-party sites or use the word scraping (Zapier 1.7, Make scraper-app rule). Each action routes to OpenAPI operations by the link's host (routeBy host), by a generic type dropdown (routeBy type), to one operation (routeBy direct), or to all listed operations (routeBy all). Paths, credits and samples come from openapi.json when each package's generator runs.",
+  "universalPathPattern": "^\\s*(https?:\\/\\/api\\.scrapingrabbit\\.com)?\\/*(v1(\\/+|$))?\\/*",
+  "unsupportedLinkMessage": "This link is not supported yet. The supported sites are listed at https://scrapingrabbit.com/docs.",
+  "actions": [
+    {
+      "key": "get_video_transcript",
+      "zapierKind": "create",
+      "makeType": "action",
+      "label": "Get Video Transcript",
+      "makeLabel": "Get a video transcript",
+      "noun": "Transcript",
+      "description": "Returns the spoken words of a public video as timed lines and as one joined text field. Works with links from several video platforms.",
+      "input": { "key": "video_url", "label": "Video Link", "help": "Link to a public video. The supported sites are listed at [scrapingrabbit.com/docs](https://scrapingrabbit.com/docs)." },
+      "routeBy": "host",
+      "routes": [
+        { "hosts": ["youtube.com", "youtu.be"], "operationId": "youtubeTranscript", "param": "url" },
+        { "hosts": ["tiktok.com"], "operationId": "tiktokTranscript", "param": "url" },
+        { "hosts": ["x.com", "twitter.com"], "operationId": "xVideoTranscript", "param": "url" }
+      ]
+    },
+    {
+      "key": "get_video_details",
+      "zapierKind": "create",
+      "makeType": "action",
+      "label": "Get Video Details",
+      "makeLabel": "Get a video",
+      "noun": "Video",
+      "description": "Returns the title, description, tags, channel and view counts of a public video by its link.",
+      "input": { "key": "video_url", "label": "Video Link", "help": "Link to a public video. The supported sites are listed at [scrapingrabbit.com/docs](https://scrapingrabbit.com/docs)." },
+      "routeBy": "host",
+      "routes": [
+        { "hosts": ["youtube.com", "youtu.be"], "operationId": "youtubeTagExtractor", "param": "url" }
+      ]
+    },
+    {
+      "key": "get_profile_details",
+      "zapierKind": "create",
+      "makeType": "action",
+      "label": "Get Profile Details",
+      "makeLabel": "Get a profile",
+      "noun": "Profile",
+      "description": "Returns the public details of a social profile or channel, such as name, bio and follower counts, by its link.",
+      "input": { "key": "profile_url", "label": "Profile Link", "help": "Link to a public profile or channel page. The supported sites are listed at [scrapingrabbit.com/docs](https://scrapingrabbit.com/docs)." },
+      "routeBy": "host",
+      "routes": [
+        { "hosts": ["youtube.com"], "operationId": "youtubeChannelViewer", "param": "channel_id" },
+        { "hosts": ["tiktok.com"], "operationId": "tiktokProfileViewer", "param": "username" },
+        { "hosts": ["instagram.com"], "operationId": "instagramProfileViewer", "param": "username" },
+        { "hosts": ["snapchat.com"], "operationId": "snapchatProfileViewer", "param": "username", "extract": "snapchat\\.com\\/(?:add\\/|@)?([A-Za-z0-9._-]+)" }
+      ]
+    },
+    {
+      "key": "get_reviews",
+      "zapierKind": "create",
+      "makeType": "search",
+      "label": "Get Reviews",
+      "makeLabel": "Search reviews",
+      "noun": "Review",
+      "description": "Returns the public user reviews of an app, with rating, title, text and date, by the app's store link.",
+      "input": { "key": "app_url", "label": "App Link", "help": "Link to the app's public store page. The supported stores are listed at [scrapingrabbit.com/docs](https://scrapingrabbit.com/docs)." },
+      "routeBy": "host",
+      "routes": [
+        { "hosts": ["apps.apple.com", "itunes.apple.com"], "operationId": "appStoreReviewsViewer", "param": "product_id", "listKey": "reviews" }
+      ]
+    },
+    {
+      "key": "find_search_results",
+      "zapierKind": "search",
+      "makeType": "search",
+      "label": "Find Search Results",
+      "makeLabel": "Search results",
+      "noun": "Result",
+      "description": "Returns public search results for a query: news articles, local businesses, apps or search suggestions.",
+      "input": { "key": "query", "label": "Query", "help": "What to search for, for example a topic, a company, or a business type and a place such as \"coffee in austin tx\"." },
+      "routeBy": "type",
+      "typeField": { "key": "result_type", "label": "Result Type", "help": "The kind of results to return." },
+      "routes": [
+        { "value": "news", "label": "News articles", "operationId": "googleNewsSearch", "param": "query" },
+        { "value": "local_businesses", "label": "Local businesses", "operationId": "googleMapsBusinessSearch", "param": "query" },
+        { "value": "apps", "label": "Apps", "operationId": "appStoreSearch", "param": "query" },
+        { "value": "suggestions", "label": "Search suggestions", "operationId": "googleAutocomplete", "param": "query" }
+      ]
+    },
+    {
+      "key": "find_social_profiles",
+      "zapierKind": "search",
+      "makeType": "action",
+      "label": "Find Social Profiles",
+      "makeLabel": "Check a username",
+      "noun": "Profile",
+      "description": "Returns, for one username, whether a public profile with that name exists on each supported social network, with basic profile details when it does.",
+      "input": { "key": "username", "label": "Username", "help": "A username, with or without the @." },
+      "routeBy": "all",
+      "routes": [
+        { "network": "tiktok", "operationId": "tiktokUsernameChecker", "param": "username" },
+        { "network": "instagram", "operationId": "instagramUsernameChecker", "param": "username" }
+      ]
+    },
+    {
+      "key": "get_domain_authority",
+      "zapierKind": "create",
+      "makeType": "action",
+      "label": "Get Domain Authority",
+      "makeLabel": "Get a domain authority report",
+      "noun": "Domain",
+      "description": "Returns authority, page rank and spam scores for a domain.",
+      "input": { "key": "domain", "label": "Domain", "help": "A domain such as example.com. Links are cleaned up for you." },
+      "routeBy": "direct",
+      "routes": [{ "operationId": "domainAuthorityChecker", "param": "domain" }]
+    },
+    {
+      "key": "get_website_traffic",
+      "zapierKind": "create",
+      "makeType": "action",
+      "label": "Get Website Traffic",
+      "makeLabel": "Get a website traffic estimate",
+      "noun": "Domain",
+      "description": "Returns the estimated monthly search traffic and number of ranking keywords for a website.",
+      "input": { "key": "domain", "label": "Domain", "help": "A domain such as example.com. Links are cleaned up for you." },
+      "routeBy": "direct",
+      "routes": [{ "operationId": "websiteTrafficChecker", "param": "domain" }]
+    },
+    {
+      "key": "get_domain_age",
+      "zapierKind": "create",
+      "makeType": "action",
+      "label": "Get Domain Age",
+      "makeLabel": "Get a domain age",
+      "noun": "Domain",
+      "description": "Returns when a domain was registered and how old it is.",
+      "input": { "key": "domain", "label": "Domain", "help": "A domain such as example.com. Links are cleaned up for you." },
+      "routeBy": "direct",
+      "routes": [{ "operationId": "domainAgeChecker", "param": "domain" }]
+    },
+    {
+      "key": "verify_email_address",
+      "zapierKind": "create",
+      "makeType": "action",
+      "label": "Verify Email Address",
+      "makeLabel": "Verify an email address",
+      "noun": "Email",
+      "description": "Returns whether an email address looks deliverable: syntax, domain mail servers, and disposable or role-based address checks.",
+      "input": { "key": "email", "label": "Email Address", "help": "One email address." },
+      "routeBy": "direct",
+      "routes": [{ "operationId": "emailVerifier", "param": "email" }]
+    }
+  ]
+}

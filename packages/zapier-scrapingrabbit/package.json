@@ -1,7 +1,7 @@
 {
   "name": "zapier-scrapingrabbit",
   "version": "1.0.0",
-  "description": "Zapier integration for the ScrapingRabbit web data API: YouTube, TikTok and X transcripts, social profile lookups, Google News and Maps, SEO and email checks.",
+  "description": "Zapier integration for the ScrapingRabbit public data API: video transcripts and details, profile details, reviews, search results, domain metrics and email checks.",
   "main": "index.js",
   "private": true,
   "scripts": {
