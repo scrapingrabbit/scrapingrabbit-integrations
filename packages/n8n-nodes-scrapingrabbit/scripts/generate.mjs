@@ -25,8 +25,13 @@ const camel = (text) =>
 		.trim()
 		.toLowerCase()
 		.replace(/[^a-z0-9]+([a-z0-9])/g, (_, c) => c.toUpperCase());
-const firstSentence = (text) => (text.match(/^[^.]*\./)?.[0] ?? text).replace(/\.$/, '').trim();
-const restAfterFirst = (text) => text.slice(text.indexOf('.') + 1).trim();
+// A sentence ends at a dot followed by whitespace or the end of the text, so dots inside "amazon.com" or "PL..." stay.
+const firstSentenceEnd = (text) => {
+	const match = /\.(?=\s|$)/.exec(text);
+	return match ? match.index : text.length;
+};
+const firstSentence = (text) => text.slice(0, firstSentenceEnd(text)).trim();
+const restAfterFirst = (text) => text.slice(firstSentenceEnd(text) + 1).trim();
 
 const operations = Object.entries(spec.paths)
 	.filter(([, item]) => item.get)

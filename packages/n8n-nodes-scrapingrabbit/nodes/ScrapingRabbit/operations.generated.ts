@@ -89,14 +89,14 @@ export const operations: GeneratedOperation[] = [
 			},
 			{
 				"name": "url",
-				"displayName": "An amazon",
+				"displayName": "An amazon.com product link with /dp/<ASIN> or /gp/product/<ASIN> in it",
 				"description": "An amazon.com product link with /dp/<ASIN> or /gp/product/<ASIN> in it.",
 				"required": false,
 				"example": ""
 			},
 			{
 				"name": "domain",
-				"displayName": "The Amazon site: com (amazon",
+				"displayName": "The Amazon site: com (amazon.com, the only one offers work on today)",
 				"description": "The Amazon site: com (amazon.com, the only one offers work on today). Defaults to com.",
 				"required": false,
 				"example": ""
@@ -122,8 +122,8 @@ export const operations: GeneratedOperation[] = [
 		"params": [
 			{
 				"name": "url",
-				"displayName": "An Amazon product link with /dp/<ASIN> or /gp/product/<ASIN> in it, on amazon",
-				"description": "com, .co.uk, .de, .fr, .it, .es, .nl, .se, .pl, .com.be, .com.tr, .ca, .com.mx, .com.br, .in, .co.jp, .com.au, .sg, .ae, .sa or .eg.",
+				"displayName": "An Amazon product link with /dp/<ASIN> or /gp/product/<ASIN> in it, on amazon.com, .co.uk, .de, .fr, .it, .es, .nl, .se, .pl, .com.be, .com.tr, .ca, .com.mx, .com.br, .in, .co.jp, .com.au, .sg, .ae, .sa or .eg",
+				"description": "",
 				"required": true,
 				"example": "https://www.amazon.com/dp/0735211299"
 			},
@@ -238,7 +238,7 @@ export const operations: GeneratedOperation[] = [
 			},
 			{
 				"name": "domain",
-				"displayName": "A domain name, like nike",
+				"displayName": "A domain name, like nike.com",
 				"description": "A domain name, like nike.com.",
 				"required": false,
 				"example": "nike.com"
@@ -297,8 +297,8 @@ export const operations: GeneratedOperation[] = [
 		"params": [
 			{
 				"name": "ticker",
-				"displayName": "The ticker with its exchange, like AAPL:NASDAQ, an index like",
-				"description": "DJI:INDEXDJX, or a pair like BTC-USD.",
+				"displayName": "The ticker with its exchange, like AAPL:NASDAQ, an index like .DJI:INDEXDJX, or a pair like BTC-USD",
+				"description": "",
 				"required": true,
 				"example": "AAPL:NASDAQ"
 			},
@@ -475,7 +475,7 @@ export const operations: GeneratedOperation[] = [
 			},
 			{
 				"name": "min_rating",
-				"displayName": "Lowest guest rating: 3",
+				"displayName": "Lowest guest rating: 3.5, 4 or 4.5",
 				"description": "Lowest guest rating: 3.5, 4 or 4.5.",
 				"required": false,
 				"example": ""
@@ -529,7 +529,7 @@ export const operations: GeneratedOperation[] = [
 			},
 			{
 				"name": "url",
-				"displayName": "A Google Maps place link that contains the place's data id (0x",
+				"displayName": "A Google Maps place link that contains the place's data id (0x...:0x...)",
 				"description": "A Google Maps place link that contains the place's data id (0x...:0x...).",
 				"required": false,
 				"example": ""
@@ -576,7 +576,7 @@ export const operations: GeneratedOperation[] = [
 			},
 			{
 				"name": "url",
-				"displayName": "A Google Maps place link that contains the place's data id (0x",
+				"displayName": "A Google Maps place link that contains the place's data id (0x...:0x...)",
 				"description": "A Google Maps place link that contains the place's data id (0x...:0x...).",
 				"required": false,
 				"example": ""
@@ -616,7 +616,7 @@ export const operations: GeneratedOperation[] = [
 			},
 			{
 				"name": "url",
-				"displayName": "A Google Maps place link that contains the place's data id (0x",
+				"displayName": "A Google Maps place link that contains the place's data id (0x...:0x...)",
 				"description": "A Google Maps place link that contains the place's data id (0x...:0x...).",
 				"required": false,
 				"example": ""
@@ -851,8 +851,8 @@ export const operations: GeneratedOperation[] = [
 		"params": [
 			{
 				"name": "app_id",
-				"displayName": "The app's package name, like com",
-				"description": "whatsapp, or its Google Play link.",
+				"displayName": "The app's package name, like com.whatsapp, or its Google Play link",
+				"description": "",
 				"required": true,
 				"example": "com.whatsapp"
 			},
@@ -884,8 +884,8 @@ export const operations: GeneratedOperation[] = [
 		"params": [
 			{
 				"name": "app_id",
-				"displayName": "The app's package name, like com",
-				"description": "whatsapp, or its Google Play link.",
+				"displayName": "The app's package name, like com.whatsapp, or its Google Play link",
+				"description": "",
 				"required": true,
 				"example": "com.whatsapp"
 			},
@@ -1350,8 +1350,8 @@ export const operations: GeneratedOperation[] = [
 		"params": [
 			{
 				"name": "url",
-				"displayName": "A walmart",
-				"description": "com product link (/ip/...) or the numeric product id.",
+				"displayName": "A walmart.com product link (/ip/...) or the numeric product id",
+				"description": "",
 				"required": true,
 				"example": "https://www.walmart.com/ip/15840257186"
 			}
@@ -1388,8 +1388,8 @@ export const operations: GeneratedOperation[] = [
 		"params": [
 			{
 				"name": "url",
-				"displayName": "A walmart",
-				"description": "com reviews link, like https://www.walmart.com/reviews/product/15840257186.",
+				"displayName": "A walmart.com reviews link, like https://www.walmart.com/reviews/product/15840257186",
+				"description": "",
 				"required": true,
 				"example": "https://www.walmart.com/reviews/product/15840257186"
 			}
@@ -1483,7 +1483,7 @@ export const operations: GeneratedOperation[] = [
 		"params": [
 			{
 				"name": "channel_id",
-				"displayName": "The channel's @handle or UC",
+				"displayName": "The channel's @handle or UC..",
 				"description": "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link.",
 				"required": false,
 				"example": "@mkbhd"
@@ -1509,7 +1509,7 @@ export const operations: GeneratedOperation[] = [
 		"params": [
 			{
 				"name": "channel_id",
-				"displayName": "The channel's @handle or UC",
+				"displayName": "The channel's @handle or UC..",
 				"description": "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link.",
 				"required": false,
 				"example": "@MrBeast"
@@ -1535,7 +1535,7 @@ export const operations: GeneratedOperation[] = [
 		"params": [
 			{
 				"name": "channel_id",
-				"displayName": "The channel's @handle or UC",
+				"displayName": "The channel's @handle or UC..",
 				"description": "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link.",
 				"required": false,
 				"example": "@MrBeast"
@@ -1568,7 +1568,7 @@ export const operations: GeneratedOperation[] = [
 		"params": [
 			{
 				"name": "channel_id",
-				"displayName": "The channel's @handle or UC",
+				"displayName": "The channel's @handle or UC..",
 				"description": "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link.",
 				"required": false,
 				"example": "@MrBeast"
@@ -1653,7 +1653,7 @@ export const operations: GeneratedOperation[] = [
 		"params": [
 			{
 				"name": "url",
-				"displayName": "A youtube",
+				"displayName": "A youtube.com/post/<id> link, or a channel's community link with ?lb=<id>",
 				"description": "A youtube.com/post/<id> link, or a channel's community link with ?lb=<id>.",
 				"required": false,
 				"example": "https://www.youtube.com/post/UgkxJp81dF9CtGKfI1syjQ0osOPpLPfJWaoC"
@@ -1679,8 +1679,8 @@ export const operations: GeneratedOperation[] = [
 		"params": [
 			{
 				"name": "url",
-				"displayName": "A YouTube video link (watch, youtu",
-				"description": "be, Shorts or embed) or its 11-character id.",
+				"displayName": "A YouTube video link (watch, youtu.be, Shorts or embed) or its 11-character id",
+				"description": "",
 				"required": true,
 				"example": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
 			}
@@ -1731,7 +1731,7 @@ export const operations: GeneratedOperation[] = [
 		"params": [
 			{
 				"name": "playlist_id",
-				"displayName": "A playlist id like PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI, or a youtube",
+				"displayName": "A playlist id like PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI, or a youtube.com link with list= in it",
 				"description": "A playlist id like PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI, or a youtube.com link with list= in it.",
 				"required": false,
 				"example": "PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI"
@@ -1889,8 +1889,8 @@ export const operations: GeneratedOperation[] = [
 		"params": [
 			{
 				"name": "url",
-				"displayName": "A YouTube video link (watch, youtu",
-				"description": "be, Shorts or embed) or its 11-character id.",
+				"displayName": "A YouTube video link (watch, youtu.be, Shorts or embed) or its 11-character id",
+				"description": "",
 				"required": true,
 				"example": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
 			}
@@ -1934,8 +1934,8 @@ export const operations: GeneratedOperation[] = [
 		"params": [
 			{
 				"name": "url",
-				"displayName": "A YouTube video link (watch, youtu",
-				"description": "be, Shorts or embed) or its 11-character id.",
+				"displayName": "A YouTube video link (watch, youtu.be, Shorts or embed) or its 11-character id",
+				"description": "",
 				"required": true,
 				"example": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
 			}
@@ -1953,8 +1953,8 @@ export const operations: GeneratedOperation[] = [
 		"params": [
 			{
 				"name": "url",
-				"displayName": "A YouTube video link (watch, youtu",
-				"description": "be, Shorts or embed) or its 11-character id.",
+				"displayName": "A YouTube video link (watch, youtu.be, Shorts or embed) or its 11-character id",
+				"description": "",
 				"required": true,
 				"example": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
 			}
