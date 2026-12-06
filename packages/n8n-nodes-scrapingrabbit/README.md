@@ -1,0 +1,42 @@
+# n8n-nodes-scrapingrabbit
+
+An [n8n](https://n8n.io) community node for the [ScrapingRabbit](https://scrapingrabbit.com) web data API. One node gets YouTube transcripts and comments, TikTok and Instagram profiles, X video transcripts, Amazon and Walmart products, Google Trends, Maps and News, App Store data, and SEO metrics (domain age, domain authority, website traffic, email checks) as JSON.
+
+The node is also marked `usableAsTool`, so AI Agent nodes can call it.
+
+## Install
+
+In n8n: **Settings > Community Nodes > Install**, enter `n8n-nodes-scrapingrabbit`, and accept the risk prompt. See n8n's [community nodes guide](https://docs.n8n.io/integrations/community-nodes/installation/).
+
+## Credentials
+
+1. Create a free key (100 credits, no card) at https://scrapingrabbit.com/dashboard/keys.
+2. In n8n, add a **ScrapingRabbit API** credential and paste the key. n8n checks it against `GET /v1/account/credits`, which costs nothing.
+
+The key is sent in the `x-api-key` header, never in the URL.
+
+## Operations
+
+Pick a **Resource** (YouTube, TikTok, Instagram, X (Twitter), Amazon, Walmart, Google, Apple App Store, Snapchat, SEO, Account) and an **Operation**. Each operation shows its credit cost. The node outputs the `data` field of the API response, so fields map straight into the next node.
+
+Errors from the API (bad key, out of credits, rate limit, nothing found) stop the node with the API's code and message, or pass through as an error item when **Continue On Fail** is on. Failed calls are not charged.
+
+## Keeping the operation list current
+
+The resources, operations and fields are generated from the API's OpenAPI file, not written by hand:
+
+```sh
+npm run generate   # reads ../../spec/openapi.json, or SCRAPINGRABBIT_SPEC=<path or URL>, or the live spec
+npm test           # builds, then checks every spec path is one operation with the right fields
+npm run lint
+```
+
+Optional live check (free, uses the balance endpoint only): `SCRAPINGRABBIT_API_KEY=... npm run smoke`.
+
+## Compatibility
+
+Built with `@n8n/node-cli` 1.4.3 against n8n API version 1. No runtime dependencies.
+
+## License
+
+MIT
