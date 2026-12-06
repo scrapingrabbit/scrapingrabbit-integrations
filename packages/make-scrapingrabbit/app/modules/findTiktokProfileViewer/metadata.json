@@ -1,0 +1,9 @@
+{
+	"name": "findTiktokProfileViewer",
+	"label": "Find TikTok Profile",
+	"description": "View the public stats, bio and link of a TikTok profile",
+	"type": "action",
+	"connection": "scrapingrabbit",
+	"path": "/tiktok/profile",
+	"credits": 5
+}

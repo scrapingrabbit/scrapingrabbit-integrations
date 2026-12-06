@@ -1,0 +1,9 @@
+{
+	"name": "getYoutubeTagExtractor",
+	"label": "Get YouTube Tags",
+	"description": "See the tags and keywords any YouTube video uses",
+	"type": "action",
+	"connection": "scrapingrabbit",
+	"path": "/youtube/video",
+	"credits": 1
+}

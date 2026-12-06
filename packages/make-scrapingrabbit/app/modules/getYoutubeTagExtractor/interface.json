@@ -1,0 +1,112 @@
+[
+	{
+		"name": "video_id",
+		"label": "Video id",
+		"type": "text"
+	},
+	{
+		"name": "title",
+		"label": "Title",
+		"type": "text"
+	},
+	{
+		"name": "description",
+		"label": "Description",
+		"type": "text"
+	},
+	{
+		"name": "channel",
+		"label": "Channel",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "id",
+				"label": "Id",
+				"type": "text"
+			},
+			{
+				"name": "name",
+				"label": "Name",
+				"type": "text"
+			},
+			{
+				"name": "subscribers",
+				"label": "Subscribers",
+				"type": "text"
+			},
+			{
+				"name": "thumbnail",
+				"label": "Thumbnail",
+				"type": "text"
+			}
+		]
+	},
+	{
+		"name": "views",
+		"label": "Views",
+		"type": "text"
+	},
+	{
+		"name": "likes",
+		"label": "Likes",
+		"type": "text"
+	},
+	{
+		"name": "upload_date",
+		"label": "Upload date",
+		"type": "text"
+	},
+	{
+		"name": "duration",
+		"label": "Duration",
+		"type": "number"
+	},
+	{
+		"name": "duration_formatted",
+		"label": "Duration formatted",
+		"type": "text"
+	},
+	{
+		"name": "thumbnails",
+		"label": "Thumbnails",
+		"type": "array",
+		"spec": {
+			"type": "collection",
+			"spec": [
+				{
+					"name": "url",
+					"label": "Url",
+					"type": "text"
+				},
+				{
+					"name": "width",
+					"label": "Width",
+					"type": "number"
+				},
+				{
+					"name": "height",
+					"label": "Height",
+					"type": "number"
+				}
+			]
+		}
+	},
+	{
+		"name": "is_live",
+		"label": "Is live",
+		"type": "boolean"
+	},
+	{
+		"name": "is_private",
+		"label": "Is private",
+		"type": "boolean"
+	},
+	{
+		"name": "keywords",
+		"label": "Keywords",
+		"type": "array",
+		"spec": {
+			"type": "text"
+		}
+	}
+]

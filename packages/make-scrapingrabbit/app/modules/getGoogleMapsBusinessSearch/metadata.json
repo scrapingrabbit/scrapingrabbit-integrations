@@ -1,0 +1,9 @@
+{
+	"name": "getGoogleMapsBusinessSearch",
+	"label": "Get Google Maps Search",
+	"description": "Find local businesses with their ratings, phone numbers and websites",
+	"type": "action",
+	"connection": "scrapingrabbit",
+	"path": "/google/maps",
+	"credits": 5
+}

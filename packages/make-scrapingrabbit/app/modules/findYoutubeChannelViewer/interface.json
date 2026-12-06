@@ -1,0 +1,235 @@
+[
+	{
+		"name": "about",
+		"label": "About",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "description",
+				"label": "Description",
+				"type": "text"
+			},
+			{
+				"name": "subscribers",
+				"label": "Subscribers",
+				"type": "number"
+			},
+			{
+				"name": "videos",
+				"label": "Videos",
+				"type": "number"
+			},
+			{
+				"name": "views",
+				"label": "Views",
+				"type": "number"
+			},
+			{
+				"name": "joined_date_text",
+				"label": "Joined date text",
+				"type": "text"
+			},
+			{
+				"name": "joined_date",
+				"label": "Joined date",
+				"type": "text"
+			},
+			{
+				"name": "links",
+				"label": "Links",
+				"type": "array",
+				"spec": {
+					"type": "collection",
+					"spec": [
+						{
+							"name": "title",
+							"label": "Title",
+							"type": "text"
+						},
+						{
+							"name": "link",
+							"label": "Link",
+							"type": "text"
+						}
+					]
+				}
+			}
+		]
+	},
+	{
+		"name": "channel",
+		"label": "Channel",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "handle",
+				"label": "Handle",
+				"type": "text"
+			},
+			{
+				"name": "id",
+				"label": "Id",
+				"type": "text"
+			},
+			{
+				"name": "title",
+				"label": "Title",
+				"type": "text"
+			},
+			{
+				"name": "subscribers",
+				"label": "Subscribers",
+				"type": "number"
+			},
+			{
+				"name": "videos",
+				"label": "Videos",
+				"type": "number"
+			},
+			{
+				"name": "description",
+				"label": "Description",
+				"type": "text"
+			},
+			{
+				"name": "keywords",
+				"label": "Keywords",
+				"type": "text"
+			},
+			{
+				"name": "available_countries",
+				"label": "Available countries",
+				"type": "array",
+				"spec": {
+					"type": "text"
+				}
+			},
+			{
+				"name": "tags",
+				"label": "Tags",
+				"type": "array",
+				"spec": {
+					"type": "text"
+				}
+			},
+			{
+				"name": "is_family_safe",
+				"label": "Is family safe",
+				"type": "boolean"
+			},
+			{
+				"name": "avatar",
+				"label": "Avatar",
+				"type": "text"
+			},
+			{
+				"name": "banner",
+				"label": "Banner",
+				"type": "text"
+			},
+			{
+				"name": "banner_original",
+				"label": "Banner original",
+				"type": "text"
+			},
+			{
+				"name": "banner_sizes",
+				"label": "Banner sizes",
+				"type": "array",
+				"spec": {
+					"type": "collection",
+					"spec": [
+						{
+							"name": "url",
+							"label": "Url",
+							"type": "text"
+						},
+						{
+							"name": "width",
+							"label": "Width",
+							"type": "number"
+						},
+						{
+							"name": "height",
+							"label": "Height",
+							"type": "number"
+						}
+					]
+				}
+			}
+		]
+	},
+	{
+		"name": "videos_sections",
+		"label": "Videos sections",
+		"type": "array",
+		"spec": {
+			"type": "collection",
+			"spec": [
+				{
+					"name": "section_title",
+					"label": "Section title",
+					"type": "text"
+				},
+				{
+					"name": "videos",
+					"label": "Videos",
+					"type": "array",
+					"spec": {
+						"type": "collection",
+						"spec": [
+							{
+								"name": "position",
+								"label": "Position",
+								"type": "number"
+							},
+							{
+								"name": "id",
+								"label": "Id",
+								"type": "text"
+							},
+							{
+								"name": "title",
+								"label": "Title",
+								"type": "text"
+							},
+							{
+								"name": "link",
+								"label": "Link",
+								"type": "text"
+							},
+							{
+								"name": "views",
+								"label": "Views",
+								"type": "number"
+							},
+							{
+								"name": "length",
+								"label": "Length",
+								"type": "text"
+							},
+							{
+								"name": "published_time",
+								"label": "Published time",
+								"type": "text"
+							},
+							{
+								"name": "badges",
+								"label": "Badges",
+								"type": "array",
+								"spec": {
+									"type": "text"
+								}
+							},
+							{
+								"name": "thumbnail",
+								"label": "Thumbnail",
+								"type": "text"
+							}
+						]
+					}
+				}
+			]
+		}
+	}
+]

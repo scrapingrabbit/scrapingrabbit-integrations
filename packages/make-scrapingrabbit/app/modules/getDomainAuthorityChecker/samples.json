@@ -1,0 +1,22 @@
+{
+	"input_url": "https://example.com",
+	"domain_name": "example.com",
+	"metrics": {
+		"page_rank": 9.09,
+		"moz_domain_authority": 93,
+		"moz_page_authority": 86,
+		"moz_spam_score": 47,
+		"moz_link_propensity": 0,
+		"moz_pages_to_subdomain": 111920777,
+		"moz_nofollow_pages_to_subdomain": 6628656,
+		"moz_redirect_pages_to_subdomain": 8616626,
+		"moz_external_pages_to_subdomain": 111920777,
+		"moz_external_nofollow_pages_to_subdomain": 6628656,
+		"moz_external_redirect_pages_to_subdomain": 8616626,
+		"moz_deleted_pages_to_subdomain": 47488011,
+		"moz_root_domains_to_subdomain": 575382,
+		"moz_deleted_root_domains_to_subdomain": 139955,
+		"moz_nofollow_root_domains_to_subdomain": 64620,
+		"moz_da_history_values": "92|92|92|93|93|93|93|92|92|92|93|92|92|92|93|92|92|92|92|92|92|92|92|92|92|92|92|92|92|92|92|92|92|92|92|92|92|92|92|92|92|92|92|92|92|92|92..."
+	}
+}

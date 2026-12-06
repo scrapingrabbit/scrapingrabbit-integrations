@@ -1,0 +1,9 @@
+[
+	{
+		"name": "url",
+		"type": "text",
+		"label": "YouTube video link",
+		"help": "YouTube video link. Works with watch, youtu.be, Shorts and embed links, or a bare video ID.",
+		"required": true
+	}
+]

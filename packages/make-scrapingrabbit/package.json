@@ -1,0 +1,13 @@
+{
+  "name": "make-scrapingrabbit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Make (Integromat) custom app definitions for the ScrapingRabbit web data API, generated from the OpenAPI spec.",
+  "license": "MIT",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "test": "node --test test/*.test.mjs",
+    "smoke": "node test/live-smoke.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

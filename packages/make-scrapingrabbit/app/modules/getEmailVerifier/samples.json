@@ -1,0 +1,29 @@
+{
+	"success": true,
+	"email": "hello@example.com",
+	"isValid": true,
+	"validSyntax": true,
+	"hasMxRecords": true,
+	"isDisposable": false,
+	"isRoleAccount": false,
+	"isFreeProvider": false,
+	"reachability": "unknown",
+	"username": "hello",
+	"domain": "example.com",
+	"normalizedEmail": "hello@example.com",
+	"mxRecords": [
+		"."
+	],
+	"smtpCanConnect": false,
+	"smtpIsDeliverable": false,
+	"smtpIsCatchAll": false,
+	"smtpHasFullInbox": false,
+	"smtpIsDisabled": false,
+	"gravatarUrl": null,
+	"hasGravatar": false,
+	"haveIBeenPwned": null,
+	"apiSource": "hybrid",
+	"api1Success": true,
+	"api2Success": true,
+	"validationDurationMs": 49
+}

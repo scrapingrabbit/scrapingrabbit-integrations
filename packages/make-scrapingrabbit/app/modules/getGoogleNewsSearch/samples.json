@@ -1,0 +1,29 @@
+{
+	"feed_title": "\"openai\" - Google News",
+	"news_results": [
+		{
+			"rank": 1,
+			"title": "OpenAI countersues Apple for stealing trade secrets",
+			"link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQa0FibW0xZFFBUlJ2MGJkd0NEcWZtRzkzUkdWcFl1VnlRN2dRMkpjWHpKVXlIekttSno1b1RMeWxJN2dtU0ZlS085Y1ZqTkpfM2Jaci13RUdMNFVPOWtqRldaazVrX25mMExUSkU0SmJRcHJsdnZxMWJXU05MNXFzc211YzlXNzMwRTVUM1k1MW5RQTdHbnRpU1p6Y2hQMFE0UnVBSk45eHg",
+			"source": "Reuters",
+			"source_link": "https://www.reuters.com",
+			"date": "2026-11-27T23:00:08.000Z"
+		},
+		{
+			"rank": 2,
+			"title": "A Stanford physicist drops an AI-assisted theory that has scientists at odds",
+			"link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQakRON240eHBoQ2hUUjc3S1M2V2tZZmJDeEFlYjVQcWFaQVIyWktSM090UTRLY1pMMGNseEVwVF9pUldCSTVWaWFLUm9BOGROM1YycGpldG91SGNYVElOa1ctd3NuX0JEbGM4aUJCY3huREdrNFBXM0liQ1RIVmFyQzZoaGV6OW1TZXNsbkRLQkp1d01lZmMwUlQ3VXZmZHcwMTFjRWtEbw",
+			"source": "Business Insider",
+			"source_link": "https://www.businessinsider.com",
+			"date": "2026-11-26T23:50:00.000Z"
+		},
+		{
+			"rank": 3,
+			"title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
+			"link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOaUdETW1TNzZiLWl5Z2lOUkhpRmtFMGNxY2dRVV9URkpQX3RVRGpVZGk5Q055WEY4elV1X2VHWlVCYzZTQUMydEk4YThidXZUOUh4dlBZVmpfZ21jaTZIeVRQaEFmdFN5MDNkNDhhYU5qdTJEN3ZQeGRXNG5NS215c3hxa2hFbEFjWW1DVE93UXFkdw",
+			"source": "OpenAI",
+			"source_link": "https://openai.com",
+			"date": "2026-11-24T21:03:41.000Z"
+		}
+	]
+}

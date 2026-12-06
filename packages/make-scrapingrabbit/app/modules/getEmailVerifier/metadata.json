@@ -1,0 +1,9 @@
+{
+	"name": "getEmailVerifier",
+	"label": "Get Email Verification",
+	"description": "Check the format, mail servers and type of any email address",
+	"type": "action",
+	"connection": "scrapingrabbit",
+	"path": "/email/verify",
+	"credits": 1
+}

@@ -1,0 +1,9 @@
+{
+	"name": "getDomainAuthorityChecker",
+	"label": "Get Domain Authority",
+	"description": "See a website's Moz Domain Authority, Page Authority and spam score",
+	"type": "search",
+	"connection": "scrapingrabbit",
+	"path": "/seo/domain-authority",
+	"credits": 1
+}

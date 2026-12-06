@@ -1,0 +1,93 @@
+{
+	"query": "coffee in austin tx",
+	"page": 1,
+	"local_results": [
+		{
+			"position": 1,
+			"title": "Epoch Coffee",
+			"place_id": "ChIJG-gJw2vKRIYROWi2uwOp8QE",
+			"data_id": "0x8644ca6bc309e81b:0x1f1a903bbb66839",
+			"rating": 4.5,
+			"reviews": 2547,
+			"type": "Coffee shop",
+			"types": [
+				"Coffee shop"
+			],
+			"address": "221 W N Loop Blvd, Austin, TX 78751",
+			"neighborhood": "North Loop",
+			"gps_coordinates": {
+				"latitude": 30.318603699999997,
+				"longitude": -97.72454019999999
+			},
+			"phone": "(512) 454-3762",
+			"website": "http://www.epochcoffee.com/",
+			"open_state": "Open 24 hours",
+			"operating_hours": {
+				"saturday": "Open 24 hours",
+				"sunday": "Open 24 hours",
+				"monday": "12 AM–11:30 PM",
+				"tuesday": "Open 24 hours",
+				"wednesday": "Open 24 hours",
+				"thursday": "Open 24 hours",
+				"friday": "Open 24 hours"
+			},
+			"thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLdFa8uBNbWUQcBqMmG0L0TAZAjwOP6Kv51x4t1lUa0NhEpAxOhuA_B4KGro2RLzv7xbMRUuVCGq7A6TpMDSGQwQXi7Sviz0tmlK8DfqqmFECX0NxZP3ACXLVaO4ym-g8zhpZxsY=w374-h280-k-no",
+			"reviews_link": "https://search.google.com/local/reviews",
+			"place_link": "https://www.google.com/maps/place/"
+		},
+		{
+			"position": 2,
+			"title": "Cielito Lindo Cafe",
+			"place_id": "ChIJoc-uNwC1RIYRa-M22GaGstc",
+			"data_id": "0x8644b50037aecfa1:0xd7b28666d836e36b",
+			"rating": 4.8,
+			"reviews": 64,
+			"type": "Coffee shop",
+			"types": [
+				"Coffee shop"
+			],
+			"address": "411 Brazos St APT 101, Austin, TX 78701",
+			"neighborhood": "Downtown Austin",
+			"gps_coordinates": {
+				"latitude": 30.266410999999998,
+				"longitude": -97.74162779999999
+			},
+			"thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLc5T5sEKwgxBxmLF5T7IfnYQnja0HB6uSqdELh6ecxodTr7P06C5OYFBeHY2gZgGnxdJDyBqM_nEwX4xbBg5M0NxVbHrrWzVzKaVuDMxHyKvq3lFJdLIORjWIGvjQjXca9PXLzA8xR4NOR5=w374-h488-k-no",
+			"reviews_link": "https://search.google.com/local/reviews",
+			"place_link": "https://www.google.com/maps/place/"
+		},
+		{
+			"position": 3,
+			"title": "Flora Coffee & Culture",
+			"place_id": "ChIJK_G24QHrRIYRFsqJnuQaKv0",
+			"data_id": "0x8644eb01e1b6f12b:0xfd2a1ae49e89ca16",
+			"rating": 4.9,
+			"reviews": 421,
+			"type": "Coffee shop",
+			"types": [
+				"Coffee shop"
+			],
+			"address": "3300 W Anderson Ln. Ste 300, Austin, TX 78757",
+			"neighborhood": "North Shoal Creek",
+			"gps_coordinates": {
+				"latitude": 30.362347,
+				"longitude": -97.7421123
+			},
+			"website": "http://floracoffee.co/",
+			"open_state": "Closed · Opens 7 AM",
+			"operating_hours": {
+				"saturday": "7 AM–3 PM",
+				"sunday": "8:30 AM–3 PM",
+				"monday": "7 AM–3 PM",
+				"tuesday": "7 AM–3 PM",
+				"wednesday": "7 AM–3 PM",
+				"thursday": "7 AM–3 PM",
+				"friday": "7 AM–3 PM"
+			},
+			"thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLcZds-7LvDW0qwNe_mPiYxakhWqWh8kRtZZTh8vV45buG1XH1ItwhPlyTxkxGQvxyxgNZEdvDpBtHHstqzeQW127dC55DFOL2EVF_Xc34dAKxrL26W7zO49nvkXTZbsW0zUIzi08Cakk1Q=w374-h498-k-no",
+			"reviews_link": "https://search.google.com/local/reviews",
+			"place_link": "https://www.google.com/maps/place/"
+		}
+	],
+	"has_more": true
+}

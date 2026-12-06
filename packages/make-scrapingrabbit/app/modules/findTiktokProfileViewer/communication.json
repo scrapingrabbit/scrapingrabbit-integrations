@@ -1,0 +1,10 @@
+{
+	"url": "/tiktok/profile",
+	"method": "GET",
+	"qs": {
+		"username": "{{parameters.username}}"
+	},
+	"response": {
+		"output": "{{body.data}}"
+	}
+}

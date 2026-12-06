@@ -1,0 +1,9 @@
+[
+	{
+		"name": "username",
+		"type": "text",
+		"label": "Snapchat username",
+		"help": "Snapchat username. Enter a username, with or without the @.",
+		"required": true
+	}
+]

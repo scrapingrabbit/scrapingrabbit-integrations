@@ -1,0 +1,9 @@
+[
+	{
+		"name": "query",
+		"type": "text",
+		"label": "Topic or company",
+		"help": "Topic or company. Type a topic, a company or a person.",
+		"required": true
+	}
+]

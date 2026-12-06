@@ -1,0 +1,10 @@
+[
+	{
+		"name": "apiKey",
+		"label": "API Key",
+		"type": "password",
+		"required": true,
+		"editable": true,
+		"help": "Your ScrapingRabbit API key (starts with sr_live_). Create a free one at https://scrapingrabbit.com/dashboard/keys."
+	}
+]

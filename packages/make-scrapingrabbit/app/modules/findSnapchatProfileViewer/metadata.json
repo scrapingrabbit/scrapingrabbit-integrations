@@ -1,0 +1,9 @@
+{
+	"name": "findSnapchatProfileViewer",
+	"label": "Find Snapchat Profile",
+	"description": "See a public Snapchat profile without an account",
+	"type": "action",
+	"connection": "scrapingrabbit",
+	"path": "/snapchat/profile",
+	"credits": 5
+}

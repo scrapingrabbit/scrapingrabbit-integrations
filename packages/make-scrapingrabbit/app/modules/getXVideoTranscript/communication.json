@@ -1,0 +1,10 @@
+{
+	"url": "/twitter/transcript",
+	"method": "GET",
+	"qs": {
+		"url": "{{parameters.url}}"
+	},
+	"response": {
+		"output": "{{body.data}}"
+	}
+}

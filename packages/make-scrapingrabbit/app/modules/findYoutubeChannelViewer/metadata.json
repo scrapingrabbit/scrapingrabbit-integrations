@@ -1,0 +1,9 @@
+{
+	"name": "findYoutubeChannelViewer",
+	"label": "Find YouTube Channel",
+	"description": "See a channel's subscribers, views, video count and links",
+	"type": "action",
+	"connection": "scrapingrabbit",
+	"path": "/youtube/channel",
+	"credits": 1
+}

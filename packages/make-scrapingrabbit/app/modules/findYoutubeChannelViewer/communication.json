@@ -1,0 +1,10 @@
+{
+	"url": "/youtube/channel",
+	"method": "GET",
+	"qs": {
+		"channel_id": "{{parameters.channel_id}}"
+	},
+	"response": {
+		"output": "{{body.data}}"
+	}
+}

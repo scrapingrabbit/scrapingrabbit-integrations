@@ -1,0 +1,17 @@
+{
+	"baseUrl": "https://api.scrapingrabbit.com/v1",
+	"headers": {
+		"x-api-key": "{{connection.apiKey}}",
+		"accept": "application/json"
+	},
+	"response": {
+		"error": {
+			"message": "[{{statusCode}}] {{ifempty(body.code, \"ERROR\")}}: {{ifempty(body.message, \"ScrapingRabbit request failed\")}}"
+		}
+	},
+	"log": {
+		"sanitize": [
+			"request.headers.x-api-key"
+		]
+	}
+}

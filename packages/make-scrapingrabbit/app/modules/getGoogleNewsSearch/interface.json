@@ -1,0 +1,47 @@
+[
+	{
+		"name": "feed_title",
+		"label": "Feed title",
+		"type": "text"
+	},
+	{
+		"name": "news_results",
+		"label": "News results",
+		"type": "array",
+		"spec": {
+			"type": "collection",
+			"spec": [
+				{
+					"name": "rank",
+					"label": "Rank",
+					"type": "number"
+				},
+				{
+					"name": "title",
+					"label": "Title",
+					"type": "text"
+				},
+				{
+					"name": "link",
+					"label": "Link",
+					"type": "text"
+				},
+				{
+					"name": "source",
+					"label": "Source",
+					"type": "text"
+				},
+				{
+					"name": "source_link",
+					"label": "Source link",
+					"type": "text"
+				},
+				{
+					"name": "date",
+					"label": "Date",
+					"type": "text"
+				}
+			]
+		}
+	}
+]

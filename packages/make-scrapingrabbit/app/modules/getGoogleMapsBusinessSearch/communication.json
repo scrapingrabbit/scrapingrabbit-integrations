@@ -1,0 +1,10 @@
+{
+	"url": "/google/maps",
+	"method": "GET",
+	"qs": {
+		"query": "{{parameters.query}}"
+	},
+	"response": {
+		"output": "{{body.data}}"
+	}
+}

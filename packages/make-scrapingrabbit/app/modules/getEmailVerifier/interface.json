@@ -1,0 +1,130 @@
+[
+	{
+		"name": "success",
+		"label": "Success",
+		"type": "boolean"
+	},
+	{
+		"name": "email",
+		"label": "Email",
+		"type": "text"
+	},
+	{
+		"name": "isValid",
+		"label": "Is Valid",
+		"type": "boolean"
+	},
+	{
+		"name": "validSyntax",
+		"label": "Valid Syntax",
+		"type": "boolean"
+	},
+	{
+		"name": "hasMxRecords",
+		"label": "Has Mx Records",
+		"type": "boolean"
+	},
+	{
+		"name": "isDisposable",
+		"label": "Is Disposable",
+		"type": "boolean"
+	},
+	{
+		"name": "isRoleAccount",
+		"label": "Is Role Account",
+		"type": "boolean"
+	},
+	{
+		"name": "isFreeProvider",
+		"label": "Is Free Provider",
+		"type": "boolean"
+	},
+	{
+		"name": "reachability",
+		"label": "Reachability",
+		"type": "text"
+	},
+	{
+		"name": "username",
+		"label": "Username",
+		"type": "text"
+	},
+	{
+		"name": "domain",
+		"label": "Domain",
+		"type": "text"
+	},
+	{
+		"name": "normalizedEmail",
+		"label": "Normalized Email",
+		"type": "text"
+	},
+	{
+		"name": "mxRecords",
+		"label": "Mx Records",
+		"type": "array",
+		"spec": {
+			"type": "text"
+		}
+	},
+	{
+		"name": "smtpCanConnect",
+		"label": "Smtp Can Connect",
+		"type": "boolean"
+	},
+	{
+		"name": "smtpIsDeliverable",
+		"label": "Smtp Is Deliverable",
+		"type": "boolean"
+	},
+	{
+		"name": "smtpIsCatchAll",
+		"label": "Smtp Is Catch All",
+		"type": "boolean"
+	},
+	{
+		"name": "smtpHasFullInbox",
+		"label": "Smtp Has Full Inbox",
+		"type": "boolean"
+	},
+	{
+		"name": "smtpIsDisabled",
+		"label": "Smtp Is Disabled",
+		"type": "boolean"
+	},
+	{
+		"name": "gravatarUrl",
+		"label": "Gravatar Url",
+		"type": "text"
+	},
+	{
+		"name": "hasGravatar",
+		"label": "Has Gravatar",
+		"type": "boolean"
+	},
+	{
+		"name": "haveIBeenPwned",
+		"label": "Have IBeen Pwned",
+		"type": "text"
+	},
+	{
+		"name": "apiSource",
+		"label": "Api Source",
+		"type": "text"
+	},
+	{
+		"name": "api1Success",
+		"label": "Api1 Success",
+		"type": "boolean"
+	},
+	{
+		"name": "api2Success",
+		"label": "Api2 Success",
+		"type": "boolean"
+	},
+	{
+		"name": "validationDurationMs",
+		"label": "Validation Duration Ms",
+		"type": "number"
+	}
+]

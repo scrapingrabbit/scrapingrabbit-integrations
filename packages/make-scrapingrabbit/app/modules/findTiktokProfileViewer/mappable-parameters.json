@@ -1,0 +1,9 @@
+[
+	{
+		"name": "username",
+		"type": "text",
+		"label": "TikTok username",
+		"help": "TikTok username. Type a username with or without the @, or paste a profile link.",
+		"required": true
+	}
+]

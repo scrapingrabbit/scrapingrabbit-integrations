@@ -1,0 +1,77 @@
+[
+	{
+		"name": "id",
+		"label": "Id",
+		"type": "text"
+	},
+	{
+		"name": "username",
+		"label": "Username",
+		"type": "text"
+	},
+	{
+		"name": "fullName",
+		"label": "Full Name",
+		"type": "text"
+	},
+	{
+		"name": "bio",
+		"label": "Bio",
+		"type": "text"
+	},
+	{
+		"name": "bioLinks",
+		"label": "Bio Links",
+		"type": "array",
+		"spec": {
+			"type": "collection",
+			"spec": [
+				{
+					"name": "url",
+					"label": "Url",
+					"type": "text"
+				},
+				{
+					"name": "title",
+					"label": "Title",
+					"type": "text"
+				}
+			]
+		}
+	},
+	{
+		"name": "avatar",
+		"label": "Avatar",
+		"type": "text"
+	},
+	{
+		"name": "verified",
+		"label": "Verified",
+		"type": "boolean"
+	},
+	{
+		"name": "private",
+		"label": "Private",
+		"type": "boolean"
+	},
+	{
+		"name": "followers",
+		"label": "Followers",
+		"type": "number"
+	},
+	{
+		"name": "following",
+		"label": "Following",
+		"type": "number"
+	},
+	{
+		"name": "hasReels",
+		"label": "Has Reels",
+		"type": "boolean"
+	},
+	{
+		"name": "highlightCount",
+		"label": "Highlight Count",
+		"type": "number"
+	}
+]

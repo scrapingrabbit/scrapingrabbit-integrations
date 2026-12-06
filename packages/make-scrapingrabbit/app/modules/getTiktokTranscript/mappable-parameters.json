@@ -1,0 +1,9 @@
+[
+	{
+		"name": "url",
+		"type": "text",
+		"label": "TikTok video link",
+		"help": "TikTok video link. Paste the full video link. Short vm.tiktok.com links are not supported, open them first and copy the long link.",
+		"required": true
+	}
+]

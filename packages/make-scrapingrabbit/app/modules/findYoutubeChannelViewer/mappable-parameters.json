@@ -1,0 +1,9 @@
+[
+	{
+		"name": "channel_id",
+		"type": "text",
+		"label": "Channel handle or link",
+		"help": "Channel handle or link. Use a @handle, a channel link, or a channel ID that starts with UC.",
+		"required": true
+	}
+]

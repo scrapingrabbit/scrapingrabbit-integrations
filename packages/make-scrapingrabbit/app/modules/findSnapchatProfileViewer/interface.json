@@ -1,0 +1,199 @@
+[
+	{
+		"name": "profile",
+		"label": "Profile",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "username",
+				"label": "Username",
+				"type": "text"
+			},
+			{
+				"name": "displayName",
+				"label": "Display Name",
+				"type": "text"
+			},
+			{
+				"name": "bio",
+				"label": "Bio",
+				"type": "text"
+			},
+			{
+				"name": "website",
+				"label": "Website",
+				"type": "text"
+			},
+			{
+				"name": "avatarUrl",
+				"label": "Avatar Url",
+				"type": "text"
+			},
+			{
+				"name": "heroImageUrl",
+				"label": "Hero Image Url",
+				"type": "text"
+			},
+			{
+				"name": "snapcodeUrl",
+				"label": "Snapcode Url",
+				"type": "text"
+			},
+			{
+				"name": "subscribers",
+				"label": "Subscribers",
+				"type": "number"
+			},
+			{
+				"name": "badge",
+				"label": "Badge",
+				"type": "number"
+			},
+			{
+				"name": "createdAt",
+				"label": "Created At",
+				"type": "text"
+			},
+			{
+				"name": "public",
+				"label": "Public",
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"name": "story",
+		"label": "Story",
+		"type": "array",
+		"spec": {
+			"type": "collection",
+			"spec": [
+				{
+					"name": "id",
+					"label": "Id",
+					"type": "text"
+				},
+				{
+					"name": "type",
+					"label": "Type",
+					"type": "text"
+				},
+				{
+					"name": "mediaUrl",
+					"label": "Media Url",
+					"type": "text"
+				},
+				{
+					"name": "previewUrl",
+					"label": "Preview Url",
+					"type": "text"
+				},
+				{
+					"name": "postedAt",
+					"label": "Posted At",
+					"type": "text"
+				}
+			]
+		}
+	},
+	{
+		"name": "highlights",
+		"label": "Highlights",
+		"type": "array",
+		"spec": {
+			"type": "collection",
+			"spec": [
+				{
+					"name": "id",
+					"label": "Id",
+					"type": "text"
+				},
+				{
+					"name": "title",
+					"label": "Title",
+					"type": "text"
+				},
+				{
+					"name": "thumbnailUrl",
+					"label": "Thumbnail Url",
+					"type": "text"
+				},
+				{
+					"name": "snaps",
+					"label": "Snaps",
+					"type": "array",
+					"spec": {
+						"type": "collection",
+						"spec": [
+							{
+								"name": "type",
+								"label": "Type",
+								"type": "text"
+							},
+							{
+								"name": "mediaUrl",
+								"label": "Media Url",
+								"type": "text"
+							},
+							{
+								"name": "previewUrl",
+								"label": "Preview Url",
+								"type": "text"
+							},
+							{
+								"name": "postedAt",
+								"label": "Posted At",
+								"type": "text"
+							}
+						]
+					}
+				}
+			]
+		}
+	},
+	{
+		"name": "spotlight",
+		"label": "Spotlight",
+		"type": "array",
+		"spec": {
+			"type": "collection",
+			"spec": [
+				{
+					"name": "durationSeconds",
+					"label": "Duration Seconds",
+					"type": "number"
+				},
+				{
+					"name": "width",
+					"label": "Width",
+					"type": "number"
+				},
+				{
+					"name": "height",
+					"label": "Height",
+					"type": "number"
+				},
+				{
+					"name": "views",
+					"label": "Views",
+					"type": "number"
+				},
+				{
+					"name": "shares",
+					"label": "Shares",
+					"type": "number"
+				}
+			]
+		}
+	},
+	{
+		"name": "hasMoreHighlights",
+		"label": "Has More Highlights",
+		"type": "boolean"
+	},
+	{
+		"name": "hasMoreSpotlight",
+		"label": "Has More Spotlight",
+		"type": "boolean"
+	}
+]

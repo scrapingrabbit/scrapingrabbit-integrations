@@ -1,0 +1,9 @@
+{
+	"name": "getTiktokTranscript",
+	"label": "Get TikTok Transcript",
+	"description": "Get the spoken words of any TikTok video as text",
+	"type": "action",
+	"connection": "scrapingrabbit",
+	"path": "/tiktok/transcript",
+	"credits": 5
+}

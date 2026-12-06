@@ -1,0 +1,99 @@
+[
+	{
+		"name": "input_url",
+		"label": "Input url",
+		"type": "text"
+	},
+	{
+		"name": "domain_name",
+		"label": "Domain name",
+		"type": "text"
+	},
+	{
+		"name": "metrics",
+		"label": "Metrics",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "page_rank",
+				"label": "Page rank",
+				"type": "number"
+			},
+			{
+				"name": "moz_domain_authority",
+				"label": "Moz domain authority",
+				"type": "number"
+			},
+			{
+				"name": "moz_page_authority",
+				"label": "Moz page authority",
+				"type": "number"
+			},
+			{
+				"name": "moz_spam_score",
+				"label": "Moz spam score",
+				"type": "number"
+			},
+			{
+				"name": "moz_link_propensity",
+				"label": "Moz link propensity",
+				"type": "number"
+			},
+			{
+				"name": "moz_pages_to_subdomain",
+				"label": "Moz pages to subdomain",
+				"type": "number"
+			},
+			{
+				"name": "moz_nofollow_pages_to_subdomain",
+				"label": "Moz nofollow pages to subdomain",
+				"type": "number"
+			},
+			{
+				"name": "moz_redirect_pages_to_subdomain",
+				"label": "Moz redirect pages to subdomain",
+				"type": "number"
+			},
+			{
+				"name": "moz_external_pages_to_subdomain",
+				"label": "Moz external pages to subdomain",
+				"type": "number"
+			},
+			{
+				"name": "moz_external_nofollow_pages_to_subdomain",
+				"label": "Moz external nofollow pages to subdomain",
+				"type": "number"
+			},
+			{
+				"name": "moz_external_redirect_pages_to_subdomain",
+				"label": "Moz external redirect pages to subdomain",
+				"type": "number"
+			},
+			{
+				"name": "moz_deleted_pages_to_subdomain",
+				"label": "Moz deleted pages to subdomain",
+				"type": "number"
+			},
+			{
+				"name": "moz_root_domains_to_subdomain",
+				"label": "Moz root domains to subdomain",
+				"type": "number"
+			},
+			{
+				"name": "moz_deleted_root_domains_to_subdomain",
+				"label": "Moz deleted root domains to subdomain",
+				"type": "number"
+			},
+			{
+				"name": "moz_nofollow_root_domains_to_subdomain",
+				"label": "Moz nofollow root domains to subdomain",
+				"type": "number"
+			},
+			{
+				"name": "moz_da_history_values",
+				"label": "Moz da history values",
+				"type": "text"
+			}
+		]
+	}
+]

@@ -1,0 +1,10 @@
+{
+	"url": "/google/news",
+	"method": "GET",
+	"qs": {
+		"query": "{{parameters.query}}"
+	},
+	"response": {
+		"output": "{{body.data}}"
+	}
+}

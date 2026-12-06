@@ -1,0 +1,9 @@
+{
+	"name": "getYoutubeTranscript",
+	"label": "Get YouTube Transcript",
+	"description": "Convert any YouTube video to a transcript with timestamps",
+	"type": "action",
+	"connection": "scrapingrabbit",
+	"path": "/youtube/transcript",
+	"credits": 1
+}
