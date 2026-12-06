@@ -5,8 +5,10 @@ LangChain.js tools and a document loader for the [ScrapingRabbit](https://scrapi
 ## Install
 
 ```sh
-npm install langchain-scrapingrabbit @langchain/core
+npm install langchain-scrapingrabbit @langchain/core zod
 ```
+
+`@langchain/core` and `zod` are peer dependencies, so the tools use the same copies as the rest of your app (zod 3.25+ or 4).
 
 Get a free key (100 credits, no card) at https://scrapingrabbit.com/dashboard/keys and set `SCRAPINGRABBIT_API_KEY`, or pass `apiKey` to any constructor.
 
