@@ -45,6 +45,28 @@ test('every query parameter is a field shown only for its operation and sent as 
 	}
 });
 
+// Labels are the first sentence of the spec text. A dot inside a domain or an ID ("amazon.com", "PL...") is not a
+// sentence end, so the label must be followed in the spec by a dot and then a space or the end of the text.
+const endsAtSentence = (label, specText) => {
+	if (!specText.startsWith(label)) return false;
+	// A label ending in a dot was cut inside an ellipsis ("UC... id" must not become "UC..").
+	if (label.endsWith('.')) return false;
+	const after = specText.slice(label.length);
+	return after === '' || /^\.(\s|$)/.test(after);
+};
+
+test('field labels and operation actions stop at a sentence end, not at a dot inside a word', () => {
+	for (const [path, item] of Object.entries(spec.paths)) {
+		const op = allOps.find((o) => o.routing.request.url === path);
+		assert.ok(endsAtSentence(op.action, item.get.description), `${path} action cut mid-word: "${op.action}"`);
+		for (const param of item.get.parameters ?? []) {
+			if (!param.description) continue;
+			const field = props.find((p) => p.name === param.name && p.displayOptions?.show?.operation?.includes(op.value));
+			assert.ok(endsAtSentence(field.displayName, param.description), `${path}.${param.name} label cut mid-word: "${field.displayName}"`);
+		}
+	}
+});
+
 test('node talks to the production API and uses the credential', () => {
 	assert.equal(description.requestDefaults.baseURL, 'https://api.scrapingrabbit.com/v1');
 	assert.deepEqual(description.credentials, [{ name: 'scrapingRabbitApi', required: true }]);
