@@ -1,0 +1,39 @@
+{
+  "name": "langchain-scrapingrabbit",
+  "version": "0.1.0",
+  "description": "LangChain.js tools and document loader for the ScrapingRabbit web data API: YouTube, TikTok and X transcripts, social profiles, Amazon, Google and SEO data.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "build": "tsc",
+    "test": "tsc && node --test test/*.test.mjs",
+    "smoke": "node test/live-smoke.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["langchain", "langchainjs", "scrapingrabbit", "tools", "document-loader", "web-scraping", "youtube-transcript", "ai-agents"],
+  "homepage": "https://scrapingrabbit.com/docs",
+  "repository": { "type": "git", "url": "git+https://github.com/pushkarsingh32/langchain-scrapingrabbit-js.git" },
+  "license": "MIT",
+  "peerDependencies": {
+    "@langchain/core": ">=0.3.0 <2.0.0"
+  },
+  "dependencies": {
+    "zod": "^3.25.0 || ^4.0.0"
+  },
+  "devDependencies": {
+    "@langchain/core": "^1.5.2",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "zod": "^4.1.0"
+  }
+}

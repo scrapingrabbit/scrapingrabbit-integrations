@@ -1,0 +1,96 @@
+// Mocked-HTTP tests: a fake fetch records each request and answers like the real API.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+
+import { ENDPOINTS, ScrapingRabbitClient, ScrapingRabbitError, ScrapingRabbitLoader, ScrapingRabbitTool, getScrapingRabbitTools } from "../dist/index.js";
+
+const spec = JSON.parse(readFileSync(new URL("../../../spec/openapi.json", import.meta.url), "utf8"));
+const KEY = "sr_live_test_key";
+
+function fakeFetch(reply) {
+  const calls = [];
+  const fn = async (url, init) => {
+    calls.push({ url: String(url), headers: init.headers });
+    const { status = 200, body } = reply(String(url));
+    return new Response(typeof body === "string" ? body : JSON.stringify(body), { status });
+  };
+  fn.calls = calls;
+  return fn;
+}
+
+test("generated endpoints match every GET path in the spec", () => {
+  const specPaths = Object.keys(spec.paths).filter((p) => spec.paths[p].get).sort();
+  assert.deepEqual(ENDPOINTS.map((e) => e.path).sort(), specPaths);
+});
+
+test("getScrapingRabbitTools builds one tool per endpoint except the balance, and filters", () => {
+  const all = getScrapingRabbitTools({ apiKey: KEY });
+  assert.equal(all.length, ENDPOINTS.length - 1);
+  assert.ok(all.every((t) => t.name.startsWith("scrapingrabbit_")));
+  assert.equal(new Set(all.map((t) => t.name)).size, all.length);
+  const yt = getScrapingRabbitTools({ apiKey: KEY, groups: ["YouTube"] });
+  assert.ok(yt.length >= 1 && yt.every((t) => t.endpoint.group === "YouTube"));
+  assert.deepEqual(getScrapingRabbitTools({ apiKey: KEY, include: ["/youtube/transcript"] }).map((t) => t.name), ["scrapingrabbit_youtube_transcript"]);
+});
+
+test("tool sends the key in the header, params in the query, and returns the data", async () => {
+  const fetch = fakeFetch(() => ({ body: { success: true, data: { videoId: "abc", transcript: [] } } }));
+  const tool = new ScrapingRabbitTool({ endpoint: "youtube_comment_extractor", apiKey: KEY, fetch });
+  const out = await tool.invoke({ url: "https://youtu.be/abc", next_page_token: "tok" });
+  assert.deepEqual(JSON.parse(out), { videoId: "abc", transcript: [] });
+  const [call] = fetch.calls;
+  const url = new URL(call.url);
+  assert.equal(url.origin + url.pathname, "https://api.scrapingrabbit.com/v1/youtube/comments");
+  assert.equal(url.searchParams.get("url"), "https://youtu.be/abc");
+  assert.equal(url.searchParams.get("next_page_token"), "tok");
+  assert.equal(call.headers["x-api-key"], KEY);
+  assert.ok(!call.url.includes(KEY), "key must never be in the URL");
+});
+
+test("tool schema rejects a missing required parameter", async () => {
+  const tool = new ScrapingRabbitTool({ endpoint: "youtube_transcript", apiKey: KEY, fetch: fakeFetch(() => ({ body: {} })) });
+  await assert.rejects(() => tool.invoke({}));
+});
+
+test("API refusal comes back as readable text from the tool, and as ScrapingRabbitError from the client", async () => {
+  const fetch = fakeFetch(() => ({ status: 402, body: { success: false, code: "PAYMENT_REQUIRED", message: "Out of credits." } }));
+  const tool = new ScrapingRabbitTool({ endpoint: "tiktok_profile_viewer", apiKey: KEY, fetch });
+  const out = await tool.invoke({ username: "mrbeast" });
+  assert.match(out, /^Error: PAYMENT_REQUIRED: Out of credits\./);
+  const client = new ScrapingRabbitClient({ apiKey: KEY, fetch });
+  await assert.rejects(() => client.call("tiktok_profile_viewer", { username: "x" }), (err) => err instanceof ScrapingRabbitError && err.status === 402 && err.code === "PAYMENT_REQUIRED");
+});
+
+test("non-JSON and network failures become errors without leaking the key", async () => {
+  const html = new ScrapingRabbitClient({ apiKey: KEY, fetch: fakeFetch(() => ({ status: 502, body: "<html>bad gateway</html>" })) });
+  await assert.rejects(() => html.call("email_verifier", { email: "a@b.co" }), /HTTP 502/);
+  const down = new ScrapingRabbitClient({ apiKey: KEY, fetch: async () => { throw new TypeError("fetch failed"); } });
+  await assert.rejects(() => down.call("email_verifier", { email: "a@b.co" }), (err) => /Could not reach/.test(err.message) && !err.message.includes(KEY));
+});
+
+test("missing key fails before any request", async () => {
+  const saved = process.env.SCRAPINGRABBIT_API_KEY;
+  delete process.env.SCRAPINGRABBIT_API_KEY;
+  const fetch = fakeFetch(() => ({ body: {} }));
+  await assert.rejects(() => new ScrapingRabbitClient({ fetch }).call("email_verifier", { email: "a@b.co" }), (err) => err.code === "MISSING_API_KEY");
+  assert.equal(fetch.calls.length, 0);
+  if (saved !== undefined) process.env.SCRAPINGRABBIT_API_KEY = saved;
+});
+
+test("loader turns a transcript into text with scalar metadata", async () => {
+  const fetch = fakeFetch(() => ({ body: { success: true, data: { videoId: "dQw", language: "en", transcript: [{ text: "Never gonna" }, { text: "give you up" }] } } }));
+  const docs = await new ScrapingRabbitLoader({ endpoint: "youtube_transcript", params: { url: "https://youtu.be/dQw" }, apiKey: KEY, fetch }).load();
+  assert.equal(docs.length, 1);
+  assert.equal(docs[0].pageContent, "Never gonna give you up");
+  assert.deepEqual(docs[0].metadata, { videoId: "dQw", language: "en", source: "https://youtu.be/dQw", endpoint: "youtube_transcript" });
+});
+
+test("loader prefers a ready text field and falls back to JSON for other endpoints", async () => {
+  const withText = fakeFetch(() => ({ body: { success: true, data: { text: "Full text.", transcript: [{ text: "x" }] } } }));
+  const [doc] = await new ScrapingRabbitLoader({ endpoint: "tiktok_transcript", params: { url: "u" }, apiKey: KEY, fetch: withText }).load();
+  assert.equal(doc.pageContent, "Full text.");
+  const other = fakeFetch(() => ({ body: { success: true, data: { domain: "example.com", ageYears: 30 } } }));
+  const [age] = await new ScrapingRabbitLoader({ endpoint: "/seo/domain-age", params: { domain: "example.com" }, apiKey: KEY, fetch: other }).load();
+  assert.deepEqual(JSON.parse(age.pageContent), { domain: "example.com", ageYears: 30 });
+});

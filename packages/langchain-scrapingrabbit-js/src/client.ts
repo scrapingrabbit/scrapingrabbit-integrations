@@ -1,0 +1,85 @@
+import { ENDPOINTS, type Endpoint } from "./endpoints.generated.js";
+
+export const DEFAULT_BASE_URL = "https://api.scrapingrabbit.com/v1";
+const DEFAULT_TIMEOUT_MS = 60_000;
+
+export interface ScrapingRabbitClientOptions {
+  /** Defaults to the SCRAPINGRABBIT_API_KEY environment variable. */
+  apiKey?: string;
+  baseUrl?: string;
+  timeoutMs?: number;
+  /** Swap in a fetch implementation (tests, proxies). Defaults to the global fetch. */
+  fetch?: typeof fetch;
+}
+
+/** An API refusal or transport failure. `code` is the API's error code (e.g. PAYMENT_REQUIRED) when it sent one. */
+export class ScrapingRabbitError extends Error {
+  constructor(
+    message: string,
+    readonly status: number | null,
+    readonly code: string | null,
+  ) {
+    super(message);
+    this.name = "ScrapingRabbitError";
+  }
+}
+
+export function findEndpoint(name: string): Endpoint {
+  const endpoint = ENDPOINTS.find((e) => e.name === name || e.path === name);
+  if (!endpoint) throw new Error(`Unknown ScrapingRabbit endpoint "${name}". Known: ${ENDPOINTS.map((e) => e.name).join(", ")}`);
+  return endpoint;
+}
+
+/**
+ * A thin GET client for api.scrapingrabbit.com/v1. The key only ever goes in the x-api-key header, never the URL,
+ * and is never included in an error message.
+ */
+export class ScrapingRabbitClient {
+  private readonly apiKey: string | undefined;
+  private readonly baseUrl: string;
+  private readonly timeoutMs: number;
+  private readonly fetchImpl: typeof fetch;
+
+  constructor(options: ScrapingRabbitClientOptions = {}) {
+    this.apiKey = options.apiKey ?? process.env.SCRAPINGRABBIT_API_KEY;
+    this.baseUrl = (options.baseUrl ?? DEFAULT_BASE_URL).replace(/\/$/, "");
+    this.timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+    this.fetchImpl = options.fetch ?? globalThis.fetch;
+  }
+
+  /** Calls one endpoint (by name like "youtube_transcript" or path like "/youtube/transcript") and returns its `data`. */
+  async call(endpointName: string, params: Record<string, unknown> = {}): Promise<unknown> {
+    const endpoint = findEndpoint(endpointName);
+    if (!this.apiKey) {
+      throw new ScrapingRabbitError("No API key. Pass apiKey or set SCRAPINGRABBIT_API_KEY (free key at https://scrapingrabbit.com/dashboard/keys).", null, "MISSING_API_KEY");
+    }
+    const url = new URL(this.baseUrl + endpoint.path);
+    for (const param of endpoint.params) {
+      const value = params[param.name];
+      if (value === undefined || value === null || value === "") {
+        if (param.required) throw new ScrapingRabbitError(`${endpoint.name} needs "${param.name}"`, null, "INVALID_PARAMETERS");
+        continue;
+      }
+      url.searchParams.set(param.name, String(value));
+    }
+
+    let response: Response;
+    try {
+      response = await this.fetchImpl(url, { headers: { "x-api-key": this.apiKey, accept: "application/json" }, signal: AbortSignal.timeout(this.timeoutMs) });
+    } catch (error) {
+      throw new ScrapingRabbitError(`Could not reach the ScrapingRabbit API: ${error instanceof Error ? error.message : "network error"}`, null, null);
+    }
+    const raw = await response.text();
+    let body: { success?: boolean; code?: string; message?: string; data?: unknown } | null = null;
+    try {
+      body = JSON.parse(raw);
+    } catch {
+      // Not JSON; handled below.
+    }
+    if (!response.ok || !body || body.success === false) {
+      const reason = body?.message ?? `HTTP ${response.status}`;
+      throw new ScrapingRabbitError(`${body?.code ? `${body.code}: ` : ""}${reason}`, response.status, body?.code ?? null);
+    }
+    return body.data;
+  }
+}
