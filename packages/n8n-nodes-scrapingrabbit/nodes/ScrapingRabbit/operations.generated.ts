@@ -1530,6 +1530,51 @@ export const operations: GeneratedOperation[] = [
 		]
 	},
 	{
+		"resource": "rumble",
+		"resourceName": "Rumble",
+		"value": "rumbleChannel",
+		"name": "Rumble Channel",
+		"action": "A Rumble channel: name, followers, verification and its videos, one page at a time, with length, date, views, likes, dislikes and comments",
+		"description": "A Rumble channel: name, followers, verification and its videos, one page at a time, with length, date, views, likes, dislikes and comments. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. has_next says whether another page exists. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"path": "/rumble/channel",
+		"credits": 1,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "A Rumble channel link like https://rumble.com/c/<name> or https://rumble.com/user/<name>",
+				"description": "",
+				"required": true,
+				"example": "https://rumble.com/c/BenShapiro"
+			},
+			{
+				"name": "page",
+				"displayName": "Which page of videos, from 1",
+				"description": "Which page of videos, from 1. Defaults to 1.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "rumble",
+		"resourceName": "Rumble",
+		"value": "rumbleVideo",
+		"name": "Rumble Video",
+		"action": "One Rumble video: title, channel, length, resolution, thumbnail and embed link",
+		"description": "One Rumble video: title, channel, length, resolution, thumbnail and embed link. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"path": "/rumble/video",
+		"credits": 1,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "A Rumble video link like https://rumble.com/v<id>-<title>.html",
+				"description": "",
+				"required": true,
+				"example": "https://rumble.com/v7jflpq-never-bet-against-america-warren-buffetts-final-lesson.html"
+			}
+		]
+	},
+	{
 		"resource": "seo",
 		"resourceName": "SEO",
 		"value": "domainAgeChecker",

@@ -1502,6 +1502,47 @@ export const ENDPOINTS: Endpoint[] = [
     ]
   },
   {
+    "name": "rumble_channel",
+    "path": "/rumble/channel",
+    "title": "Rumble Channel API",
+    "group": "Rumble",
+    "description": "A Rumble channel: name, followers, verification and its videos, one page at a time, with length, date, views, likes, dislikes and comments. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. has_next says whether another page exists. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A Rumble channel link like https://rumble.com/c/<name> or https://rumble.com/user/<name>.",
+        "maxLength": 2000,
+        "pattern": "^https:\\/\\/(www\\.)?rumble\\.com\\/(c|user)\\/[A-Za-z0-9_.-]{1,100}(\\/[a-z]+)?\\/?([?#]\\S*)?$"
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Which page of videos, from 1. Defaults to 1.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "rumble_video",
+    "path": "/rumble/video",
+    "title": "Rumble Video API",
+    "group": "Rumble",
+    "description": "One Rumble video: title, channel, length, resolution, thumbnail and embed link. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A Rumble video link like https://rumble.com/v<id>-<title>.html.",
+        "maxLength": 2000,
+        "pattern": "^https:\\/\\/(www\\.)?rumble\\.com\\/v[a-z0-9]{4,12}(-[A-Za-z0-9._-]*)?\\.html\\/?([?#]\\S*)?$"
+      }
+    ]
+  },
+  {
     "name": "snapchat_profile_viewer",
     "path": "/snapchat/profile",
     "title": "Snapchat Profile API",
@@ -2532,4 +2573,4 @@ export const ENDPOINTS: Endpoint[] = [
   }
 ];
 
-export type EndpointName = "account_credits" | "amazon_best_sellers_viewer" | "amazon_keyword_tool" | "amazon_offers" | "amazon_product" | "amazon_product_search" | "app_store_reviews_viewer" | "app_store_search" | "apple_music_album" | "apple_music_artist" | "apple_music_search" | "apple_music_track" | "apple_product" | "bluesky_post" | "bluesky_posts" | "bluesky_profile" | "domain_age_checker" | "domain_authority_checker" | "email_verifier" | "github_contributions" | "github_trending" | "github_trending_developers" | "google_ads_ads" | "google_ads_advertisers" | "google_autocomplete" | "google_finance" | "google_flights" | "google_hotels" | "google_maps_business_search" | "google_maps_photos" | "google_maps_place" | "google_maps_reviews" | "google_news_search" | "google_patent_details" | "google_patents" | "google_play_app" | "google_play_reviews" | "google_play_search" | "google_scholar_author" | "google_trends_autocomplete" | "google_trends_explorer" | "instagram_highlight_viewer" | "instagram_profile_viewer" | "instagram_username_checker" | "pinterest_board" | "pinterest_boards" | "pinterest_pin" | "pinterest_profile" | "pinterest_search" | "pinterest_topic" | "pinterest_user_pins" | "snapchat_profile_viewer" | "soundcloud_artist" | "soundcloud_track" | "soundcloud_tracks" | "spotify_album" | "spotify_artist" | "spotify_episodes" | "spotify_playlist" | "spotify_podcast" | "spotify_search" | "spotify_track" | "telegram_channel" | "telegram_post" | "telegram_posts" | "tiktok_engagement_rate_calculator" | "tiktok_profile_viewer" | "tiktok_transcript" | "tiktok_username_checker" | "twitch_channel" | "twitch_clip" | "twitch_schedule" | "twitch_videos" | "walmart_keyword_tool" | "walmart_product" | "walmart_product_search" | "walmart_reviews" | "website_traffic_checker" | "x_video_transcript" | "youtube_banner_downloader" | "youtube_channel_id_finder" | "youtube_channel_playlists" | "youtube_channel_posts" | "youtube_channel_search" | "youtube_channel_videos" | "youtube_channel_viewer" | "youtube_comment_extractor" | "youtube_comment_replies" | "youtube_frames" | "youtube_hashtag" | "youtube_playlist" | "youtube_post" | "youtube_search" | "youtube_search_suggestions" | "youtube_shorts_trending" | "youtube_tag_extractor" | "youtube_transcript" | "youtube_transcript_languages" | "youtube_video_dislikes" | "youtube_video_sponsors";
+export type EndpointName = "account_credits" | "amazon_best_sellers_viewer" | "amazon_keyword_tool" | "amazon_offers" | "amazon_product" | "amazon_product_search" | "app_store_reviews_viewer" | "app_store_search" | "apple_music_album" | "apple_music_artist" | "apple_music_search" | "apple_music_track" | "apple_product" | "bluesky_post" | "bluesky_posts" | "bluesky_profile" | "domain_age_checker" | "domain_authority_checker" | "email_verifier" | "github_contributions" | "github_trending" | "github_trending_developers" | "google_ads_ads" | "google_ads_advertisers" | "google_autocomplete" | "google_finance" | "google_flights" | "google_hotels" | "google_maps_business_search" | "google_maps_photos" | "google_maps_place" | "google_maps_reviews" | "google_news_search" | "google_patent_details" | "google_patents" | "google_play_app" | "google_play_reviews" | "google_play_search" | "google_scholar_author" | "google_trends_autocomplete" | "google_trends_explorer" | "instagram_highlight_viewer" | "instagram_profile_viewer" | "instagram_username_checker" | "pinterest_board" | "pinterest_boards" | "pinterest_pin" | "pinterest_profile" | "pinterest_search" | "pinterest_topic" | "pinterest_user_pins" | "rumble_channel" | "rumble_video" | "snapchat_profile_viewer" | "soundcloud_artist" | "soundcloud_track" | "soundcloud_tracks" | "spotify_album" | "spotify_artist" | "spotify_episodes" | "spotify_playlist" | "spotify_podcast" | "spotify_search" | "spotify_track" | "telegram_channel" | "telegram_post" | "telegram_posts" | "tiktok_engagement_rate_calculator" | "tiktok_profile_viewer" | "tiktok_transcript" | "tiktok_username_checker" | "twitch_channel" | "twitch_clip" | "twitch_schedule" | "twitch_videos" | "walmart_keyword_tool" | "walmart_product" | "walmart_product_search" | "walmart_reviews" | "website_traffic_checker" | "x_video_transcript" | "youtube_banner_downloader" | "youtube_channel_id_finder" | "youtube_channel_playlists" | "youtube_channel_posts" | "youtube_channel_search" | "youtube_channel_videos" | "youtube_channel_viewer" | "youtube_comment_extractor" | "youtube_comment_replies" | "youtube_frames" | "youtube_hashtag" | "youtube_playlist" | "youtube_post" | "youtube_search" | "youtube_search_suggestions" | "youtube_shorts_trending" | "youtube_tag_extractor" | "youtube_transcript" | "youtube_transcript_languages" | "youtube_video_dislikes" | "youtube_video_sponsors";

@@ -73,6 +73,9 @@
       "name": "Apple Music"
     },
     {
+      "name": "Rumble"
+    },
+    {
       "name": "Account"
     }
   ],
@@ -13574,6 +13577,256 @@
                     "timestamp": "2026-12-06T20:44:39.485Z",
                     "apiVersion": "1.0",
                     "engine": "apple_music_track"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/rumble/video": {
+      "get": {
+        "operationId": "rumbleVideo",
+        "summary": "Rumble Video API",
+        "description": "One Rumble video: title, channel, length, resolution, thumbnail and embed link. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+        "tags": [
+          "Rumble"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "description": "A Rumble video link like https://rumble.com/v<id>-<title>.html.",
+            "schema": {
+              "type": "string",
+              "maxLength": 2000,
+              "pattern": "^https:\\/\\/(www\\.)?rumble\\.com\\/v[a-z0-9]{4,12}(-[A-Za-z0-9._-]*)?\\.html\\/?([?#]\\S*)?$"
+            },
+            "example": "https://rumble.com/v7jflpq-never-bet-against-america-warren-buffetts-final-lesson.html"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                },
+                "example": {
+                  "success": true,
+                  "message": "OK",
+                  "data": {
+                    "id": "v7jflpq",
+                    "url": "https://rumble.com/v7jflpq-never-bet-against-america-warren-buffetts-final-lesson.html",
+                    "title": "Titans on Tomorrow Ep. 6 - How an Ordinary Kid Became the World's Greatest Investor",
+                    "channel": {
+                      "name": "Ben Shapiro",
+                      "url": "https://rumble.com/c/BenShapiro"
+                    },
+                    "duration_seconds": 1303,
+                    "width": 1920,
+                    "height": 1080,
+                    "thumbnail": "https://hugh.cdn.rumble.cloud/video/fwe2/f0/s8/1/U/Q/i/l/UQilB.qR4e-small-Never-Bet-Against-America-W..jpg",
+                    "embed_url": "https://rumble.com/embed/v7h98s8/"
+                  },
+                  "meta": {
+                    "timestamp": "2026-12-06T21:02:34.553Z",
+                    "apiVersion": "1.0",
+                    "engine": "rumble_video"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/rumble/channel": {
+      "get": {
+        "operationId": "rumbleChannel",
+        "summary": "Rumble Channel API",
+        "description": "A Rumble channel: name, followers, verification and its videos, one page at a time, with length, date, views, likes, dislikes and comments. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. has_next says whether another page exists. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+        "tags": [
+          "Rumble"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "description": "A Rumble channel link like https://rumble.com/c/<name> or https://rumble.com/user/<name>.",
+            "schema": {
+              "type": "string",
+              "maxLength": 2000,
+              "pattern": "^https:\\/\\/(www\\.)?rumble\\.com\\/(c|user)\\/[A-Za-z0-9_.-]{1,100}(\\/[a-z]+)?\\/?([?#]\\S*)?$"
+            },
+            "example": "https://rumble.com/c/BenShapiro"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Which page of videos, from 1. Defaults to 1.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                },
+                "example": {
+                  "success": true,
+                  "message": "OK",
+                  "data": {
+                    "channel": {
+                      "name": "Ben Shapiro",
+                      "url": "https://rumble.com/c/BenShapiro",
+                      "followers": 1303936,
+                      "verified": true
+                    },
+                    "page": 1,
+                    "has_next": true,
+                    "videos": [
+                      {
+                        "id": "v7jflpq",
+                        "url": "https://rumble.com/v7jflpq-never-bet-against-america-warren-buffetts-final-lesson.html",
+                        "title": "Titans on Tomorrow Ep. 6 - How an Ordinary Kid Became the World's Greatest Investor",
+                        "thumbnail": "https://hugh.cdn.rumble.cloud/video/fwe2/f0/s8/1/U/Q/i/l/UQilB.OvCc-small-Never-Bet-Against-America-W..jpg",
+                        "duration_seconds": 1303,
+                        "published_at": "2026-12-05T18:00:00+00:00",
+                        "views": 12311,
+                        "likes": 77,
+                        "dislikes": 4,
+                        "comments": 13,
+                        "is_short": false,
+                        "is_live": false
+                      },
+                      {
+                        "id": "v7jdn60",
+                        "url": "https://rumble.com/v7jdn60-ep.-2560-forget-the-affair.-the-real-nvidia-scandal-is-this..html",
+                        "title": "Ep. 2560 - Forget the Affair. The Real NVIDIA Scandal Is THIS.",
+                        "thumbnail": "https://hugh.cdn.rumble.cloud/video/fwe2/53/s8/1/i/w/Y/k/iwYkB.OvCc-small-Ep.-2560-Forget-the-Affair...jpg",
+                        "duration_seconds": 3630,
+                        "published_at": "2026-12-04T17:09:27+00:00",
+                        "views": 16741,
+                        "likes": 170,
+                        "dislikes": 8,
+                        "comments": 27,
+                        "is_short": false,
+                        "is_live": false
+                      },
+                      {
+                        "id": "v7jc5mi",
+                        "url": "https://rumble.com/v7jc5mi-ep.-2559-the-nvidia-hearing-was-insane.-watch..html",
+                        "title": "Ep. 2559 - The NVIDIA Hearing Was Insane. WATCH.",
+                        "thumbnail": "https://hugh.cdn.rumble.cloud/video/fwe2/57/s8/1/6/z/H/k/6zHkB.OvCc-small-Ep.-2559-The-NVIDIA-Hearing..jpg",
+                        "duration_seconds": 4700,
+                        "published_at": "2026-12-03T21:00:00+00:00",
+                        "views": 22996,
+                        "likes": 191,
+                        "dislikes": 11,
+                        "comments": 30,
+                        "is_short": false,
+                        "is_live": false
+                      }
+                    ]
+                  },
+                  "meta": {
+                    "timestamp": "2026-12-06T21:02:35.110Z",
+                    "apiVersion": "1.0",
+                    "engine": "rumble_channel"
                   }
                 }
               }
