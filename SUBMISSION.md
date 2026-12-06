@@ -4,7 +4,7 @@ Nothing here has been published or submitted. Every step below needs the owner's
 
 Before any step: `node scripts/fetch-spec.mjs`, then `npm run generate` (or `make generate`) in each package and commit, so every connector matches the live API.
 
-GitHub: each package is written to live in its own public repo under `pushkarsingh32` (the personal account, not an agency one). The `repository` URLs in the package files already point there; create the repos and copy each `packages/<name>/` folder to a repo root.
+GitHub: everything lives in ONE public monorepo, `github.com/pushkarsingh32/scrapingrabbit-integrations` (the personal account, not an agency one), pushed as-is. Each npm package's `repository` field points at it with a `directory` (for example `packages/n8n-nodes-scrapingrabbit`), so npm and n8n can match the package to its folder; `homepage` and `bugs` point at the package folder and the repo's issues. The PyPI package's `Source Code` and `Issues` URLs do the same.
 
 ---
 
@@ -12,7 +12,7 @@ GitHub: each package is written to live in its own public repo under `pushkarsin
 
 **Path:** public GitHub repo, then npm publish from GitHub Actions with provenance, then the Creator Portal form.
 
-1. Create `github.com/pushkarsingh32/n8n-nodes-scrapingrabbit` and push `packages/n8n-nodes-scrapingrabbit/` as its root. `.github/workflows/publish.yml` is n8n's own starter workflow.
+1. Push the monorepo (see GitHub above).
 2. npm: log in, and either publish once by hand to create the package, then add a **Trusted Publisher** (Settings > Publish access > Trusted Publishers > GitHub Actions, repo `n8n-nodes-scrapingrabbit`, workflow `publish.yml`), or store a granular token as the `NPM_TOKEN` Actions secret.
 3. Run `npm run release` locally: it lints, builds, bumps the version, tags and pushes; the tag triggers the publish.
 4. After it is on npm, run `npx @n8n/scan-community-package n8n-nodes-scrapingrabbit` (only works on a published package).
@@ -25,7 +25,7 @@ GitHub: each package is written to live in its own public repo under `pushkarsin
 
 **Path:** npm publish, then the LangChain docs listing issue.
 
-1. Create `github.com/pushkarsingh32/langchain-scrapingrabbit-js`, push `packages/langchain-scrapingrabbit-js/`.
+1. Push the monorepo (see GitHub above).
 2. `npm login` as the owner, then `npm publish` (runs build and tests first). Better: publish from GitHub Actions with `--provenance`, the same way as `scrapingrabbit-mcp`'s tag flow.
 3. Listing: same issue form as Python (below); LangChain no longer accepts new integrations as PRs to `langchain-ai` repos.
 
@@ -33,7 +33,7 @@ GitHub: each package is written to live in its own public repo under `pushkarsin
 
 **Path:** PyPI publish, then a docs listing issue.
 
-1. Create `github.com/pushkarsingh32/langchain-scrapingrabbit`, push `packages/langchain-scrapingrabbit-py/`.
+1. Push the monorepo (see GitHub above).
 2. PyPI: create the project with the owner's account. Recommended: a PyPI **Trusted Publisher** (GitHub Actions) and a workflow that runs `uv build` and `uv publish`. Manual: `uv build && uv publish` with an API token. `uv build` already succeeds locally.
 3. Listing: open the integration listing issue in the LangChain docs repo (`github.com/langchain-ai/docs`, Issues > New > integration listing form). A maintainer adds the `integration-run` label, and automation opens a PR that adds a row to `scripts/data/integration_external_docs.yaml`. Don't open a manual PR or write an MDX page; automation closes those. A hosted guide page needs 50,000+ monthly downloads or a maintainer invite.
 

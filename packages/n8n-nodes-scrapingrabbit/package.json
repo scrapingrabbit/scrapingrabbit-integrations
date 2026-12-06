@@ -3,7 +3,6 @@
 	"version": "0.1.0",
 	"description": "n8n community node for the ScrapingRabbit web data API: YouTube transcripts, TikTok, Instagram, Amazon, Walmart, Google and SEO data as JSON.",
 	"license": "MIT",
-	"homepage": "https://scrapingrabbit.com/docs",
 	"keywords": [
 		"n8n-community-node-package",
 		"n8n",
@@ -18,10 +17,6 @@
 		"name": "ScrapingRabbit",
 		"email": "hello@scrapingrabbit.com",
 		"url": "https://scrapingrabbit.com"
-	},
-	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/pushkarsingh32/n8n-nodes-scrapingrabbit.git"
 	},
 	"scripts": {
 		"generate": "node scripts/generate.mjs",
@@ -57,5 +52,14 @@
 	},
 	"peerDependencies": {
 		"n8n-workflow": "*"
+	},
+	"homepage": "https://github.com/pushkarsingh32/scrapingrabbit-integrations/tree/HEAD/packages/n8n-nodes-scrapingrabbit#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/pushkarsingh32/scrapingrabbit-integrations.git",
+		"directory": "packages/n8n-nodes-scrapingrabbit"
+	},
+	"bugs": {
+		"url": "https://github.com/pushkarsingh32/scrapingrabbit-integrations/issues"
 	}
 }

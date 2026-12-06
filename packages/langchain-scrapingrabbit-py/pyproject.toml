@@ -22,7 +22,8 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://scrapingrabbit.com/docs"
-"Source Code" = "https://github.com/pushkarsingh32/langchain-scrapingrabbit"
+"Source Code" = "https://github.com/pushkarsingh32/scrapingrabbit-integrations/tree/HEAD/packages/langchain-scrapingrabbit-py"
+Issues = "https://github.com/pushkarsingh32/scrapingrabbit-integrations/issues"
 
 [dependency-groups]
 test = [

@@ -20,5 +20,14 @@
   "devDependencies": {
     "nock": "^14.0.0",
     "zapier-platform-cli": "19.3.0"
+  },
+  "homepage": "https://github.com/pushkarsingh32/scrapingrabbit-integrations/tree/HEAD/packages/zapier-scrapingrabbit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pushkarsingh32/scrapingrabbit-integrations.git",
+    "directory": "packages/zapier-scrapingrabbit"
+  },
+  "bugs": {
+    "url": "https://github.com/pushkarsingh32/scrapingrabbit-integrations/issues"
   }
 }

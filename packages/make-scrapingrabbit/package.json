@@ -9,5 +9,16 @@
     "test": "node --test test/*.test.mjs",
     "smoke": "node test/live-smoke.mjs"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  },
+  "homepage": "https://github.com/pushkarsingh32/scrapingrabbit-integrations/tree/HEAD/packages/make-scrapingrabbit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pushkarsingh32/scrapingrabbit-integrations.git",
+    "directory": "packages/make-scrapingrabbit"
+  },
+  "bugs": {
+    "url": "https://github.com/pushkarsingh32/scrapingrabbit-integrations/issues"
+  }
 }
