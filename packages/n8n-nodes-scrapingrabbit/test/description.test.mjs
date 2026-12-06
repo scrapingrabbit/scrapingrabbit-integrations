@@ -49,6 +49,8 @@ test('every query parameter is a field shown only for its operation and sent as 
 // sentence end, so the label must be followed in the spec by a dot and then a space or the end of the text.
 const endsAtSentence = (label, specText) => {
 	if (!specText.startsWith(label)) return false;
+	// A label ending in a dot was cut inside an ellipsis ("UC... id" must not become "UC..").
+	if (label.endsWith('.')) return false;
 	const after = specText.slice(label.length);
 	return after === '' || /^\.(\s|$)/.test(after);
 };

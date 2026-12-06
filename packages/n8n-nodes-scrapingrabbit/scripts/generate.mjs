@@ -25,9 +25,10 @@ const camel = (text) =>
 		.trim()
 		.toLowerCase()
 		.replace(/[^a-z0-9]+([a-z0-9])/g, (_, c) => c.toUpperCase());
-// A sentence ends at a dot followed by whitespace or the end of the text, so dots inside "amazon.com" or "PL..." stay.
+// A sentence ends at a single dot followed by whitespace or the end of the text, so dots inside "amazon.com" and
+// ellipses like "UC... id" stay in the label.
 const firstSentenceEnd = (text) => {
-	const match = /\.(?=\s|$)/.exec(text);
+	const match = /(?<!\.)\.(?!\.)(?=\s|$)/.exec(text);
 	return match ? match.index : text.length;
 };
 const firstSentence = (text) => text.slice(0, firstSentenceEnd(text)).trim();

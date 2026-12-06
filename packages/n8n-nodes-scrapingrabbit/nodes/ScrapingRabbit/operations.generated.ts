@@ -1483,7 +1483,7 @@ export const operations: GeneratedOperation[] = [
 		"params": [
 			{
 				"name": "channel_id",
-				"displayName": "The channel's @handle or UC..",
+				"displayName": "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link",
 				"description": "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link.",
 				"required": false,
 				"example": "@mkbhd"
@@ -1509,7 +1509,7 @@ export const operations: GeneratedOperation[] = [
 		"params": [
 			{
 				"name": "channel_id",
-				"displayName": "The channel's @handle or UC..",
+				"displayName": "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link",
 				"description": "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link.",
 				"required": false,
 				"example": "@MrBeast"
@@ -1535,7 +1535,7 @@ export const operations: GeneratedOperation[] = [
 		"params": [
 			{
 				"name": "channel_id",
-				"displayName": "The channel's @handle or UC..",
+				"displayName": "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link",
 				"description": "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link.",
 				"required": false,
 				"example": "@MrBeast"
@@ -1568,7 +1568,7 @@ export const operations: GeneratedOperation[] = [
 		"params": [
 			{
 				"name": "channel_id",
-				"displayName": "The channel's @handle or UC..",
+				"displayName": "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link",
 				"description": "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link.",
 				"required": false,
 				"example": "@MrBeast"
