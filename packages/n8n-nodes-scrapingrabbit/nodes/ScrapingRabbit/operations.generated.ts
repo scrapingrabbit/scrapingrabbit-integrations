@@ -1933,6 +1933,44 @@ export const operations: GeneratedOperation[] = [
 		]
 	},
 	{
+		"resource": "snapchat",
+		"resourceName": "Snapchat",
+		"value": "snapchatSpotlight",
+		"name": "Snapchat Spotlight",
+		"action": "One Snapchat Spotlight video: creator, description, upload date, views, likes, comments, shares, recommends, video and thumbnail links, sound and topics",
+		"description": "One Snapchat Spotlight video: creator, description, upload date, views, likes, comments, shares, recommends, video and thumbnail links, sound and topics. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The description is Snapchat's own auto-generated summary of the video. The caption and transcript are null when the video has none. An id that does not exist returns 404. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"path": "/snapchat/spotlight",
+		"credits": 1,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "A Spotlight link like https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<creator>/spotlight/<id>",
+				"description": "",
+				"required": true,
+				"example": "https://www.snapchat.com/@djkhaled305/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYY3d6dXhramllAaI_6wdgAaI_aMP2AAAAAA"
+			}
+		]
+	},
+	{
+		"resource": "snapchat",
+		"resourceName": "Snapchat",
+		"value": "snapchatSpotlightComments",
+		"name": "Snapchat Spotlight Comments",
+		"action": "The comments Snapchat shows a logged-out visitor under a Spotlight video: the total, and the first page (about 20 to 25) with text, author, likes, replies and time",
+		"description": "The comments Snapchat shows a logged-out visitor under a Spotlight video: the total, and the first page (about 20 to 25) with text, author, likes, replies and time. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only the first page is public: later pages are not available without the app, so has_more can be true while there is no way to read on. Author names are Snapchat display names. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"path": "/snapchat/spotlight/comments",
+		"credits": 1,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "A Spotlight link like https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<creator>/spotlight/<id>",
+				"description": "",
+				"required": true,
+				"example": "https://www.snapchat.com/@djkhaled305/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYY3d6dXhramllAaI_6wdgAaI_aMP2AAAAAA"
+			}
+		]
+	},
+	{
 		"resource": "soundcloud",
 		"resourceName": "SoundCloud",
 		"value": "soundcloudArtist",
