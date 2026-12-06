@@ -227,6 +227,103 @@ export const operations: GeneratedOperation[] = [
 		]
 	},
 	{
+		"resource": "appleMusic",
+		"resourceName": "Apple Music",
+		"value": "appleMusicAlbum",
+		"name": "Apple Music Album",
+		"action": "An Apple Music album: name, artist, release date, genre, copyright, price, artwork and the track list",
+		"description": "An Apple Music album: name, artist, release date, genre, copyright, price, artwork and the track list. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"path": "/apple-music/album",
+		"credits": 1,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "An Apple Music album link like https://music.apple.com/us/album/<name>/<id>",
+				"description": "A link to one song of an album (with ?i=) belongs to the track endpoint.",
+				"required": true,
+				"example": "https://music.apple.com/us/album/random-access-memories/617154241"
+			}
+		]
+	},
+	{
+		"resource": "appleMusic",
+		"resourceName": "Apple Music",
+		"value": "appleMusicArtist",
+		"name": "Apple Music Artist",
+		"action": "An Apple Music artist: name, genre, link and the artist's albums and songs",
+		"description": "An Apple Music artist: name, genre, link and the artist's albums and songs. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"path": "/apple-music/artist",
+		"credits": 1,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "An Apple Music artist link like https://music.apple.com/us/artist/<name>/<id>",
+				"description": "",
+				"required": true,
+				"example": "https://music.apple.com/us/artist/daft-punk/5468295"
+			}
+		]
+	},
+	{
+		"resource": "appleMusic",
+		"resourceName": "Apple Music",
+		"value": "appleMusicSearch",
+		"name": "Apple Music Search",
+		"action": "Search Apple Music for songs, albums, artists or music videos, with ids, links, artwork, release dates and prices",
+		"description": "Search Apple Music for songs, albums, artists or music videos, with ids, links, artwork, release dates and prices. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"path": "/apple-music/search",
+		"credits": 1,
+		"params": [
+			{
+				"name": "query",
+				"displayName": "Search words, up to 200 characters",
+				"description": "",
+				"required": true,
+				"example": "daft punk"
+			},
+			{
+				"name": "type",
+				"displayName": "What to search: song, album, artist or music-video",
+				"description": "What to search: song, album, artist or music-video. Defaults to song.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "country",
+				"displayName": "A two-letter store code like us or gb",
+				"description": "A two-letter store code like us or gb. Defaults to us.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "limit",
+				"displayName": "Results to return, 1 to 200",
+				"description": "Results to return, 1 to 200. Defaults to 25.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "appleMusic",
+		"resourceName": "Apple Music",
+		"value": "appleMusicTrack",
+		"name": "Apple Music Track",
+		"action": "One Apple Music song: name, artist, album, track number, length, release date, genre, price, preview link and artwork",
+		"description": "One Apple Music song: name, artist, album, track number, length, release date, genre, price, preview link and artwork. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"path": "/apple-music/track",
+		"credits": 1,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "An Apple Music song link: https://music.apple.com/us/song/<name>/<id>, or an album link with ?i=<song id>",
+				"description": "",
+				"required": true,
+				"example": "https://music.apple.com/us/album/get-lucky-feat-pharrell-williams-nile-rodgers/617154241?i=617154366"
+			}
+		]
+	},
+	{
 		"resource": "bluesky",
 		"resourceName": "Bluesky",
 		"value": "blueskyPost",
