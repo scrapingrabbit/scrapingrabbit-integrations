@@ -1,5 +1,5 @@
 {
-	"url": "https://api.scrapingrabbit.com/{{parameters.url}}",
+	"url": "/{{replace(parameters.url, '/^\\s*(https?:\\/\\/api\\.scrapingrabbit\\.com)?\\/*(v1(\\/+|$))?\\/*/i', '')}}",
 	"method": "GET",
 	"qs": {
 		"{{...}}": "{{toCollection(parameters.qs, 'key', 'value')}}"

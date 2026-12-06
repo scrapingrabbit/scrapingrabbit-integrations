@@ -107,19 +107,22 @@ const modules = featured.map(([id, kind]) => {
 	return name;
 });
 
-// Universal module (Make requires one): any GET path on the API with the app's connection. The URL stays relative to
-// the API host so the key can never be sent to another server.
+// Universal module (Make requires one): any GET path on the API with the app's connection. The URL is relative to the
+// Base URL (…/v1), so the key can never be sent to another server. Users may type the path with or without a leading
+// slash, with or without /v1, or paste the full API URL; UNIVERSAL_PATH_PATTERN strips all of those prefixes so the
+// result is always exactly one slash after /v1 (test/app.test.mjs checks the cases).
+const UNIVERSAL_PATH_PATTERN = String.raw`/^\s*(https?:\/\/api\.scrapingrabbit\.com)?\/*(v1(\/+|$))?\/*/i`;
 const universal = join(out, 'modules', 'makeApiCall');
 write(join(universal, 'metadata.json'), { name: 'makeApiCall', label: 'Make an API Call', description: 'Performs an arbitrary authorized API call.', type: 'universal', connection: 'scrapingrabbit' });
 write(join(universal, 'communication.json'), {
-	url: 'https://api.scrapingrabbit.com/{{parameters.url}}',
+	url: `/{{replace(parameters.url, '${UNIVERSAL_PATH_PATTERN}', '')}}`,
 	method: 'GET',
 	qs: { '{{...}}': "{{toCollection(parameters.qs, 'key', 'value')}}" },
 	response: { output: { body: '{{body}}', headers: '{{headers}}', statusCode: '{{statusCode}}' } },
 });
 write(join(universal, 'static-parameters.json'), []);
 write(join(universal, 'mappable-parameters.json'), [
-	{ name: 'url', type: 'text', label: 'URL', required: true, help: 'Enter a path relative to `https://api.scrapingrabbit.com`. For example: `/v1/youtube/transcript`. All endpoints: https://scrapingrabbit.com/docs' },
+	{ name: 'url', type: 'text', label: 'URL', required: true, help: 'Enter a path relative to `https://api.scrapingrabbit.com/v1`, for example `/account/credits`. A leading `/v1` is also accepted. All endpoints: https://scrapingrabbit.com/docs' },
 	{ name: 'qs', type: 'array', label: 'Query String', spec: [{ name: 'key', type: 'text', label: 'Key' }, { name: 'value', type: 'text', label: 'Value' }] },
 ]);
 write(join(universal, 'interface.json'), [

@@ -63,10 +63,31 @@ test('interface fields match the keys of the saved sample', () => {
 	}
 });
 
-test('universal module keeps the URL relative to the API host', () => {
+test('universal module keeps the URL relative to the Base URL', () => {
 	const meta = read('app/modules/makeApiCall/metadata.json');
 	const comm = read('app/modules/makeApiCall/communication.json');
 	assert.equal(meta.type, 'universal');
 	assert.equal(meta.label, 'Make an API Call');
-	assert.equal(comm.url, 'https://api.scrapingrabbit.com/{{parameters.url}}');
+	assert.match(comm.url, /^\/\{\{replace\(parameters\.url, '.+', ''\)\}\}$/);
+});
+
+// Emulates Make's replace() with a /regex/flags search string on the generated template, then joins it to the Base
+// URL the way Make does (baseUrl + url). Make's IML itself is not available offline.
+function universalUrl(input) {
+	const base = read('app/base.json').baseUrl;
+	const comm = read('app/modules/makeApiCall/communication.json');
+	const [, body, flags] = comm.url.match(/'\/(.+)\/([a-z]*)', ''\)/);
+	return base + '/' + input.replace(new RegExp(body, flags), '');
+}
+
+test('universal module builds one clean URL whatever form the path takes', () => {
+	const want = 'https://api.scrapingrabbit.com/v1/youtube/transcript';
+	for (const input of ['/v1/youtube/transcript', 'v1/youtube/transcript', '/youtube/transcript', 'youtube/transcript', '//v1//youtube/transcript', ' /V1/youtube/transcript', 'https://api.scrapingrabbit.com/v1/youtube/transcript']) {
+		assert.equal(universalUrl(input), want, input);
+	}
+	assert.equal(universalUrl('/account/credits'), 'https://api.scrapingrabbit.com/v1/account/credits');
+	// A path that only starts with "v1" is left alone.
+	assert.equal(universalUrl('/v10/x'), 'https://api.scrapingrabbit.com/v1/v10/x');
+	// Another host can't be reached: it just becomes a path on the API host.
+	assert.ok(universalUrl('https://evil.example/steal').startsWith('https://api.scrapingrabbit.com/v1/'));
 });

@@ -4,7 +4,7 @@
 		"type": "text",
 		"label": "URL",
 		"required": true,
-		"help": "Enter a path relative to `https://api.scrapingrabbit.com`. For example: `/v1/youtube/transcript`. All endpoints: https://scrapingrabbit.com/docs"
+		"help": "Enter a path relative to `https://api.scrapingrabbit.com/v1`, for example `/account/credits`. A leading `/v1` is also accepted. All endpoints: https://scrapingrabbit.com/docs"
 	},
 	{
 		"name": "qs",
