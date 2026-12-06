@@ -94,16 +94,40 @@ const modules = featured.map(([id, kind]) => {
 		url: path,
 		method: 'GET',
 		qs: Object.fromEntries(params.map((p) => [p.name, `{{parameters.${p.name}}}`])),
-		response: isList ? { iterate: '{{body.data}}', output: '{{item}}' } : { output: '{{body.data}}' },
+		// Make requires a limit on search modules; the API returns one page, so the limit only trims it.
+		response: isList ? { iterate: '{{body.data}}', output: '{{item}}', limit: '{{parameters.limit}}' } : { output: '{{body.data}}' },
 	});
 	write(join(dir, 'static-parameters.json'), []);
-	write(
-		join(dir, 'mappable-parameters.json'),
-		params.map((p) => ({ name: p.name, type: 'text', label: firstSentence(p.description ?? p.name), help: p.description ?? '', required: Boolean(p.required) })),
-	);
+	write(join(dir, 'mappable-parameters.json'), [
+		...params.map((p) => ({ name: p.name, type: 'text', label: firstSentence(p.description ?? p.name), help: p.description ?? '', required: Boolean(p.required) })),
+		...(isList ? [{ name: 'limit', type: 'uinteger', label: 'Limit', help: 'Maximum number of results to return.', default: 10, required: true }] : []),
+	]);
 	write(join(dir, 'interface.json'), example && typeof example === 'object' && !Array.isArray(example) ? interfaceOf(example) : []);
 	write(join(dir, 'samples.json'), example ?? {});
 	return name;
 });
+
+// Universal module (Make requires one): any GET path on the API with the app's connection. The URL stays relative to
+// the API host so the key can never be sent to another server.
+const universal = join(out, 'modules', 'makeApiCall');
+write(join(universal, 'metadata.json'), { name: 'makeApiCall', label: 'Make an API Call', description: 'Performs an arbitrary authorized API call.', type: 'universal', connection: 'scrapingrabbit' });
+write(join(universal, 'communication.json'), {
+	url: 'https://api.scrapingrabbit.com/{{parameters.url}}',
+	method: 'GET',
+	qs: { '{{...}}': "{{toCollection(parameters.qs, 'key', 'value')}}" },
+	response: { output: { body: '{{body}}', headers: '{{headers}}', statusCode: '{{statusCode}}' } },
+});
+write(join(universal, 'static-parameters.json'), []);
+write(join(universal, 'mappable-parameters.json'), [
+	{ name: 'url', type: 'text', label: 'URL', required: true, help: 'Enter a path relative to `https://api.scrapingrabbit.com`. For example: `/v1/youtube/transcript`. All endpoints: https://scrapingrabbit.com/docs' },
+	{ name: 'qs', type: 'array', label: 'Query String', spec: [{ name: 'key', type: 'text', label: 'Key' }, { name: 'value', type: 'text', label: 'Value' }] },
+]);
+write(join(universal, 'interface.json'), [
+	{ name: 'body', type: 'any', label: 'Body' },
+	{ name: 'headers', type: 'collection', label: 'Headers' },
+	{ name: 'statusCode', type: 'number', label: 'Status code' },
+]);
+write(join(universal, 'samples.json'), { body: { success: true, data: { credits: 94 } }, headers: {}, statusCode: 200 });
+modules.push('makeApiCall');
 
 console.log(`Wrote base, connection and ${modules.length} modules to ${out}`);

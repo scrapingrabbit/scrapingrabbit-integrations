@@ -6,6 +6,7 @@
 	},
 	"response": {
 		"iterate": "{{body.data}}",
-		"output": "{{item}}"
+		"output": "{{item}}",
+		"limit": "{{parameters.limit}}"
 	}
 }

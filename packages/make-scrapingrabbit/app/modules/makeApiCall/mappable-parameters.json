@@ -1,0 +1,26 @@
+[
+	{
+		"name": "url",
+		"type": "text",
+		"label": "URL",
+		"required": true,
+		"help": "Enter a path relative to `https://api.scrapingrabbit.com`. For example: `/v1/youtube/transcript`. All endpoints: https://scrapingrabbit.com/docs"
+	},
+	{
+		"name": "qs",
+		"type": "array",
+		"label": "Query String",
+		"spec": [
+			{
+				"name": "key",
+				"type": "text",
+				"label": "Key"
+			},
+			{
+				"name": "value",
+				"type": "text",
+				"label": "Value"
+			}
+		]
+	}
+]

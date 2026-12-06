@@ -1,0 +1,10 @@
+{
+	"body": {
+		"success": true,
+		"data": {
+			"credits": 94
+		}
+	},
+	"headers": {},
+	"statusCode": 200
+}

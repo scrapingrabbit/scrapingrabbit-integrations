@@ -5,5 +5,13 @@
 		"label": "Domain name",
 		"help": "Domain name. Enter a domain such as example.com. Links are cleaned up for you.",
 		"required": true
+	},
+	{
+		"name": "limit",
+		"type": "uinteger",
+		"label": "Limit",
+		"help": "Maximum number of results to return.",
+		"default": 10,
+		"required": true
 	}
 ]

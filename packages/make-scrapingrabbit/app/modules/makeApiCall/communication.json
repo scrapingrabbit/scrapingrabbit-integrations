@@ -1,0 +1,14 @@
+{
+	"url": "https://api.scrapingrabbit.com/{{parameters.url}}",
+	"method": "GET",
+	"qs": {
+		"{{...}}": "{{toCollection(parameters.qs, 'key', 'value')}}"
+	},
+	"response": {
+		"output": {
+			"body": "{{body}}",
+			"headers": "{{headers}}",
+			"statusCode": "{{statusCode}}"
+		}
+	}
+}

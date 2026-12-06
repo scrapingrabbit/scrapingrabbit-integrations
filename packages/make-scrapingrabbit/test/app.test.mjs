@@ -7,7 +7,7 @@ import { test } from 'node:test';
 const read = (rel) => JSON.parse(readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8'));
 const spec = JSON.parse(readFileSync(new URL('../../../spec/openapi.json', import.meta.url), 'utf8'));
 const featured = Object.keys(JSON.parse(readFileSync(new URL('../../../spec/featured-operations.json', import.meta.url), 'utf8'))).filter((k) => !k.startsWith('_'));
-const moduleNames = readdirSync(new URL('../app/modules', import.meta.url));
+const moduleNames = readdirSync(new URL('../app/modules', import.meta.url)).filter((name) => name !== 'makeApiCall');
 
 test('base sends the connection key in x-api-key and scrubs it from logs', () => {
 	const base = read('app/base.json');
@@ -40,7 +40,10 @@ test('each module calls its spec path and maps every query parameter', () => {
 		assert.ok(specOp, `${name}: ${meta.path} not in spec`);
 		assert.equal(comm.url, meta.path);
 		assert.equal(comm.method, 'GET');
-		if (meta.type === 'search') assert.deepEqual(comm.response, { iterate: '{{body.data}}', output: '{{item}}' });
+		if (meta.type === 'search') {
+			assert.deepEqual(comm.response, { iterate: '{{body.data}}', output: '{{item}}', limit: '{{parameters.limit}}' });
+			assert.equal(mappable.pop().name, 'limit');
+		}
 		else assert.equal(comm.response.output, '{{body.data}}');
 		const specParams = (specOp.parameters ?? []).map((p) => p.name);
 		assert.deepEqual(mappable.map((p) => p.name), specParams);
@@ -58,4 +61,12 @@ test('interface fields match the keys of the saved sample', () => {
 		const iface = read(`app/modules/${name}/interface.json`);
 		assert.deepEqual(iface.map((f) => f.name), Object.keys(sample), name);
 	}
+});
+
+test('universal module keeps the URL relative to the API host', () => {
+	const meta = read('app/modules/makeApiCall/metadata.json');
+	const comm = read('app/modules/makeApiCall/communication.json');
+	assert.equal(meta.type, 'universal');
+	assert.equal(meta.label, 'Make an API Call');
+	assert.equal(comm.url, 'https://api.scrapingrabbit.com/{{parameters.url}}');
 });
