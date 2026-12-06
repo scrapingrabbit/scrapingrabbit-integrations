@@ -70,6 +70,9 @@
       "name": "Spotify"
     },
     {
+      "name": "Apple Music"
+    },
+    {
       "name": "Account"
     }
   ],
@@ -12836,6 +12839,741 @@
                     "timestamp": "2026-12-06T20:30:16.267Z",
                     "apiVersion": "1.0",
                     "engine": "spotify_search"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/apple-music/search": {
+      "get": {
+        "operationId": "appleMusicSearch",
+        "summary": "Apple Music Search API",
+        "description": "Search Apple Music for songs, albums, artists or music videos, with ids, links, artwork, release dates and prices. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+        "tags": [
+          "Apple Music"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "description": "Search words, up to 200 characters.",
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+            },
+            "example": "daft punk"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "description": "What to search: song, album, artist or music-video. Defaults to song.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "song",
+                "album",
+                "artist",
+                "music-video"
+              ],
+              "default": "song"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "A two-letter store code like us or gb. Defaults to us.",
+            "schema": {
+              "type": "string",
+              "maxLength": 2,
+              "pattern": "^[A-Za-z]{2}$"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Results to return, 1 to 200. Defaults to 25.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 25
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                },
+                "example": {
+                  "success": true,
+                  "message": "OK",
+                  "data": {
+                    "query": "daft punk",
+                    "type": "song",
+                    "country": "us",
+                    "results": [
+                      {
+                        "type": "song",
+                        "id": 697195462,
+                        "name": "One More Time",
+                        "artist": {
+                          "id": 5468295,
+                          "name": "Daft Punk",
+                          "url": "https://music.apple.com/us/artist/daft-punk/5468295"
+                        },
+                        "album": {
+                          "id": 697194953,
+                          "name": "Discovery"
+                        },
+                        "track_number": 1,
+                        "disc_number": 1,
+                        "duration_ms": 320357,
+                        "release_date": "2000-11-30T08:00:00Z",
+                        "genre": "Dance",
+                        "explicit": false,
+                        "price": 1.29,
+                        "currency": "USD",
+                        "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5d/93/d8/5d93d83f-ad1e-da4d-1d79-9937bdff24ec/mzaf_14396932211949300852.plus.aac.p.m4a",
+                        "streamable": true,
+                        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fd/4a/77/fd4a77db-0ebc-d043-41a2-f32fa1bb0fb4/dj.qrikkdwj.jpg/600x600bb.jpg",
+                        "url": "https://music.apple.com/us/album/one-more-time/697194953"
+                      },
+                      {
+                        "type": "song",
+                        "id": 617154366,
+                        "name": "Get Lucky",
+                        "artist": {
+                          "id": 5468295,
+                          "name": "Daft Punk, Pharrell Williams & Nile Rodgers",
+                          "url": "https://music.apple.com/us/artist/daft-punk/5468295"
+                        },
+                        "album": {
+                          "id": 617154241,
+                          "name": "Random Access Memories"
+                        },
+                        "track_number": 8,
+                        "disc_number": 1,
+                        "duration_ms": 369629,
+                        "release_date": "2013-04-19T07:00:00Z",
+                        "genre": "Pop",
+                        "explicit": false,
+                        "price": 1.29,
+                        "currency": "USD",
+                        "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/57/a5/85/57a585aa-f1bc-7619-881b-f8a04a5541d5/mzaf_6906185026678279401.plus.aac.p.m4a",
+                        "streamable": true,
+                        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e8/43/5f/e8435ffa-b6b9-b171-40ab-4ff3959ab661/886443919266.jpg/600x600bb.jpg",
+                        "url": "https://music.apple.com/us/album/get-lucky/617154241"
+                      },
+                      {
+                        "type": "song",
+                        "id": 696886431,
+                        "name": "Around the World",
+                        "artist": {
+                          "id": 5468295,
+                          "name": "Daft Punk",
+                          "url": "https://music.apple.com/us/artist/daft-punk/5468295"
+                        },
+                        "album": {
+                          "id": 696884422,
+                          "name": "Homework"
+                        },
+                        "track_number": 7,
+                        "disc_number": 1,
+                        "duration_ms": 429533,
+                        "release_date": "1997-01-20T08:00:00Z",
+                        "genre": "Dance",
+                        "explicit": false,
+                        "price": 1.29,
+                        "currency": "USD",
+                        "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4c/a5/d7/4ca5d77c-d5d9-efeb-9838-600f5b60bde8/mzaf_7271503176898847087.plus.aac.p.m4a",
+                        "streamable": true,
+                        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/34/8d/c7/348dc71c-d75e-9baf-671a-994e9e74b018/dj.pimdxdmf.jpg/600x600bb.jpg",
+                        "url": "https://music.apple.com/us/album/around-the-world/696884422"
+                      }
+                    ]
+                  },
+                  "meta": {
+                    "timestamp": "2026-12-06T20:44:39.389Z",
+                    "apiVersion": "1.0",
+                    "engine": "apple_music_search"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/apple-music/artist": {
+      "get": {
+        "operationId": "appleMusicArtist",
+        "summary": "Apple Music Artist API",
+        "description": "An Apple Music artist: name, genre, link and the artist's albums and songs. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+        "tags": [
+          "Apple Music"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "description": "An Apple Music artist link like https://music.apple.com/us/artist/<name>/<id>.",
+            "schema": {
+              "type": "string",
+              "maxLength": 2000,
+              "pattern": "^https:\\/\\/music\\.apple\\.com\\/[A-Za-z]{2}\\/artist\\/([^\\/?#\\s]+\\/)?\\d{1,15}\\/?([?#]\\S*)?$"
+            },
+            "example": "https://music.apple.com/us/artist/daft-punk/5468295"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                },
+                "example": {
+                  "success": true,
+                  "message": "OK",
+                  "data": {
+                    "type": "artist",
+                    "id": 5468295,
+                    "name": "Daft Punk",
+                    "genre": "Dance",
+                    "url": "https://music.apple.com/us/artist/daft-punk/5468295",
+                    "albums": [
+                      {
+                        "type": "album",
+                        "id": 617154241,
+                        "name": "Random Access Memories",
+                        "artist": {
+                          "id": 5468295,
+                          "name": "Daft Punk",
+                          "url": "https://music.apple.com/us/artist/daft-punk/5468295"
+                        },
+                        "track_count": 14,
+                        "release_date": "2013-05-17T07:00:00Z",
+                        "genre": "Pop",
+                        "copyright": "℗ 2013 Daft Life Limited under exclusive license to Columbia Records, a Division of Sony Music Entertainment",
+                        "explicit": false,
+                        "price": 11.99,
+                        "currency": "USD",
+                        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e8/43/5f/e8435ffa-b6b9-b171-40ab-4ff3959ab661/886443919266.jpg/600x600bb.jpg",
+                        "url": "https://music.apple.com/us/album/random-access-memories/617154241"
+                      },
+                      {
+                        "type": "album",
+                        "id": 697194953,
+                        "name": "Discovery",
+                        "artist": {
+                          "id": 5468295,
+                          "name": "Daft Punk",
+                          "url": "https://music.apple.com/us/artist/daft-punk/5468295"
+                        },
+                        "track_count": 14,
+                        "release_date": "2001-03-12T08:00:00Z",
+                        "genre": "Dance",
+                        "copyright": "℗ 2001 Daft Life Limited",
+                        "explicit": false,
+                        "price": 9.99,
+                        "currency": "USD",
+                        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fd/4a/77/fd4a77db-0ebc-d043-41a2-f32fa1bb0fb4/dj.qrikkdwj.jpg/600x600bb.jpg",
+                        "url": "https://music.apple.com/us/album/discovery/697194953"
+                      },
+                      {
+                        "type": "album",
+                        "id": 664332737,
+                        "name": "Get Lucky (feat. Pharrell Williams & Nile Rodgers) [Daft Punk Remix]",
+                        "artist": {
+                          "id": 5468295,
+                          "name": "Daft Punk",
+                          "url": "https://music.apple.com/us/artist/daft-punk/5468295"
+                        },
+                        "track_count": 1,
+                        "release_date": "2013-07-03T07:00:00Z",
+                        "genre": "Pop",
+                        "copyright": "℗ 2013 Daft Life Limited under exclusive license to Columbia Records, a Division of Sony Music Entertainment",
+                        "explicit": false,
+                        "price": 1.29,
+                        "currency": "USD",
+                        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/ba/58/0c/ba580cb1-a7e2-4771-e1a9-244f32ba15a4/886444079006.jpg/600x600bb.jpg",
+                        "url": "https://music.apple.com/us/album/get-lucky-feat-pharrell-williams-nile-rodgers-daft/664332737"
+                      }
+                    ],
+                    "songs": [
+                      {
+                        "type": "song",
+                        "id": 617154366,
+                        "name": "Get Lucky",
+                        "artist": {
+                          "id": 5468295,
+                          "name": "Daft Punk, Pharrell Williams & Nile Rodgers",
+                          "url": "https://music.apple.com/us/artist/daft-punk/5468295"
+                        },
+                        "album": {
+                          "id": 617154241,
+                          "name": "Random Access Memories"
+                        },
+                        "track_number": 8,
+                        "disc_number": 1,
+                        "duration_ms": 369629,
+                        "release_date": "2013-04-19T07:00:00Z",
+                        "genre": "Pop",
+                        "explicit": false,
+                        "price": 1.29,
+                        "currency": "USD",
+                        "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/57/a5/85/57a585aa-f1bc-7619-881b-f8a04a5541d5/mzaf_6906185026678279401.plus.aac.p.m4a",
+                        "streamable": true,
+                        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e8/43/5f/e8435ffa-b6b9-b171-40ab-4ff3959ab661/886443919266.jpg/600x600bb.jpg",
+                        "url": "https://music.apple.com/us/album/get-lucky/617154241"
+                      },
+                      {
+                        "type": "song",
+                        "id": 697195462,
+                        "name": "One More Time",
+                        "artist": {
+                          "id": 5468295,
+                          "name": "Daft Punk",
+                          "url": "https://music.apple.com/us/artist/daft-punk/5468295"
+                        },
+                        "album": {
+                          "id": 697194953,
+                          "name": "Discovery"
+                        },
+                        "track_number": 1,
+                        "disc_number": 1,
+                        "duration_ms": 320357,
+                        "release_date": "2000-11-30T08:00:00Z",
+                        "genre": "Dance",
+                        "explicit": false,
+                        "price": 1.29,
+                        "currency": "USD",
+                        "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5d/93/d8/5d93d83f-ad1e-da4d-1d79-9937bdff24ec/mzaf_14396932211949300852.plus.aac.p.m4a",
+                        "streamable": true,
+                        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fd/4a/77/fd4a77db-0ebc-d043-41a2-f32fa1bb0fb4/dj.qrikkdwj.jpg/600x600bb.jpg",
+                        "url": "https://music.apple.com/us/album/one-more-time/697194953"
+                      },
+                      {
+                        "type": "song",
+                        "id": 617154363,
+                        "name": "Lose Yourself to Dance",
+                        "artist": {
+                          "id": 5468295,
+                          "name": "Daft Punk & Pharrell Williams",
+                          "url": "https://music.apple.com/us/artist/daft-punk/5468295"
+                        },
+                        "album": {
+                          "id": 617154241,
+                          "name": "Random Access Memories"
+                        },
+                        "track_number": 6,
+                        "disc_number": 1,
+                        "duration_ms": 353896,
+                        "release_date": "2013-05-17T07:00:00Z",
+                        "genre": "Pop",
+                        "explicit": false,
+                        "price": 1.29,
+                        "currency": "USD",
+                        "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3b/77/0c/3b770ccc-3d91-5ed4-7b6c-44ff48393fdd/mzaf_1731026751738920688.plus.aac.p.m4a",
+                        "streamable": true,
+                        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e8/43/5f/e8435ffa-b6b9-b171-40ab-4ff3959ab661/886443919266.jpg/600x600bb.jpg",
+                        "url": "https://music.apple.com/us/album/lose-yourself-to-dance/617154241"
+                      }
+                    ]
+                  },
+                  "meta": {
+                    "timestamp": "2026-12-06T20:44:39.430Z",
+                    "apiVersion": "1.0",
+                    "engine": "apple_music_artist"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/apple-music/album": {
+      "get": {
+        "operationId": "appleMusicAlbum",
+        "summary": "Apple Music Album API",
+        "description": "An Apple Music album: name, artist, release date, genre, copyright, price, artwork and the track list. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+        "tags": [
+          "Apple Music"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "description": "An Apple Music album link like https://music.apple.com/us/album/<name>/<id>. A link to one song of an album (with ?i=) belongs to the track endpoint.",
+            "schema": {
+              "type": "string",
+              "maxLength": 2000,
+              "pattern": "^https:\\/\\/music\\.apple\\.com\\/[A-Za-z]{2}\\/(?![^#\\s]*[?&]i=)album\\/([^\\/?#\\s]+\\/)?\\d{1,15}\\/?([?#]\\S*)?$"
+            },
+            "example": "https://music.apple.com/us/album/random-access-memories/617154241"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                },
+                "example": {
+                  "success": true,
+                  "message": "OK",
+                  "data": {
+                    "type": "album",
+                    "id": 617154241,
+                    "name": "Random Access Memories",
+                    "artist": {
+                      "id": 5468295,
+                      "name": "Daft Punk",
+                      "url": "https://music.apple.com/us/artist/daft-punk/5468295"
+                    },
+                    "track_count": 14,
+                    "release_date": "2013-05-17T07:00:00Z",
+                    "genre": "Pop",
+                    "copyright": "℗ 2013 Daft Life Limited under exclusive license to Columbia Records, a Division of Sony Music Entertainment",
+                    "explicit": false,
+                    "price": 11.99,
+                    "currency": "USD",
+                    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e8/43/5f/e8435ffa-b6b9-b171-40ab-4ff3959ab661/886443919266.jpg/600x600bb.jpg",
+                    "url": "https://music.apple.com/us/album/random-access-memories/617154241",
+                    "tracks": [
+                      {
+                        "type": "song",
+                        "id": 617154353,
+                        "name": "Give Life Back to Music",
+                        "artist": {
+                          "id": 5468295,
+                          "name": "Daft Punk",
+                          "url": "https://music.apple.com/us/artist/daft-punk/5468295"
+                        },
+                        "album": {
+                          "id": 617154241,
+                          "name": "Random Access Memories"
+                        },
+                        "track_number": 1,
+                        "disc_number": 1,
+                        "duration_ms": 274403,
+                        "release_date": "2013-05-17T07:00:00Z",
+                        "genre": "Pop",
+                        "explicit": false,
+                        "price": 1.29,
+                        "currency": "USD",
+                        "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f1/20/87/f12087fe-44df-d6fa-9fc6-5cd87d56cfef/mzaf_17737854447914578103.plus.aac.p.m4a",
+                        "streamable": true,
+                        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e8/43/5f/e8435ffa-b6b9-b171-40ab-4ff3959ab661/886443919266.jpg/600x600bb.jpg",
+                        "url": "https://music.apple.com/us/album/give-life-back-to-music/617154241"
+                      },
+                      {
+                        "type": "song",
+                        "id": 617154354,
+                        "name": "The Game of Love",
+                        "artist": {
+                          "id": 5468295,
+                          "name": "Daft Punk",
+                          "url": "https://music.apple.com/us/artist/daft-punk/5468295"
+                        },
+                        "album": {
+                          "id": 617154241,
+                          "name": "Random Access Memories"
+                        },
+                        "track_number": 2,
+                        "disc_number": 1,
+                        "duration_ms": 322149,
+                        "release_date": "2013-05-17T07:00:00Z",
+                        "genre": "Pop",
+                        "explicit": false,
+                        "price": 1.29,
+                        "currency": "USD",
+                        "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/69/68/74/696874eb-0abc-b92b-56a2-c78c4a7113aa/mzaf_17278107372138790000.plus.aac.p.m4a",
+                        "streamable": true,
+                        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e8/43/5f/e8435ffa-b6b9-b171-40ab-4ff3959ab661/886443919266.jpg/600x600bb.jpg",
+                        "url": "https://music.apple.com/us/album/the-game-of-love/617154241"
+                      },
+                      {
+                        "type": "song",
+                        "id": 617154360,
+                        "name": "Giorgio by Moroder",
+                        "artist": {
+                          "id": 5468295,
+                          "name": "Daft Punk",
+                          "url": "https://music.apple.com/us/artist/daft-punk/5468295"
+                        },
+                        "album": {
+                          "id": 617154241,
+                          "name": "Random Access Memories"
+                        },
+                        "track_number": 3,
+                        "disc_number": 1,
+                        "duration_ms": 544629,
+                        "release_date": "2013-05-17T07:00:00Z",
+                        "genre": "Pop",
+                        "explicit": false,
+                        "price": 1.29,
+                        "currency": "USD",
+                        "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/df/06/62/df066260-84b2-afd6-8ac2-42ce1db00900/mzaf_7704112998481229652.plus.aac.p.m4a",
+                        "streamable": true,
+                        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e8/43/5f/e8435ffa-b6b9-b171-40ab-4ff3959ab661/886443919266.jpg/600x600bb.jpg",
+                        "url": "https://music.apple.com/us/album/giorgio-by-moroder/617154241"
+                      }
+                    ]
+                  },
+                  "meta": {
+                    "timestamp": "2026-12-06T20:44:39.461Z",
+                    "apiVersion": "1.0",
+                    "engine": "apple_music_album"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/apple-music/track": {
+      "get": {
+        "operationId": "appleMusicTrack",
+        "summary": "Apple Music Track API",
+        "description": "One Apple Music song: name, artist, album, track number, length, release date, genre, price, preview link and artwork. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+        "tags": [
+          "Apple Music"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "description": "An Apple Music song link: https://music.apple.com/us/song/<name>/<id>, or an album link with ?i=<song id>.",
+            "schema": {
+              "type": "string",
+              "maxLength": 2000,
+              "pattern": "^https:\\/\\/music\\.apple\\.com\\/[A-Za-z]{2}\\/(song\\/([^\\/?#\\s]+\\/)?\\d{1,15}|album\\/([^\\/?#\\s]+\\/)?\\d{1,15}\\/?\\?(?=([^#\\s]*&)?i=\\d{1,15}(&|#|$))[^#\\s]*)\\/?([?#]\\S*)?$"
+            },
+            "example": "https://music.apple.com/us/album/get-lucky-feat-pharrell-williams-nile-rodgers/617154241?i=617154366"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                },
+                "example": {
+                  "success": true,
+                  "message": "OK",
+                  "data": {
+                    "type": "song",
+                    "id": 617154366,
+                    "name": "Get Lucky",
+                    "artist": {
+                      "id": 5468295,
+                      "name": "Daft Punk, Pharrell Williams & Nile Rodgers",
+                      "url": "https://music.apple.com/us/artist/daft-punk/5468295"
+                    },
+                    "album": {
+                      "id": 617154241,
+                      "name": "Random Access Memories"
+                    },
+                    "track_number": 8,
+                    "disc_number": 1,
+                    "duration_ms": 369629,
+                    "release_date": "2013-04-19T07:00:00Z",
+                    "genre": "Pop",
+                    "explicit": false,
+                    "price": 1.29,
+                    "currency": "USD",
+                    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/57/a5/85/57a585aa-f1bc-7619-881b-f8a04a5541d5/mzaf_6906185026678279401.plus.aac.p.m4a",
+                    "streamable": true,
+                    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e8/43/5f/e8435ffa-b6b9-b171-40ab-4ff3959ab661/886443919266.jpg/600x600bb.jpg",
+                    "url": "https://music.apple.com/us/album/get-lucky/617154241"
+                  },
+                  "meta": {
+                    "timestamp": "2026-12-06T20:44:39.485Z",
+                    "apiVersion": "1.0",
+                    "engine": "apple_music_track"
                   }
                 }
               }
