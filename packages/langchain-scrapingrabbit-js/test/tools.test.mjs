@@ -12,8 +12,8 @@ function fakeFetch(reply) {
   const calls = [];
   const fn = async (url, init) => {
     calls.push({ url: String(url), headers: init.headers });
-    const { status = 200, body } = reply(String(url));
-    return new Response(typeof body === "string" ? body : JSON.stringify(body), { status });
+    const { status = 200, body, headers = {} } = reply(String(url));
+    return new Response(typeof body === "string" ? body : JSON.stringify(body), { status, headers });
   };
   fn.calls = calls;
   return fn;
@@ -60,6 +60,26 @@ test("API refusal comes back as readable text from the tool, and as ScrapingRabb
   assert.match(out, /^Error: PAYMENT_REQUIRED: Out of credits\./);
   const client = new ScrapingRabbitClient({ apiKey: KEY, fetch });
   await assert.rejects(() => client.call("tiktok_profile_viewer", { username: "x" }), (err) => err instanceof ScrapingRabbitError && err.status === 402 && err.code === "PAYMENT_REQUIRED");
+});
+
+test("429 surfaces the API code and message and when to retry", async () => {
+  const fetch = fakeFetch(() => ({ status: 429, headers: { "retry-after": "12" }, body: { success: false, code: "RATE_LIMITED", message: "Too many requests for your plan this minute." } }));
+  const client = new ScrapingRabbitClient({ apiKey: KEY, fetch });
+  await assert.rejects(
+    () => client.call("email_verifier", { email: "a@b.co" }),
+    (err) => err.status === 429 && err.code === "RATE_LIMITED" && err.message === "RATE_LIMITED: Too many requests for your plan this minute. Retry after 12 seconds.",
+  );
+  const tool = new ScrapingRabbitTool({ endpoint: "email_verifier", apiKey: KEY, fetch });
+  assert.match(await tool.invoke({ email: "a@b.co" }), /^Error: RATE_LIMITED: .*Retry after 12 seconds\./);
+});
+
+test("504 UPSTREAM_TIMEOUT surfaces the code and message and suggests retrying", async () => {
+  const fetch = fakeFetch(() => ({ status: 504, body: { success: false, code: "UPSTREAM_TIMEOUT", message: "The source took too long." } }));
+  const client = new ScrapingRabbitClient({ apiKey: KEY, fetch });
+  await assert.rejects(
+    () => client.call("tiktok_transcript", { url: "https://www.tiktok.com/@a/video/1" }),
+    (err) => err.status === 504 && err.code === "UPSTREAM_TIMEOUT" && /^UPSTREAM_TIMEOUT: The source took too long\. .*retrying/.test(err.message),
+  );
 });
 
 test("non-JSON and network failures become errors without leaking the key", async () => {

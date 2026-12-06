@@ -23,6 +23,8 @@ async function loadSpec(from) {
 
 const API_BASE = 'https://api.scrapingrabbit.com/v1';
 const SANITIZE = { sanitize: ['request.headers.x-api-key'] };
+const API_ERROR = '[{{statusCode}}] {{ifempty(body.code, "ERROR")}}: {{ifempty(body.message, "ScrapingRabbit request failed")}}';
+const RETRY_HINT = 'This is usually temporary; retrying the same call often works. Nothing was charged.';
 const firstSentence = (text) => (text.match(/^[^.]*\./) ?? [text])[0].replace(/\.$/, '').trim();
 const humanize = (key) => key.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
 
@@ -59,7 +61,15 @@ rmSync(out, { recursive: true, force: true });
 write(join(out, 'base.json'), {
 	baseUrl: API_BASE,
 	headers: { 'x-api-key': '{{connection.apiKey}}', accept: 'application/json' },
-	response: { error: { message: '[{{statusCode}}] {{ifempty(body.code, "ERROR")}}: {{ifempty(body.message, "ScrapingRabbit request failed")}}' } },
+	// Every error shows the API's code and message. 429 is a RateLimitError and 502/503/504 a ConnectionError, the types
+	// Make can retry (with "Allow storing of incomplete executions" on); their message also says to retry.
+	response: {
+		error: {
+			message: API_ERROR,
+			429: { type: 'RateLimitError', message: `${API_ERROR} Retry after {{ifempty(headers['retry-after'], 'a few')}} seconds.` },
+			...Object.fromEntries([502, 503, 504].map((status) => [status, { type: 'ConnectionError', message: `${API_ERROR} ${RETRY_HINT}` }])),
+		},
+	},
 	log: SANITIZE,
 });
 

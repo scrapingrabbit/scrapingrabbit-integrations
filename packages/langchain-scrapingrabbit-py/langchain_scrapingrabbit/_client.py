@@ -54,8 +54,19 @@ def _data_or_raise(response: httpx.Response) -> Any:
     if not response.is_success or not isinstance(body, dict) or body.get("success") is False:
         code = body.get("code") if isinstance(body, dict) else None
         reason = (body.get("message") if isinstance(body, dict) else None) or f"HTTP {response.status_code}"
-        raise ScrapingRabbitError(f"{code}: {reason}" if code else reason, response.status_code, code)
+        message = _with_next_step(f"{code}: {reason}" if code else reason, response)
+        raise ScrapingRabbitError(message, response.status_code, code)
     return body.get("data")
+
+
+def _with_next_step(message: str, response: httpx.Response) -> str:
+    """Adds what to do next for rate limits and timeouts. Failed calls are not charged."""
+    if response.status_code == 429:
+        retry_after = response.headers.get("retry-after")
+        return f"{message} Retry after {retry_after} seconds." if retry_after else f"{message} Wait a moment and retry."
+    if response.status_code in (502, 503, 504):
+        return f"{message} This is usually temporary; retrying the same call often works. Nothing was charged."
+    return message
 
 
 class ScrapingRabbitClient:

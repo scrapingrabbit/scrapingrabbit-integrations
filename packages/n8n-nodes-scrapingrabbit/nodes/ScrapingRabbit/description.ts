@@ -1,5 +1,6 @@
 import type { INodeProperties, INodePropertyOptions } from 'n8n-workflow';
 
+import { throwOnApiError } from './errors';
 import { operations, type GeneratedOperation } from './operations.generated';
 
 /**
@@ -38,10 +39,11 @@ export function buildProperties(list: GeneratedOperation[] = operations): INodeP
 				action: op.action,
 				description: `${op.action}. Costs ${op.credits} ${op.credits === 1 ? 'credit' : 'credits'} per successful call.`,
 				routing: {
-					request: { method: 'GET' as const, url: op.path },
+					// n8n would replace a 429's message with its own; throwOnApiError keeps the API's code and message instead.
+					request: { method: 'GET' as const, url: op.path, ignoreHttpStatusErrors: true },
 					output: {
 						// Every success comes in { success, data, meta }; output the data so it maps straight into the next node.
-						postReceive: [{ type: 'rootProperty' as const, properties: { property: 'data' } }],
+						postReceive: [throwOnApiError, { type: 'rootProperty' as const, properties: { property: 'data' } }],
 					},
 				},
 			}))

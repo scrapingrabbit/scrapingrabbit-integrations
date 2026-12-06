@@ -27,7 +27,7 @@ test('each resource option has an operation picker, and options carry an action'
 	for (const op of allOps) {
 		assert.ok(op.action && op.action.length > 5, `${op.value} has no action`);
 		assert.equal(op.routing.request.method, 'GET');
-		assert.equal(op.routing.output.postReceive[0].properties.property, 'data');
+		assert.equal(op.routing.output.postReceive[1].properties.property, 'data');
 	}
 });
 
@@ -56,4 +56,47 @@ test('credential sends the key in x-api-key and tests against the free balance e
 	assert.equal(cred.authenticate.properties.headers['x-api-key'], '={{$credentials.apiKey}}');
 	assert.equal(cred.test.request.url, '/account/credits');
 	assert.equal(cred.properties[0].typeOptions.password, true);
+});
+
+// Error responses: requests skip n8n's generic HTTP error (which rewrites 429 messages), and the first postReceive
+// step turns the API's error body into a NodeApiError carrying its code and message.
+const node = { name: 'ScrapingRabbit', type: 'n8n-nodes-scrapingrabbit.scrapingRabbit', typeVersion: 1, position: [0, 0], parameters: {} };
+const context = { getNode: () => node };
+const [throwOnApiError] = allOps[0].routing.output.postReceive;
+
+test('every operation ignores HTTP status errors and checks the body first', () => {
+	for (const op of allOps) {
+		assert.equal(op.routing.request.ignoreHttpStatusErrors, true);
+		assert.equal(typeof op.routing.output.postReceive[0], 'function');
+	}
+});
+
+test('429 keeps the API code and message and says when to retry', async () => {
+	const response = { statusCode: 429, headers: { 'retry-after': '12' }, body: { success: false, code: 'RATE_LIMITED', message: 'Too many requests for your plan this minute.' } };
+	await assert.rejects(() => throwOnApiError.call(context, [{ json: response.body }], response), (err) => {
+		assert.equal(err.name, 'NodeApiError');
+		assert.equal(err.message, 'RATE_LIMITED: Too many requests for your plan this minute.');
+		assert.match(err.description, /Retry after 12 seconds/);
+		assert.equal(err.httpCode, '429');
+		return true;
+	});
+});
+
+test('504 UPSTREAM_TIMEOUT keeps the code and message and suggests retrying', async () => {
+	const response = { statusCode: 504, headers: {}, body: { success: false, code: 'UPSTREAM_TIMEOUT', message: 'The source took too long.' } };
+	await assert.rejects(() => throwOnApiError.call(context, [{ json: response.body }], response), (err) => {
+		assert.equal(err.message, 'UPSTREAM_TIMEOUT: The source took too long.');
+		assert.match(err.description, /retrying/);
+		assert.equal(err.httpCode, '504');
+		return true;
+	});
+});
+
+test('other refusals and non-JSON errors still throw; successes pass through', async () => {
+	const refused = { statusCode: 402, headers: {}, body: { success: false, code: 'PAYMENT_REQUIRED', message: 'Not enough credits.' } };
+	await assert.rejects(() => throwOnApiError.call(context, [], refused), /PAYMENT_REQUIRED: Not enough credits\./);
+	const html = { statusCode: 502, headers: {}, body: '<html>bad gateway</html>' };
+	await assert.rejects(() => throwOnApiError.call(context, [], html), /HTTP 502/);
+	const items = [{ json: { success: true, data: { credits: 5 } } }];
+	assert.equal(await throwOnApiError.call(context, items, { statusCode: 200, headers: {}, body: items[0].json }), items);
 });

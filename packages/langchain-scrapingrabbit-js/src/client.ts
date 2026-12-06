@@ -24,6 +24,15 @@ export class ScrapingRabbitError extends Error {
   }
 }
 
+/** "CODE: message" from the API's error body, plus what to do next for rate limits and timeouts. Failed calls are not charged. */
+export function errorMessage(status: number, body: { code?: string; message?: string } | null, retryAfter: string | null = null): string {
+  const reason = body?.message ?? `HTTP ${status}`;
+  let text = `${body?.code ? `${body.code}: ` : ""}${reason}`;
+  if (status === 429) text += retryAfter ? ` Retry after ${retryAfter} seconds.` : " Wait a moment and retry.";
+  else if (status === 502 || status === 503 || status === 504) text += " This is usually temporary; retrying the same call often works. Nothing was charged.";
+  return text;
+}
+
 export function findEndpoint(name: string): Endpoint {
   const endpoint = ENDPOINTS.find((e) => e.name === name || e.path === name);
   if (!endpoint) throw new Error(`Unknown ScrapingRabbit endpoint "${name}". Known: ${ENDPOINTS.map((e) => e.name).join(", ")}`);
@@ -77,8 +86,7 @@ export class ScrapingRabbitClient {
       // Not JSON; handled below.
     }
     if (!response.ok || !body || body.success === false) {
-      const reason = body?.message ?? `HTTP ${response.status}`;
-      throw new ScrapingRabbitError(`${body?.code ? `${body.code}: ` : ""}${reason}`, response.status, body?.code ?? null);
+      throw new ScrapingRabbitError(errorMessage(response.status, body, response.headers.get("retry-after")), response.status, body?.code ?? null);
     }
     return body.data;
   }

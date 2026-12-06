@@ -17,6 +17,16 @@ test('base sends the connection key in x-api-key and scrubs it from logs', () =>
 	assert.match(base.response.error.message, /body\.code/);
 });
 
+test('429 and 504 keep the API code and message; 429 says when to retry, 504 suggests retrying', () => {
+	const { error } = read('app/base.json').response;
+	assert.equal(error['429'].type, 'RateLimitError');
+	assert.match(error['429'].message, /body\.code.*body\.message.*Retry after \{\{ifempty\(headers\['retry-after'\]/);
+	for (const status of ['502', '503', '504']) {
+		assert.equal(error[status].type, 'ConnectionError');
+		assert.match(error[status].message, /body\.code.*body\.message.*retrying/);
+	}
+});
+
 test('connection is a password field tested against the free balance endpoint', () => {
 	const params = read('app/connection/parameters.json');
 	assert.deepEqual(params.map((p) => [p.name, p.type, p.required]), [['apiKey', 'password', true]]);

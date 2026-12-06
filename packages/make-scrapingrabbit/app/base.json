@@ -6,6 +6,22 @@
 	},
 	"response": {
 		"error": {
+			"429": {
+				"type": "RateLimitError",
+				"message": "[{{statusCode}}] {{ifempty(body.code, \"ERROR\")}}: {{ifempty(body.message, \"ScrapingRabbit request failed\")}} Retry after {{ifempty(headers['retry-after'], 'a few')}} seconds."
+			},
+			"502": {
+				"type": "ConnectionError",
+				"message": "[{{statusCode}}] {{ifempty(body.code, \"ERROR\")}}: {{ifempty(body.message, \"ScrapingRabbit request failed\")}} This is usually temporary; retrying the same call often works. Nothing was charged."
+			},
+			"503": {
+				"type": "ConnectionError",
+				"message": "[{{statusCode}}] {{ifempty(body.code, \"ERROR\")}}: {{ifempty(body.message, \"ScrapingRabbit request failed\")}} This is usually temporary; retrying the same call often works. Nothing was charged."
+			},
+			"504": {
+				"type": "ConnectionError",
+				"message": "[{{statusCode}}] {{ifempty(body.code, \"ERROR\")}}: {{ifempty(body.message, \"ScrapingRabbit request failed\")}} This is usually temporary; retrying the same call often works. Nothing was charged."
+			},
 			"message": "[{{statusCode}}] {{ifempty(body.code, \"ERROR\")}}: {{ifempty(body.message, \"ScrapingRabbit request failed\")}}"
 		}
 	},

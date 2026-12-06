@@ -121,3 +121,34 @@ async def test_async_tool() -> None:
     )
     out = await ScrapingRabbitTool(endpoint="google_news_search", api_key=KEY).ainvoke({"query": "ai"})
     assert json.loads(out) == {"items": []}
+
+
+@respx.mock
+def test_429_surfaces_code_message_and_retry_after() -> None:
+    respx.get(f"{BASE}/email/verify").mock(
+        return_value=httpx.Response(
+            429,
+            headers={"retry-after": "12"},
+            json={"success": False, "code": "RATE_LIMITED", "message": "Too many requests for your plan this minute."},
+        )
+    )
+    with pytest.raises(ScrapingRabbitError) as info:
+        ScrapingRabbitClient(api_key=KEY).call("email_verifier", {"email": "a@b.co"})
+    assert info.value.status == 429
+    assert info.value.code == "RATE_LIMITED"
+    assert str(info.value) == "RATE_LIMITED: Too many requests for your plan this minute. Retry after 12 seconds."
+
+
+@respx.mock
+async def test_504_upstream_timeout_suggests_retrying() -> None:
+    respx.get(f"{BASE}/tiktok/transcript").mock(
+        return_value=httpx.Response(
+            504, json={"success": False, "code": "UPSTREAM_TIMEOUT", "message": "The source took too long."}
+        )
+    )
+    with pytest.raises(ScrapingRabbitError) as info:
+        await ScrapingRabbitClient(api_key=KEY).acall("tiktok_transcript", {"url": "https://www.tiktok.com/@a/video/1"})
+    assert info.value.status == 504
+    assert info.value.code == "UPSTREAM_TIMEOUT"
+    assert str(info.value).startswith("UPSTREAM_TIMEOUT: The source took too long. ")
+    assert "retrying" in str(info.value)
