@@ -1,0 +1,10 @@
+{
+	"url": "/email/verify",
+	"method": "GET",
+	"qs": {
+		"email": "{{trim(parameters.email)}}"
+	},
+	"response": {
+		"output": "{{body.data}}"
+	}
+}

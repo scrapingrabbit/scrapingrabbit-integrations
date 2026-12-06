@@ -1,0 +1,10 @@
+{
+	"url": "/seo/domain-authority",
+	"method": "GET",
+	"qs": {
+		"domain": "{{trim(parameters.domain)}}"
+	},
+	"response": {
+		"output": "{{first(body.data)}}"
+	}
+}

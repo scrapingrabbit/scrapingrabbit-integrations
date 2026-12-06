@@ -1,0 +1,7 @@
+{
+	"name": "verifyEmailAddress",
+	"label": "Verify an email address",
+	"description": "Returns whether an email address looks deliverable: syntax, domain mail servers, and disposable or role-based address checks. Costs 1 credit per successful call. Failed calls are not charged.",
+	"type": "action",
+	"connection": "scrapingrabbit"
+}

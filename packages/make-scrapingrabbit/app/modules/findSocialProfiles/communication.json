@@ -1,0 +1,36 @@
+[
+	{
+		"url": "/tiktok/username/check",
+		"method": "GET",
+		"qs": {
+			"username": "{{trim(parameters.username)}}"
+		},
+		"response": {
+			"temp": {
+				"answer0": "{{body.data}}"
+			}
+		}
+	},
+	{
+		"url": "/instagram/username/check",
+		"method": "GET",
+		"qs": {
+			"username": "{{trim(parameters.username)}}"
+		},
+		"response": {
+			"output": {
+				"username": "{{parameters.username}}",
+				"profiles": [
+					{
+						"network": "tiktok",
+						"result": "{{temp.answer0}}"
+					},
+					{
+						"network": "instagram",
+						"result": "{{body.data}}"
+					}
+				]
+			}
+		}
+	}
+]

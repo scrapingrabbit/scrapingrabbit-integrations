@@ -1,0 +1,7 @@
+{
+	"name": "getReviews",
+	"label": "Search reviews",
+	"description": "Returns the public user reviews of an app, with rating, title, text and date, by the app's store link. Costs 1 credit per successful call. Failed calls are not charged.",
+	"type": "search",
+	"connection": "scrapingrabbit"
+}

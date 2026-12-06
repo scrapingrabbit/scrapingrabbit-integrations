@@ -1,0 +1,7 @@
+{
+	"name": "getDomainAuthority",
+	"label": "Get a domain authority report",
+	"description": "Returns authority, page rank and spam scores for a domain. Costs 1 credit per successful call. Failed calls are not charged.",
+	"type": "action",
+	"connection": "scrapingrabbit"
+}

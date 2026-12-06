@@ -1,9 +1,0 @@
-{
-	"name": "getXVideoTranscript",
-	"label": "Get X Video Transcript",
-	"description": "Get the spoken words of any X video as text",
-	"type": "action",
-	"connection": "scrapingrabbit",
-	"path": "/twitter/transcript",
-	"credits": 5
-}

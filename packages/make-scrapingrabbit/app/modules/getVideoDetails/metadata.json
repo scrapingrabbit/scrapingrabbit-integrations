@@ -1,0 +1,7 @@
+{
+	"name": "getVideoDetails",
+	"label": "Get a video",
+	"description": "Returns the title, description, tags, channel and view counts of a public video by its link. Costs 1 credit per successful call. Failed calls are not charged.",
+	"type": "action",
+	"connection": "scrapingrabbit"
+}

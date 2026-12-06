@@ -1,9 +1,0 @@
-{
-	"name": "findInstagramProfileViewer",
-	"label": "Find Instagram Profile",
-	"description": "View the public stats, bio and links of an Instagram profile",
-	"type": "action",
-	"connection": "scrapingrabbit",
-	"path": "/instagram/profile",
-	"credits": 5
-}

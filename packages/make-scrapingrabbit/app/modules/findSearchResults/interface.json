@@ -1,0 +1,381 @@
+[
+	{
+		"name": "rank",
+		"label": "Rank",
+		"type": "number"
+	},
+	{
+		"name": "title",
+		"label": "Title",
+		"type": "text"
+	},
+	{
+		"name": "link",
+		"label": "Link",
+		"type": "text"
+	},
+	{
+		"name": "source",
+		"label": "Source",
+		"type": "text"
+	},
+	{
+		"name": "source_link",
+		"label": "Source link",
+		"type": "text"
+	},
+	{
+		"name": "date",
+		"label": "Date",
+		"type": "text"
+	},
+	{
+		"name": "position",
+		"label": "Position",
+		"type": "number"
+	},
+	{
+		"name": "place_id",
+		"label": "Place id",
+		"type": "text"
+	},
+	{
+		"name": "data_id",
+		"label": "Data id",
+		"type": "text"
+	},
+	{
+		"name": "rating",
+		"label": "Rating",
+		"type": "number"
+	},
+	{
+		"name": "reviews",
+		"label": "Reviews",
+		"type": "number"
+	},
+	{
+		"name": "type",
+		"label": "Type",
+		"type": "text"
+	},
+	{
+		"name": "types",
+		"label": "Types",
+		"type": "array",
+		"spec": {
+			"type": "text"
+		}
+	},
+	{
+		"name": "address",
+		"label": "Address",
+		"type": "text"
+	},
+	{
+		"name": "neighborhood",
+		"label": "Neighborhood",
+		"type": "text"
+	},
+	{
+		"name": "gps_coordinates",
+		"label": "Gps coordinates",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "latitude",
+				"label": "Latitude",
+				"type": "number"
+			},
+			{
+				"name": "longitude",
+				"label": "Longitude",
+				"type": "number"
+			}
+		]
+	},
+	{
+		"name": "phone",
+		"label": "Phone",
+		"type": "text"
+	},
+	{
+		"name": "website",
+		"label": "Website",
+		"type": "text"
+	},
+	{
+		"name": "open_state",
+		"label": "Open state",
+		"type": "text"
+	},
+	{
+		"name": "operating_hours",
+		"label": "Operating hours",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "saturday",
+				"label": "Saturday",
+				"type": "text"
+			},
+			{
+				"name": "sunday",
+				"label": "Sunday",
+				"type": "text"
+			},
+			{
+				"name": "monday",
+				"label": "Monday",
+				"type": "text"
+			},
+			{
+				"name": "tuesday",
+				"label": "Tuesday",
+				"type": "text"
+			},
+			{
+				"name": "wednesday",
+				"label": "Wednesday",
+				"type": "text"
+			},
+			{
+				"name": "thursday",
+				"label": "Thursday",
+				"type": "text"
+			},
+			{
+				"name": "friday",
+				"label": "Friday",
+				"type": "text"
+			}
+		]
+	},
+	{
+		"name": "thumbnail",
+		"label": "Thumbnail",
+		"type": "text"
+	},
+	{
+		"name": "reviews_link",
+		"label": "Reviews link",
+		"type": "text"
+	},
+	{
+		"name": "place_link",
+		"label": "Place link",
+		"type": "text"
+	},
+	{
+		"name": "id",
+		"label": "Id",
+		"type": "number"
+	},
+	{
+		"name": "bundle_id",
+		"label": "Bundle id",
+		"type": "text"
+	},
+	{
+		"name": "version",
+		"label": "Version",
+		"type": "text"
+	},
+	{
+		"name": "age_rating",
+		"label": "Age rating",
+		"type": "text"
+	},
+	{
+		"name": "release_note",
+		"label": "Release note",
+		"type": "text"
+	},
+	{
+		"name": "seller_link",
+		"label": "Seller link",
+		"type": "text"
+	},
+	{
+		"name": "minimum_os_version",
+		"label": "Minimum os version",
+		"type": "text"
+	},
+	{
+		"name": "description",
+		"label": "Description",
+		"type": "text"
+	},
+	{
+		"name": "game_center_enabled",
+		"label": "Game center enabled",
+		"type": "boolean"
+	},
+	{
+		"name": "release_date",
+		"label": "Release date",
+		"type": "text"
+	},
+	{
+		"name": "latest_version_release_date",
+		"label": "Latest version release date",
+		"type": "text"
+	},
+	{
+		"name": "price",
+		"label": "Price",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "type",
+				"label": "Type",
+				"type": "text"
+			},
+			{
+				"name": "value",
+				"label": "Value",
+				"type": "number"
+			},
+			{
+				"name": "currency",
+				"label": "Currency",
+				"type": "text"
+			},
+			{
+				"name": "formatted",
+				"label": "Formatted",
+				"type": "text"
+			}
+		]
+	},
+	{
+		"name": "genres",
+		"label": "Genres",
+		"type": "array",
+		"spec": {
+			"type": "collection",
+			"spec": [
+				{
+					"name": "name",
+					"label": "Name",
+					"type": "text"
+				},
+				{
+					"name": "id",
+					"label": "Id",
+					"type": "text"
+				},
+				{
+					"name": "primary",
+					"label": "Primary",
+					"type": "boolean"
+				}
+			]
+		}
+	},
+	{
+		"name": "developer",
+		"label": "Developer",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "name",
+				"label": "Name",
+				"type": "text"
+			},
+			{
+				"name": "id",
+				"label": "Id",
+				"type": "number"
+			},
+			{
+				"name": "link",
+				"label": "Link",
+				"type": "text"
+			}
+		]
+	},
+	{
+		"name": "size_in_bytes",
+		"label": "Size in bytes",
+		"type": "number"
+	},
+	{
+		"name": "supported_languages",
+		"label": "Supported languages",
+		"type": "array",
+		"spec": {
+			"type": "text"
+		}
+	},
+	{
+		"name": "screenshots",
+		"label": "Screenshots",
+		"type": "array",
+		"spec": {
+			"type": "text"
+		}
+	},
+	{
+		"name": "ipad_screenshots",
+		"label": "Ipad screenshots",
+		"type": "array",
+		"spec": {
+			"type": "text"
+		}
+	},
+	{
+		"name": "logos",
+		"label": "Logos",
+		"type": "array",
+		"spec": {
+			"type": "collection",
+			"spec": [
+				{
+					"name": "size",
+					"label": "Size",
+					"type": "text"
+				},
+				{
+					"name": "link",
+					"label": "Link",
+					"type": "text"
+				}
+			]
+		}
+	},
+	{
+		"name": "features",
+		"label": "Features",
+		"type": "array",
+		"spec": {
+			"type": "text"
+		}
+	},
+	{
+		"name": "advisories",
+		"label": "Advisories",
+		"type": "array",
+		"spec": {
+			"type": "text"
+		}
+	},
+	{
+		"name": "supported_devices",
+		"label": "Supported devices",
+		"type": "array",
+		"spec": {
+			"type": "text"
+		}
+	},
+	{
+		"name": "value",
+		"label": "Value",
+		"type": "text"
+	},
+	{
+		"name": "relevance",
+		"label": "Relevance",
+		"type": "number"
+	}
+]

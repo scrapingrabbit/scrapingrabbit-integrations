@@ -1,0 +1,9 @@
+[
+	{
+		"name": "profile_url",
+		"type": "text",
+		"label": "Profile Link",
+		"help": "Link to a public profile or channel page. The supported sites are listed at [scrapingrabbit.com/docs](https://scrapingrabbit.com/docs).",
+		"required": true
+	}
+]

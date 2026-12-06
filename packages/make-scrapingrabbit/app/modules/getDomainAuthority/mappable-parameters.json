@@ -1,0 +1,9 @@
+[
+	{
+		"name": "domain",
+		"type": "text",
+		"label": "Domain",
+		"help": "A domain such as example.com. Links are cleaned up for you.",
+		"required": true
+	}
+]

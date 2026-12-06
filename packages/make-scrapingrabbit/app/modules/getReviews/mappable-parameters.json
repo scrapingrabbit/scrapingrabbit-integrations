@@ -1,0 +1,17 @@
+[
+	{
+		"name": "app_url",
+		"type": "text",
+		"label": "App Link",
+		"help": "Link to the app's public store page. The supported stores are listed at [scrapingrabbit.com/docs](https://scrapingrabbit.com/docs).",
+		"required": true
+	},
+	{
+		"name": "limit",
+		"type": "uinteger",
+		"label": "Limit",
+		"help": "Maximum number of results to return.",
+		"default": 10,
+		"required": true
+	}
+]

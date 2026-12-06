@@ -1,0 +1,54 @@
+[
+	{
+		"name": "username",
+		"label": "Username",
+		"type": "text"
+	},
+	{
+		"name": "profiles",
+		"label": "Profiles",
+		"type": "array",
+		"spec": {
+			"type": "collection",
+			"spec": [
+				{
+					"name": "network",
+					"label": "Network",
+					"type": "text"
+				},
+				{
+					"name": "result",
+					"label": "Result",
+					"type": "collection",
+					"spec": [
+						{
+							"name": "username",
+							"label": "Username",
+							"type": "text"
+						},
+						{
+							"name": "taken",
+							"label": "Taken",
+							"type": "boolean"
+						},
+						{
+							"name": "available",
+							"label": "Available",
+							"type": "boolean"
+						},
+						{
+							"name": "reason",
+							"label": "Reason",
+							"type": "text"
+						},
+						{
+							"name": "account",
+							"label": "Account",
+							"type": "text"
+						}
+					]
+				}
+			]
+		}
+	}
+]

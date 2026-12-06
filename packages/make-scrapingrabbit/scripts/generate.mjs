@@ -1,31 +1,22 @@
 // Run: npm run generate
 //
-// Writes the Make custom app definitions into app/ from the ScrapingRabbit OpenAPI file: the Base, the API key
-// connection, and one module per operation listed in ../../spec/featured-operations.json. Each file is one tab of
-// Make's app editor, ready to paste. Paths, labels, inputs, output interface and samples all come from the spec.
-// Source, in order: SCRAPINGRABBIT_SPEC (a path or URL), ../../spec/openapi.json, then the live spec.
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+// Writes the Make custom app definitions into app/: the Base, the API key connection, one module per task-based action
+// in ../../spec/public-actions.json (shared with the Zapier app), and the universal module. Each action's routes are
+// resolved against the OpenAPI file by ../../scripts/public-actions.mjs (paths, credits, samples). Each file is one tab
+// of Make's app editor, ready to paste. Source, in order: SCRAPINGRABBIT_SPEC (a path or URL),
+// ../../spec/openapi.json, then the live spec.
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const here = dirname(fileURLToPath(import.meta.url));
-const root = join(here, '..', '..', '..');
-const snapshot = join(root, 'spec', 'openapi.json');
-const source = process.env.SCRAPINGRABBIT_SPEC ?? (existsSync(snapshot) ? snapshot : 'https://scrapingrabbit.com/openapi.json');
-const featured = Object.entries(JSON.parse(readFileSync(join(root, 'spec', 'featured-operations.json'), 'utf8'))).filter(([key]) => !key.startsWith('_'));
+import { loadPublicActions, loadSpec, resolvePublicActions } from '../../../scripts/public-actions.mjs';
 
-async function loadSpec(from) {
-	if (!/^https?:/.test(from)) return JSON.parse(readFileSync(from, 'utf8'));
-	const response = await fetch(from, { signal: AbortSignal.timeout(30_000) });
-	if (!response.ok) throw new Error(`Could not read ${from}: HTTP ${response.status}`);
-	return response.json();
-}
+const here = dirname(fileURLToPath(import.meta.url));
 
 const API_BASE = 'https://api.scrapingrabbit.com/v1';
 const SANITIZE = { sanitize: ['request.headers.x-api-key'] };
 const API_ERROR = '[{{statusCode}}] {{ifempty(body.code, "ERROR")}}: {{ifempty(body.message, "ScrapingRabbit request failed")}}';
 const RETRY_HINT = 'This is usually temporary; retrying the same call often works. Nothing was charged.';
-const firstSentence = (text) => (text.match(/^[^.]*\./) ?? [text])[0].replace(/\.$/, '').trim();
 const humanize = (key) => key.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
 
 /** Make's Interface format, inferred from the spec's saved example response (two levels deep). */
@@ -49,10 +40,8 @@ function write(path, value) {
 	writeFileSync(path, JSON.stringify(value, null, '\t') + '\n');
 }
 
-const spec = await loadSpec(source);
-const byId = new Map(Object.entries(spec.paths).filter(([, item]) => item.get).map(([path, item]) => [item.get.operationId, { path, op: item.get }]));
-const missing = featured.map(([id]) => id).filter((id) => !byId.has(id));
-if (missing.length) throw new Error(`Featured operations are not in the spec any more: ${missing.join(', ')}`);
+const config = loadPublicActions();
+const actions = resolvePublicActions(await loadSpec(), config);
 
 const out = join(here, '..', 'app');
 rmSync(out, { recursive: true, force: true });
@@ -89,39 +78,86 @@ write(join(out, 'connection', 'communication.json'), {
 	log: SANITIZE,
 });
 
-const modules = featured.map(([id, kind]) => {
-	const { path, op } = byId.get(id);
-	const name = (kind === 'search' ? 'find' : 'get') + id.charAt(0).toUpperCase() + id.slice(1);
-	const label = (kind === 'search' ? 'Find ' : 'Get ') + op.summary.replace(/ API$/, '');
-	const params = (op.parameters ?? []).filter((p) => p.in === 'query');
-	const data = op.responses?.['200']?.content?.['application/json']?.example?.data;
-	// Endpoints whose data is a list (one row per domain) become search modules: one output bundle per row.
-	const isList = Array.isArray(data);
-	const example = isList ? data[0] : data;
-	const dir = join(out, 'modules', name);
-	write(join(dir, 'metadata.json'), { name, label, description: firstSentence(op.description), type: isList ? 'search' : 'action', connection: 'scrapingrabbit', path, credits: op['x-credits'] ?? 0 });
-	write(join(dir, 'communication.json'), {
-		url: path,
+// IML has no regex test, so a route matches when replace() with the route's whole-link pattern turns the input into
+// this marker. The patterns come from hostPattern() in scripts/public-actions.mjs, the same ones the Zapier app tests.
+const MATCHED = 'sr-route-match';
+const camel = (key) => key.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
+const hostMatch = (input, route) => `replace(trim(ifempty(parameters.${input}, '')), '/${route.pattern}/i', '${MATCHED}') === '${MATCHED}'`;
+const valueOf = (input, route) => (route.extract ? `{{replace(trim(parameters.${input}), '/^.*?${route.extract}.*$/i', '$1')}}` : `{{trim(parameters.${input})}}`);
+
+function responseFor(action, route) {
+	if (action.makeType === 'search') return { iterate: `{{body.data.${route.listKey}}}`, output: '{{item}}', limit: '{{parameters.limit}}' };
+	// List answers (one row per domain) give their first row in an action module.
+	return { output: Array.isArray(route.sample) ? '{{first(body.data)}}' : '{{body.data}}' };
+}
+
+function communicationFor(action) {
+	const input = action.input.key;
+	const request = (route, extra = {}) => ({ ...extra, url: route.path, method: 'GET', qs: { [route.param]: valueOf(input, route) }, response: responseFor(action, route) });
+	if (action.routeBy === 'direct') return request(action.routes[0]);
+	if (action.routeBy === 'type') return action.routes.map((route) => request(route, { condition: `{{parameters.${action.typeField.key} === '${route.value}'}}` }));
+	if (action.routeBy === 'host') {
+		const matches = action.routes.map((route) => hostMatch(input, route));
+		return [
+			...action.routes.map((route, i) => request(route, { condition: `{{${matches[i]}}}` })),
+			// No supported host: the free balance call runs and is marked invalid, so the user sees a clear message instead
+			// of an empty result. Nothing is charged.
+			{ condition: `{{!(${matches.join(' || ')})}}`, url: '/account/credits', method: 'GET', response: { valid: '{{false}}', error: { message: config.unsupportedLinkMessage } } },
+		];
+	}
+	// routeBy all: one call per network; earlier answers are kept in temp and all of them are output together.
+	const last = action.routes.length - 1;
+	return action.routes.map((route, i) => ({
+		url: route.path,
 		method: 'GET',
-		qs: Object.fromEntries(params.map((p) => [p.name, `{{parameters.${p.name}}}`])),
-		// Make requires a limit on search modules; the API returns one page, so the limit only trims it.
-		response: isList ? { iterate: '{{body.data}}', output: '{{item}}', limit: '{{parameters.limit}}' } : { output: '{{body.data}}' },
-	});
+		qs: { [route.param]: valueOf(input, route) },
+		response:
+			i < last
+				? { temp: { [`answer${i}`]: '{{body.data}}' } }
+				: { output: { username: `{{parameters.${input}}}`, profiles: action.routes.map((r, j) => ({ network: r.network, result: j < last ? `{{temp.answer${j}}}` : '{{body.data}}' })) } },
+	}));
+}
+
+/** What one output bundle looks like, from the first route's saved example (list item for search modules). */
+function exampleFor(action) {
+	if (action.routeBy === 'all') return { username: 'nasa', profiles: action.routes.map((r) => ({ network: r.network, result: r.sample })) };
+	const route = action.routes[0];
+	if (action.makeType === 'search') return route.sample[route.listKey]?.[0] ?? {};
+	return Array.isArray(route.sample) ? (route.sample[0] ?? {}) : route.sample;
+}
+
+/** Output fields: every route's fields (result types differ), first route first, each name once. */
+function interfaceFor(action) {
+	const fields = [];
+	const examples = action.routeBy === 'all' || action.makeType !== 'search' ? [exampleFor(action)] : action.routes.map((r) => r.sample[r.listKey]?.[0] ?? {});
+	for (const example of examples) for (const field of interfaceOf(example)) if (!fields.some((f) => f.name === field.name)) fields.push(field);
+	return fields;
+}
+
+const modules = actions.map((action) => {
+	const name = camel(action.key);
+	const dir = join(out, 'modules', name);
+	write(join(dir, 'metadata.json'), { name, label: action.makeLabel, description: action.description, type: action.makeType, connection: 'scrapingrabbit' });
+	write(join(dir, 'communication.json'), communicationFor(action));
 	write(join(dir, 'static-parameters.json'), []);
 	write(join(dir, 'mappable-parameters.json'), [
-		...params.map((p) => ({ name: p.name, type: 'text', label: firstSentence(p.description ?? p.name), help: p.description ?? '', required: Boolean(p.required) })),
-		...(isList ? [{ name: 'limit', type: 'uinteger', label: 'Limit', help: 'Maximum number of results to return.', default: 10, required: true }] : []),
+		...(action.typeField
+			? [{ name: action.typeField.key, type: 'select', label: action.typeField.label, help: action.typeField.help, required: true, default: action.routes[0].value, options: action.routes.map((r) => ({ label: r.label, value: r.value })) }]
+			: []),
+		{ name: action.input.key, type: 'text', label: action.input.label, help: action.input.help, required: true },
+		// Make requires a limit on search modules; the API returns one page, so the limit only trims it.
+		...(action.makeType === 'search' ? [{ name: 'limit', type: 'uinteger', label: 'Limit', help: 'Maximum number of results to return.', default: 10, required: true }] : []),
 	]);
-	write(join(dir, 'interface.json'), example && typeof example === 'object' && !Array.isArray(example) ? interfaceOf(example) : []);
-	write(join(dir, 'samples.json'), example ?? {});
+	write(join(dir, 'interface.json'), interfaceFor(action));
+	write(join(dir, 'samples.json'), exampleFor(action));
 	return name;
 });
 
 // Universal module (Make requires one): any GET path on the API with the app's connection. The URL is relative to the
 // Base URL (…/v1), so the key can never be sent to another server. Users may type the path with or without a leading
 // slash, with or without /v1, or paste the full API URL; UNIVERSAL_PATH_PATTERN strips all of those prefixes so the
-// result is always exactly one slash after /v1 (test/app.test.mjs checks the cases).
-const UNIVERSAL_PATH_PATTERN = String.raw`/^\s*(https?:\/\/api\.scrapingrabbit\.com)?\/*(v1(\/+|$))?\/*/i`;
+// result is always exactly one slash after /v1. The pattern is shared with the Zapier app (spec/public-actions.json).
+const UNIVERSAL_PATH_PATTERN = `/${config.universalPathPattern}/i`;
 const universal = join(out, 'modules', 'makeApiCall');
 write(join(universal, 'metadata.json'), { name: 'makeApiCall', label: 'Make an API Call', description: 'Performs an arbitrary authorized API call.', type: 'universal', connection: 'scrapingrabbit' });
 write(join(universal, 'communication.json'), {
@@ -132,7 +168,7 @@ write(join(universal, 'communication.json'), {
 });
 write(join(universal, 'static-parameters.json'), []);
 write(join(universal, 'mappable-parameters.json'), [
-	{ name: 'url', type: 'text', label: 'URL', required: true, help: 'Enter a path relative to `https://api.scrapingrabbit.com/v1`, for example `/account/credits`. A leading `/v1` is also accepted. All endpoints: https://scrapingrabbit.com/docs' },
+	{ name: 'url', type: 'text', label: 'URL', required: true, help: 'Enter a path relative to `https://api.scrapingrabbit.com/v1`, for example `/account/credits`. A leading `/v1` is also accepted. All endpoints: [scrapingrabbit.com/docs](https://scrapingrabbit.com/docs)' },
 	{ name: 'qs', type: 'array', label: 'Query String', spec: [{ name: 'key', type: 'text', label: 'Key' }, { name: 'value', type: 'text', label: 'Value' }] },
 ]);
 write(join(universal, 'interface.json'), [

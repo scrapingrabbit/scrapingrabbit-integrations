@@ -1,9 +1,0 @@
-{
-	"name": "getGoogleNewsSearch",
-	"label": "Get Google News",
-	"description": "Get the latest headlines on any topic from Google News",
-	"type": "action",
-	"connection": "scrapingrabbit",
-	"path": "/google/news",
-	"credits": 5
-}

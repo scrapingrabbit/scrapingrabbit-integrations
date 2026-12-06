@@ -1,9 +1,0 @@
-[
-	{
-		"name": "email",
-		"type": "text",
-		"label": "Email address",
-		"help": "Email address. Enter one email address.",
-		"required": true
-	}
-]

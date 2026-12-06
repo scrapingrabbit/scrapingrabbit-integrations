@@ -1,0 +1,10 @@
+{
+	"url": "/seo/domain-age",
+	"method": "GET",
+	"qs": {
+		"domain": "{{trim(parameters.domain)}}"
+	},
+	"response": {
+		"output": "{{body.data}}"
+	}
+}

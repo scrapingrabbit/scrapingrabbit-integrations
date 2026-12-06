@@ -1,0 +1,7 @@
+{
+	"name": "findSearchResults",
+	"label": "Search results",
+	"description": "Returns public search results for a query: news articles, local businesses, apps or search suggestions. Costs 1 to 5 credits per successful call, depending on the result type. Failed calls are not charged.",
+	"type": "search",
+	"connection": "scrapingrabbit"
+}

@@ -1,0 +1,37 @@
+[
+	{
+		"name": "domain_name",
+		"label": "Domain name",
+		"type": "text"
+	},
+	{
+		"name": "domain_creation_date",
+		"label": "Domain creation date",
+		"type": "text"
+	},
+	{
+		"name": "domain_age_years",
+		"label": "Domain age years",
+		"type": "number"
+	},
+	{
+		"name": "domain_age_months",
+		"label": "Domain age months",
+		"type": "number"
+	},
+	{
+		"name": "domain_age_days",
+		"label": "Domain age days",
+		"type": "number"
+	},
+	{
+		"name": "domain_age",
+		"label": "Domain age",
+		"type": "text"
+	},
+	{
+		"name": "source",
+		"label": "Source",
+		"type": "text"
+	}
+]

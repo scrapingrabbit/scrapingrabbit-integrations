@@ -1,0 +1,9 @@
+[
+	{
+		"name": "username",
+		"type": "text",
+		"label": "Username",
+		"help": "A username, with or without the @.",
+		"required": true
+	}
+]

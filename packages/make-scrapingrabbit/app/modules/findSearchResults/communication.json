@@ -1,0 +1,54 @@
+[
+	{
+		"condition": "{{parameters.result_type === 'news'}}",
+		"url": "/google/news",
+		"method": "GET",
+		"qs": {
+			"query": "{{trim(parameters.query)}}"
+		},
+		"response": {
+			"iterate": "{{body.data.news_results}}",
+			"output": "{{item}}",
+			"limit": "{{parameters.limit}}"
+		}
+	},
+	{
+		"condition": "{{parameters.result_type === 'local_businesses'}}",
+		"url": "/google/maps",
+		"method": "GET",
+		"qs": {
+			"query": "{{trim(parameters.query)}}"
+		},
+		"response": {
+			"iterate": "{{body.data.local_results}}",
+			"output": "{{item}}",
+			"limit": "{{parameters.limit}}"
+		}
+	},
+	{
+		"condition": "{{parameters.result_type === 'apps'}}",
+		"url": "/apple/search",
+		"method": "GET",
+		"qs": {
+			"query": "{{trim(parameters.query)}}"
+		},
+		"response": {
+			"iterate": "{{body.data.organic_results}}",
+			"output": "{{item}}",
+			"limit": "{{parameters.limit}}"
+		}
+	},
+	{
+		"condition": "{{parameters.result_type === 'suggestions'}}",
+		"url": "/google/autocomplete",
+		"method": "GET",
+		"qs": {
+			"query": "{{trim(parameters.query)}}"
+		},
+		"response": {
+			"iterate": "{{body.data.suggestions}}",
+			"output": "{{item}}",
+			"limit": "{{parameters.limit}}"
+		}
+	}
+]

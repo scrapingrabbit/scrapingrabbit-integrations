@@ -1,0 +1,46 @@
+[
+	{
+		"condition": "{{replace(trim(ifempty(parameters.video_url, '')), '/^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:youtube\\.com|youtu\\.be)(?:[\\/?#:][^\\s]*)?\\s*$/i', 'sr-route-match') === 'sr-route-match'}}",
+		"url": "/youtube/transcript",
+		"method": "GET",
+		"qs": {
+			"url": "{{trim(parameters.video_url)}}"
+		},
+		"response": {
+			"output": "{{body.data}}"
+		}
+	},
+	{
+		"condition": "{{replace(trim(ifempty(parameters.video_url, '')), '/^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:tiktok\\.com)(?:[\\/?#:][^\\s]*)?\\s*$/i', 'sr-route-match') === 'sr-route-match'}}",
+		"url": "/tiktok/transcript",
+		"method": "GET",
+		"qs": {
+			"url": "{{trim(parameters.video_url)}}"
+		},
+		"response": {
+			"output": "{{body.data}}"
+		}
+	},
+	{
+		"condition": "{{replace(trim(ifempty(parameters.video_url, '')), '/^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:x\\.com|twitter\\.com)(?:[\\/?#:][^\\s]*)?\\s*$/i', 'sr-route-match') === 'sr-route-match'}}",
+		"url": "/twitter/transcript",
+		"method": "GET",
+		"qs": {
+			"url": "{{trim(parameters.video_url)}}"
+		},
+		"response": {
+			"output": "{{body.data}}"
+		}
+	},
+	{
+		"condition": "{{!(replace(trim(ifempty(parameters.video_url, '')), '/^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:youtube\\.com|youtu\\.be)(?:[\\/?#:][^\\s]*)?\\s*$/i', 'sr-route-match') === 'sr-route-match' || replace(trim(ifempty(parameters.video_url, '')), '/^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:tiktok\\.com)(?:[\\/?#:][^\\s]*)?\\s*$/i', 'sr-route-match') === 'sr-route-match' || replace(trim(ifempty(parameters.video_url, '')), '/^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:x\\.com|twitter\\.com)(?:[\\/?#:][^\\s]*)?\\s*$/i', 'sr-route-match') === 'sr-route-match')}}",
+		"url": "/account/credits",
+		"method": "GET",
+		"response": {
+			"valid": "{{false}}",
+			"error": {
+				"message": "This link is not supported yet. The supported sites are listed at https://scrapingrabbit.com/docs."
+			}
+		}
+	}
+]

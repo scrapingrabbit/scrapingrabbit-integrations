@@ -1,0 +1,49 @@
+[
+	{
+		"name": "id",
+		"label": "Id",
+		"type": "text"
+	},
+	{
+		"name": "type",
+		"label": "Type",
+		"type": "text"
+	},
+	{
+		"name": "attributes",
+		"label": "Attributes",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "date",
+				"label": "Date",
+				"type": "text"
+			},
+			{
+				"name": "isEdited",
+				"label": "Is Edited",
+				"type": "boolean"
+			},
+			{
+				"name": "rating",
+				"label": "Rating",
+				"type": "number"
+			},
+			{
+				"name": "review",
+				"label": "Review",
+				"type": "text"
+			},
+			{
+				"name": "title",
+				"label": "Title",
+				"type": "text"
+			},
+			{
+				"name": "userName",
+				"label": "User Name",
+				"type": "text"
+			}
+		]
+	}
+]

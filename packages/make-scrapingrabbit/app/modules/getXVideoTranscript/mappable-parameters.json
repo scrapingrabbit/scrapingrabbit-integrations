@@ -1,9 +1,0 @@
-[
-	{
-		"name": "url",
-		"type": "text",
-		"label": "X post link",
-		"help": "X post link. Paste the link of a post that has a video. x.com and twitter.com links both work.",
-		"required": true
-	}
-]

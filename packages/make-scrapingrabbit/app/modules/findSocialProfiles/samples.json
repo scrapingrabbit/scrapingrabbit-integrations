@@ -1,0 +1,35 @@
+{
+	"username": "nasa",
+	"profiles": [
+		{
+			"network": "tiktok",
+			"result": {
+				"username": "zachking",
+				"taken": true,
+				"available": false,
+				"reason": "taken",
+				"account": {
+					"id": "68616495085350913",
+					"nickname": "Zach King",
+					"followers": 86729698,
+					"verified": true
+				}
+			}
+		},
+		{
+			"network": "instagram",
+			"result": {
+				"username": "nasa",
+				"taken": true,
+				"available": false,
+				"reason": "taken",
+				"account": {
+					"id": "528817151",
+					"fullName": "NASA",
+					"followers": 104229234,
+					"verified": true
+				}
+			}
+		}
+	]
+}

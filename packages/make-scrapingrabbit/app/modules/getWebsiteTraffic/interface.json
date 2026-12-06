@@ -1,0 +1,34 @@
+[
+	{
+		"name": "domain_name",
+		"label": "Domain name",
+		"type": "text"
+	},
+	{
+		"name": "metrics",
+		"label": "Metrics",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "etv",
+				"label": "Etv",
+				"type": "number"
+			},
+			{
+				"name": "etv_format",
+				"label": "Etv format",
+				"type": "text"
+			},
+			{
+				"name": "total_keywords",
+				"label": "Total keywords",
+				"type": "number"
+			},
+			{
+				"name": "total_keywords_format",
+				"label": "Total keywords format",
+				"type": "text"
+			}
+		]
+	}
+]

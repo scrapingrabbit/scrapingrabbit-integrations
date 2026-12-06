@@ -1,0 +1,7 @@
+{
+	"name": "getWebsiteTraffic",
+	"label": "Get a website traffic estimate",
+	"description": "Returns the estimated monthly search traffic and number of ranking keywords for a website. Costs 1 credit per successful call. Failed calls are not charged.",
+	"type": "action",
+	"connection": "scrapingrabbit"
+}

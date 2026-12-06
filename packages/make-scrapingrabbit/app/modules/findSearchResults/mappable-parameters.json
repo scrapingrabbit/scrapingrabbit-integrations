@@ -1,0 +1,43 @@
+[
+	{
+		"name": "result_type",
+		"type": "select",
+		"label": "Result Type",
+		"help": "The kind of results to return.",
+		"required": true,
+		"default": "news",
+		"options": [
+			{
+				"label": "News articles",
+				"value": "news"
+			},
+			{
+				"label": "Local businesses",
+				"value": "local_businesses"
+			},
+			{
+				"label": "Apps",
+				"value": "apps"
+			},
+			{
+				"label": "Search suggestions",
+				"value": "suggestions"
+			}
+		]
+	},
+	{
+		"name": "query",
+		"type": "text",
+		"label": "Query",
+		"help": "What to search for, for example a topic, a company, or a business type and a place such as \"coffee in austin tx\".",
+		"required": true
+	},
+	{
+		"name": "limit",
+		"type": "uinteger",
+		"label": "Limit",
+		"help": "Maximum number of results to return.",
+		"default": 10,
+		"required": true
+	}
+]

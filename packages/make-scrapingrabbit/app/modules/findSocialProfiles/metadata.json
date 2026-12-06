@@ -1,0 +1,7 @@
+{
+	"name": "findSocialProfiles",
+	"label": "Check a username",
+	"description": "Returns, for one username, whether a public profile with that name exists on each supported social network, with basic profile details when it does. Costs 10 credits per successful call. Failed calls are not charged.",
+	"type": "action",
+	"connection": "scrapingrabbit"
+}

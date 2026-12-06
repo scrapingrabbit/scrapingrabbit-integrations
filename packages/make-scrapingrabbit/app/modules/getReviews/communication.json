@@ -1,0 +1,26 @@
+[
+	{
+		"condition": "{{replace(trim(ifempty(parameters.app_url, '')), '/^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:apps\\.apple\\.com|itunes\\.apple\\.com)(?:[\\/?#:][^\\s]*)?\\s*$/i', 'sr-route-match') === 'sr-route-match'}}",
+		"url": "/apple/reviews",
+		"method": "GET",
+		"qs": {
+			"product_id": "{{trim(parameters.app_url)}}"
+		},
+		"response": {
+			"iterate": "{{body.data.reviews}}",
+			"output": "{{item}}",
+			"limit": "{{parameters.limit}}"
+		}
+	},
+	{
+		"condition": "{{!(replace(trim(ifempty(parameters.app_url, '')), '/^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:apps\\.apple\\.com|itunes\\.apple\\.com)(?:[\\/?#:][^\\s]*)?\\s*$/i', 'sr-route-match') === 'sr-route-match')}}",
+		"url": "/account/credits",
+		"method": "GET",
+		"response": {
+			"valid": "{{false}}",
+			"error": {
+				"message": "This link is not supported yet. The supported sites are listed at https://scrapingrabbit.com/docs."
+			}
+		}
+	}
+]

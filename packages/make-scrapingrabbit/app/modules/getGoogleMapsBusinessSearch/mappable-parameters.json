@@ -1,9 +1,0 @@
-[
-	{
-		"name": "query",
-		"type": "text",
-		"label": "What and where",
-		"help": "What and where. Type a business type and a place, like a search on Google Maps.",
-		"required": true
-	}
-]

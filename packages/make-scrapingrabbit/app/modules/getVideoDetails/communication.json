@@ -1,0 +1,24 @@
+[
+	{
+		"condition": "{{replace(trim(ifempty(parameters.video_url, '')), '/^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:youtube\\.com|youtu\\.be)(?:[\\/?#:][^\\s]*)?\\s*$/i', 'sr-route-match') === 'sr-route-match'}}",
+		"url": "/youtube/video",
+		"method": "GET",
+		"qs": {
+			"url": "{{trim(parameters.video_url)}}"
+		},
+		"response": {
+			"output": "{{body.data}}"
+		}
+	},
+	{
+		"condition": "{{!(replace(trim(ifempty(parameters.video_url, '')), '/^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:youtube\\.com|youtu\\.be)(?:[\\/?#:][^\\s]*)?\\s*$/i', 'sr-route-match') === 'sr-route-match')}}",
+		"url": "/account/credits",
+		"method": "GET",
+		"response": {
+			"valid": "{{false}}",
+			"error": {
+				"message": "This link is not supported yet. The supported sites are listed at https://scrapingrabbit.com/docs."
+			}
+		}
+	}
+]

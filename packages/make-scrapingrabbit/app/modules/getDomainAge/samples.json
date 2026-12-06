@@ -1,0 +1,9 @@
+{
+	"domain_name": "example.com",
+	"domain_creation_date": "1995-08-14",
+	"domain_age_years": 31,
+	"domain_age_months": 3,
+	"domain_age_days": 13,
+	"domain_age": "31 years, 3 months, 13 days",
+	"source": "RDAP"
+}

@@ -1,0 +1,7 @@
+{
+	"name": "getVideoTranscript",
+	"label": "Get a video transcript",
+	"description": "Returns the spoken words of a public video as timed lines and as one joined text field. Works with links from several video platforms. Costs 1 to 5 credits per successful call, depending on the link. Failed calls are not charged.",
+	"type": "action",
+	"connection": "scrapingrabbit"
+}

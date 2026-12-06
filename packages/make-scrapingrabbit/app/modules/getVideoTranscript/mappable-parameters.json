@@ -1,0 +1,9 @@
+[
+	{
+		"name": "video_url",
+		"type": "text",
+		"label": "Video Link",
+		"help": "Link to a public video. The supported sites are listed at [scrapingrabbit.com/docs](https://scrapingrabbit.com/docs).",
+		"required": true
+	}
+]

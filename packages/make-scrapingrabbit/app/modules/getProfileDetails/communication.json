@@ -1,0 +1,57 @@
+[
+	{
+		"condition": "{{replace(trim(ifempty(parameters.profile_url, '')), '/^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:youtube\\.com)(?:[\\/?#:][^\\s]*)?\\s*$/i', 'sr-route-match') === 'sr-route-match'}}",
+		"url": "/youtube/channel",
+		"method": "GET",
+		"qs": {
+			"channel_id": "{{trim(parameters.profile_url)}}"
+		},
+		"response": {
+			"output": "{{body.data}}"
+		}
+	},
+	{
+		"condition": "{{replace(trim(ifempty(parameters.profile_url, '')), '/^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:tiktok\\.com)(?:[\\/?#:][^\\s]*)?\\s*$/i', 'sr-route-match') === 'sr-route-match'}}",
+		"url": "/tiktok/profile",
+		"method": "GET",
+		"qs": {
+			"username": "{{trim(parameters.profile_url)}}"
+		},
+		"response": {
+			"output": "{{body.data}}"
+		}
+	},
+	{
+		"condition": "{{replace(trim(ifempty(parameters.profile_url, '')), '/^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:instagram\\.com)(?:[\\/?#:][^\\s]*)?\\s*$/i', 'sr-route-match') === 'sr-route-match'}}",
+		"url": "/instagram/profile",
+		"method": "GET",
+		"qs": {
+			"username": "{{trim(parameters.profile_url)}}"
+		},
+		"response": {
+			"output": "{{body.data}}"
+		}
+	},
+	{
+		"condition": "{{replace(trim(ifempty(parameters.profile_url, '')), '/^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:snapchat\\.com)(?:[\\/?#:][^\\s]*)?\\s*$/i', 'sr-route-match') === 'sr-route-match'}}",
+		"url": "/snapchat/profile",
+		"method": "GET",
+		"qs": {
+			"username": "{{replace(trim(parameters.profile_url), '/^.*?snapchat\\.com\\/(?:add\\/|@)?([A-Za-z0-9._-]+).*$/i', '$1')}}"
+		},
+		"response": {
+			"output": "{{body.data}}"
+		}
+	},
+	{
+		"condition": "{{!(replace(trim(ifempty(parameters.profile_url, '')), '/^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:youtube\\.com)(?:[\\/?#:][^\\s]*)?\\s*$/i', 'sr-route-match') === 'sr-route-match' || replace(trim(ifempty(parameters.profile_url, '')), '/^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:tiktok\\.com)(?:[\\/?#:][^\\s]*)?\\s*$/i', 'sr-route-match') === 'sr-route-match' || replace(trim(ifempty(parameters.profile_url, '')), '/^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:instagram\\.com)(?:[\\/?#:][^\\s]*)?\\s*$/i', 'sr-route-match') === 'sr-route-match' || replace(trim(ifempty(parameters.profile_url, '')), '/^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:snapchat\\.com)(?:[\\/?#:][^\\s]*)?\\s*$/i', 'sr-route-match') === 'sr-route-match')}}",
+		"url": "/account/credits",
+		"method": "GET",
+		"response": {
+			"valid": "{{false}}",
+			"error": {
+				"message": "This link is not supported yet. The supported sites are listed at https://scrapingrabbit.com/docs."
+			}
+		}
+	}
+]
