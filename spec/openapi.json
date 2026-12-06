@@ -3578,7 +3578,7 @@
       "get": {
         "operationId": "amazonProductSearch",
         "summary": "Amazon Product Search API",
-        "description": "Search Amazon and compare products by rating and price. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of results per search, from Amazon.com. Prices and stock change often, and some listings show no price.",
+        "description": "Search Amazon and compare products by rating and price. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of results per search, about 16 products, from Amazon.com. The API takes page to read on (1 to 20). Prices and stock change often, and some listings show no price.",
         "tags": [
           "Amazon"
         ],
@@ -3595,6 +3595,17 @@
               "maxLength": 300
             },
             "example": "wireless mouse"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Page of results, 1 to 20. Defaults to 1. Each page is one call, charged separately.",
+            "schema": {
+              "type": "string",
+              "maxLength": 2,
+              "pattern": "^([1-9]|1[0-9]|20)$"
+            }
           }
         ],
         "responses": {
@@ -3626,66 +3637,79 @@
                     "success": true,
                     "data": {
                       "query": "wireless mouse",
-                      "totalResults": 0,
+                      "totalResults": 40000,
                       "currentPage": 1,
                       "products": [
                         {
-                          "title": "TECKNET Wireless Mouse, 2.4G Ergonomic Computer Mouse, 2600 DPI, Purple",
-                          "rating": "4.5",
-                          "totalReviews": "80,107",
-                          "imageUrl": "https://m.media-amazon.com/images/I/71tqvuHgIlL._AC_UY218_.jpg",
-                          "productUrl": "https://www.amazon.com/TeckNet-Ergonomic-Wireless-Chromebook-Adjustment/dp/B015NBTAOW/ref=sr_1_1",
-                          "asin": "B015NBTAOW",
-                          "sponsored": false,
+                          "title": "Logitech M240 Compact Silent Bluetooth Wireless Mouse - Graphite",
+                          "price": "$14.99",
+                          "extractedPrice": 14.99,
+                          "originalPrice": "$22.99",
+                          "rating": 4.4,
+                          "totalReviews": 12399,
+                          "imageUrl": "https://m.media-amazon.com/images/I/51+zmcWK3cL._AC_UY218_.jpg",
+                          "productUrl": "https://www.amazon.com/dp/B0BXNR9DB6",
+                          "asin": "B0BXNR9DB6",
+                          "sponsored": true,
                           "bestSeller": false,
+                          "amazonsChoice": false,
                           "availability": "10K+ bought in past month",
-                          "delivery": "Sustainability features",
+                          "delivery": "Join Prime to get FREE delivery Tue, Dec 8",
                           "prime": false
                         },
                         {
-                          "title": "wegear USB Wireless Mouse for Laptop PC Mac, 2.4GHz Cordless Mouse-Black",
-                          "rating": "4.5",
-                          "totalReviews": "2,025",
-                          "imageUrl": "https://m.media-amazon.com/images/I/51LXNpBfTeL._AC_UY218_.jpg",
-                          "productUrl": "https://www.amazon.com/wegear-Wireless-Cordless-Adjustable-Ergonomic/dp/B0FC2GH8Z4/ref=sr_1_2",
-                          "asin": "B0FC2GH8Z4",
-                          "sponsored": false,
+                          "title": "Logitech M705 Marathon Full Size 2.4 GHz Wireless Mouse - Black",
+                          "price": "$29.99",
+                          "extractedPrice": 29.99,
+                          "originalPrice": "$39.99",
+                          "rating": 4.4,
+                          "totalReviews": 12408,
+                          "imageUrl": "https://m.media-amazon.com/images/I/51TkFs1HUqL._AC_UY218_.jpg",
+                          "productUrl": "https://www.amazon.com/dp/B087Z733CM",
+                          "asin": "B087Z733CM",
+                          "sponsored": true,
                           "bestSeller": false,
-                          "availability": "10K+ bought in past month",
-                          "delivery": "Amazon's Choice: Overall Pick",
+                          "amazonsChoice": false,
+                          "availability": "7K+ bought in past month",
+                          "delivery": "Join Prime to get FREE delivery Tomorrow, Dec 7",
                           "prime": false
                         },
                         {
-                          "title": "Razer Viper V3 HyperSpeed Wireless PC Gaming Mouse, 82g, Black",
-                          "rating": "4.3",
-                          "totalReviews": "1,423",
-                          "imageUrl": "https://m.media-amazon.com/images/I/61LI6E0sJwL._AC_UY218_.jpg",
-                          "productUrl": "https://www.amazon.com/Razer-HyperSpeed-Wireless-Esports-Gaming/dp/B0CF4DJM7F/ref=sr_1_3",
-                          "asin": "B0CF4DJM7F",
+                          "title": "Logitech M185 Compact Ambidextrous 2.4 GHz Wireless Mouse - Swift Grey",
+                          "price": "$12.99",
+                          "extractedPrice": 12.99,
+                          "originalPrice": "$17.99",
+                          "rating": 4.4,
+                          "totalReviews": 46160,
+                          "imageUrl": "https://m.media-amazon.com/images/I/51WN5aXZWIL._AC_UY218_.jpg",
+                          "productUrl": "https://www.amazon.com/dp/B004YAVF8I",
+                          "asin": "B004YAVF8I",
                           "sponsored": false,
                           "bestSeller": false,
-                          "availability": "2K+ bought in past month",
-                          "delivery": "Sustainability features",
+                          "amazonsChoice": true,
+                          "availability": "10K+ bought in past month",
+                          "delivery": "Join Prime to get FREE delivery Tomorrow, Dec 7",
                           "prime": false
                         }
                       ],
+                      "fetchedVia": "proxy",
                       "pagination": {
                         "hasNext": true,
-                        "hasPrevious": true
+                        "hasPrevious": false,
+                        "totalPages": 20
                       }
                     },
                     "debug": {
                       "searchUrl": "https://www.amazon.com/s",
-                      "timestamp": "2026-11-28T08:28:30.147Z",
-                      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36",
+                      "timestamp": "2026-12-06T18:50:51.560Z",
                       "statusCode": 200,
                       "htmlSaved": false
                     }
                   },
                   "meta": {
-                    "timestamp": "2026-11-28T08:28:30.147Z",
+                    "timestamp": "2026-12-06T18:50:51.560Z",
                     "apiVersion": "1.0",
-                    "responseTime": "1225ms",
+                    "responseTime": "11959ms",
                     "engine": "amazon_search",
                     "query": "wireless mouse",
                     "page": 1,
@@ -7669,7 +7693,7 @@
       "get": {
         "operationId": "amazonProduct",
         "summary": "Amazon Product API",
-        "description": "One Amazon product page as JSON: title, price, availability, seller, images, description, feature bullets, technical details and specifications, plus the star rating, rating breakdown and number of ratings. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The page is fetched from the Amazon site in the link, by ASIN. amazon.com hides review texts from signed-out visitors, so reviews.top_reviews is often empty (reviews.top_reviews_need_sign_in is then true); the rating and breakdown are still filled.",
+        "description": "One Amazon product page as JSON: title, price, availability, seller, images, description, feature bullets, technical details and specifications, plus the star rating, rating breakdown and number of ratings, and the review topics and \"Customers say\" summary when the page shows them. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The page is fetched from the Amazon site in the link, by ASIN. Amazon sometimes answers with a variant's page. The answer carries asin (the page's ASIN) and requested_asin (the one in your link): if they differ, the price and details belong to the variant, so compare them before saving a price. amazon.com hides review texts from signed-out visitors, so reviews.top_reviews is often empty (reviews.top_reviews_need_sign_in is then true); the rating and breakdown are still filled. reviews.review_summary is the \"Customers say\" text and reviews.review_highlights lists topics, each with its sentiment, Amazon's mention counts and short quotes. Both are left out when the page has no highlights.",
         "tags": [
           "Amazon"
         ],
