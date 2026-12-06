@@ -388,6 +388,167 @@ export const operations: GeneratedOperation[] = [
 		]
 	},
 	{
+		"resource": "cosmos",
+		"resourceName": "Cosmos",
+		"value": "cosmosCollection",
+		"name": "Cosmos Collection",
+		"action": "One Cosmos collection: name, link, description, post count, cover image and owner",
+		"description": "One Cosmos collection: name, link, description, post count, cover image and owner. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"path": "/cosmos/collection",
+		"credits": 1,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "A Cosmos collection link like https://www.cosmos.so/<username>/<collection>",
+				"description": "",
+				"required": true,
+				"example": "https://www.cosmos.so/cosmos/gift-selects"
+			}
+		]
+	},
+	{
+		"resource": "cosmos",
+		"resourceName": "Cosmos",
+		"value": "cosmosCollectionPosts",
+		"name": "Cosmos Collection Posts",
+		"action": "The posts in a Cosmos collection, 40 per page, with type, date, owner, caption, source link and author, and images or video",
+		"description": "The posts in a Cosmos collection, 40 per page, with type, date, owner, caption, source link and author, and images or video. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Posts carry the owner's username and, when Cosmos knows it, the original source link and author. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"path": "/cosmos/collection-posts",
+		"credits": 1,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "A Cosmos collection link like https://www.cosmos.so/<username>/<collection>",
+				"description": "",
+				"required": true,
+				"example": "https://www.cosmos.so/cosmos/gift-selects"
+			},
+			{
+				"name": "cursor",
+				"displayName": "The cursor from the previous page's response",
+				"description": "The cursor from the previous page's response.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "cosmos",
+		"resourceName": "Cosmos",
+		"value": "cosmosPost",
+		"name": "Cosmos Post",
+		"action": "One Cosmos post: type, date, owner, caption or text, source link and author, images or video, and product or website details when it has them",
+		"description": "One Cosmos post: type, date, owner, caption or text, source link and author, images or video, and product or website details when it has them. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Posts carry the owner's username and, when Cosmos knows it, the original source link and author. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"path": "/cosmos/post",
+		"credits": 1,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "A Cosmos post link like https://www.cosmos.so/e/<id>",
+				"description": "",
+				"required": true,
+				"example": "https://www.cosmos.so/e/2025505025"
+			}
+		]
+	},
+	{
+		"resource": "cosmos",
+		"resourceName": "Cosmos",
+		"value": "cosmosProfile",
+		"name": "Cosmos Profile",
+		"action": "A Cosmos profile: name, bio, avatar, website, premium status, post and collection counts and social links",
+		"description": "A Cosmos profile: name, bio, avatar, website, premium status, post and collection counts and social links. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"path": "/cosmos/profile",
+		"credits": 1,
+		"params": [
+			{
+				"name": "handle",
+				"displayName": "A Cosmos username, up to 40 letters, digits, dots, dashes or underscores (a leading @ is fine)",
+				"description": "",
+				"required": true,
+				"example": "cosmos"
+			}
+		]
+	},
+	{
+		"resource": "cosmos",
+		"resourceName": "Cosmos",
+		"value": "cosmosSearch",
+		"name": "Cosmos Search",
+		"action": "Search Cosmos posts by keyword, 40 per page, with owner, caption, source link and author, and images or video",
+		"description": "Search Cosmos posts by keyword, 40 per page, with owner, caption, source link and author, and images or video. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Posts carry the owner's username and, when Cosmos knows it, the original source link and author. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"path": "/cosmos/search",
+		"credits": 1,
+		"params": [
+			{
+				"name": "query",
+				"displayName": "Search words, up to 200 characters",
+				"description": "",
+				"required": true,
+				"example": "architecture"
+			},
+			{
+				"name": "cursor",
+				"displayName": "The cursor from the previous page's response",
+				"description": "The cursor from the previous page's response.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "cosmos",
+		"resourceName": "Cosmos",
+		"value": "cosmosUserCollections",
+		"name": "Cosmos User Collections",
+		"action": "A Cosmos user's public collections, 20 per page, with name, link, description, post count and cover image",
+		"description": "A Cosmos user's public collections, 20 per page, with name, link, description, post count and cover image. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"path": "/cosmos/user-collections",
+		"credits": 1,
+		"params": [
+			{
+				"name": "handle",
+				"displayName": "A Cosmos username, up to 40 letters, digits, dots, dashes or underscores (a leading @ is fine)",
+				"description": "",
+				"required": true,
+				"example": "cosmos"
+			},
+			{
+				"name": "cursor",
+				"displayName": "The cursor from the previous page's response",
+				"description": "The cursor from the previous page's response.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "cosmos",
+		"resourceName": "Cosmos",
+		"value": "cosmosUserPosts",
+		"name": "Cosmos User Posts",
+		"action": "A Cosmos user's public posts, 40 per page, with type, date, caption, source link and author, and images or video",
+		"description": "A Cosmos user's public posts, 40 per page, with type, date, caption, source link and author, and images or video. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Posts carry the owner's username and, when Cosmos knows it, the original source link and author. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"path": "/cosmos/user-posts",
+		"credits": 1,
+		"params": [
+			{
+				"name": "handle",
+				"displayName": "A Cosmos username, up to 40 letters, digits, dots, dashes or underscores (a leading @ is fine)",
+				"description": "",
+				"required": true,
+				"example": "cosmos"
+			},
+			{
+				"name": "cursor",
+				"displayName": "The cursor from the previous page's response",
+				"description": "The cursor from the previous page's response.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
 		"resource": "github",
 		"resourceName": "GitHub",
 		"value": "githubContributions",
