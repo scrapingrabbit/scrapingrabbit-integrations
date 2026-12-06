@@ -113,6 +113,32 @@ export const operations: GeneratedOperation[] = [
 	{
 		"resource": "amazon",
 		"resourceName": "Amazon",
+		"value": "amazonProduct",
+		"name": "Amazon Product",
+		"action": "One Amazon product page as JSON: title, price, availability, seller, images, description, feature bullets, technical details and specifications, plus the star rating, rating breakdown and number of ratings",
+		"description": "One Amazon product page as JSON: title, price, availability, seller, images, description, feature bullets, technical details and specifications, plus the star rating, rating breakdown and number of ratings. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The page is fetched from the Amazon site in the link, by ASIN. amazon.com hides review texts from signed-out visitors, so reviews.top_reviews is often empty (reviews.top_reviews_need_sign_in is then true); the rating and breakdown are still filled.",
+		"path": "/amazon/products",
+		"credits": 5,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "An Amazon product link with /dp/<ASIN> or /gp/product/<ASIN> in it, on amazon",
+				"description": "com, .co.uk, .de, .fr, .it, .es, .nl, .se, .pl, .com.be, .com.tr, .ca, .com.mx, .com.br, .in, .co.jp, .com.au, .sg, .ae, .sa or .eg.",
+				"required": true,
+				"example": "https://www.amazon.com/dp/0735211299"
+			},
+			{
+				"name": "timeout",
+				"displayName": "Milliseconds per fetch attempt, 5000 to 60000",
+				"description": "Milliseconds per fetch attempt, 5000 to 60000. It can only shorten attempts: each one stops at 8.5 s and the whole call by about 25 s. Defaults to 30000.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "amazon",
+		"resourceName": "Amazon",
 		"value": "amazonProductSearch",
 		"name": "Amazon Product Search",
 		"action": "Search Amazon and compare products by rating and price",
@@ -1688,6 +1714,32 @@ export const operations: GeneratedOperation[] = [
 				"name": "type",
 				"displayName": "videos or shorts",
 				"description": "videos or shorts. Defaults to videos.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "youtube",
+		"resourceName": "YouTube",
+		"value": "youtubePlaylist",
+		"name": "YouTube Playlist",
+		"action": "The videos in a YouTube playlist: position, id, title, channel, views, length and thumbnail, plus a continuation_token for more",
+		"description": "The videos in a YouTube playlist: position, id, title, channel, views, length and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send playlist_id or continuation. A playlist that does not exist or is private returns 404 and is not charged. Each page is one call, charged separately.",
+		"path": "/youtube/playlist",
+		"credits": 1,
+		"params": [
+			{
+				"name": "playlist_id",
+				"displayName": "A playlist id like PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI, or a youtube",
+				"description": "A playlist id like PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI, or a youtube.com link with list= in it.",
+				"required": false,
+				"example": "PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI"
+			},
+			{
+				"name": "continuation",
+				"displayName": "The continuation_token from the previous page's response",
+				"description": "The continuation_token from the previous page's response.",
 				"required": false,
 				"example": ""
 			}

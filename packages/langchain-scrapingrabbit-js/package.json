@@ -1,6 +1,6 @@
 {
   "name": "langchain-scrapingrabbit",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "LangChain.js tools and document loader for the ScrapingRabbit web data API: YouTube, TikTok and X transcripts, social profiles, Amazon, Google and SEO data.",
   "type": "module",
   "main": "dist/index.js",

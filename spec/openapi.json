@@ -6793,6 +6793,100 @@
         }
       }
     },
+    "/youtube/playlist": {
+      "get": {
+        "operationId": "youtubePlaylist",
+        "summary": "YouTube Playlist API",
+        "description": "The videos in a YouTube playlist: position, id, title, channel, views, length and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send playlist_id or continuation. A playlist that does not exist or is private returns 404 and is not charged. Each page is one call, charged separately.",
+        "tags": [
+          "YouTube"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "x-one-of": {
+          "names": [
+            "playlist_id",
+            "continuation"
+          ],
+          "exactly": false
+        },
+        "parameters": [
+          {
+            "name": "playlist_id",
+            "in": "query",
+            "required": false,
+            "description": "A playlist id like PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI, or a youtube.com link with list= in it.",
+            "schema": {
+              "type": "string",
+              "maxLength": 500,
+              "pattern": "^([A-Za-z0-9_-]{2,80}|https:\\/\\/(www\\.|m\\.|music\\.)?youtube\\.com\\/(playlist|watch)\\?([^\\s&#]+&)*list=[A-Za-z0-9_-]{2,80}([&#]\\S*)?)$"
+            },
+            "example": "PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI"
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": false,
+            "description": "The continuation_token from the previous page's response.",
+            "schema": {
+              "type": "string",
+              "maxLength": 8003,
+              "pattern": "^v[12]\\.[A-Za-z0-9_-]{20,8000}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
     "/youtube/channel/videos": {
       "get": {
         "operationId": "youtubeChannelVideos",
@@ -7516,6 +7610,94 @@
               "type": "string",
               "maxLength": 6000,
               "pattern": "^[A-Za-z0-9_%=-]{16,6000}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/amazon/products": {
+      "get": {
+        "operationId": "amazonProduct",
+        "summary": "Amazon Product API",
+        "description": "One Amazon product page as JSON: title, price, availability, seller, images, description, feature bullets, technical details and specifications, plus the star rating, rating breakdown and number of ratings. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The page is fetched from the Amazon site in the link, by ASIN. amazon.com hides review texts from signed-out visitors, so reviews.top_reviews is often empty (reviews.top_reviews_need_sign_in is then true); the rating and breakdown are still filled.",
+        "tags": [
+          "Amazon"
+        ],
+        "x-credits": 5,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "description": "An Amazon product link with /dp/<ASIN> or /gp/product/<ASIN> in it, on amazon.com, .co.uk, .de, .fr, .it, .es, .nl, .se, .pl, .com.be, .com.tr, .ca, .com.mx, .com.br, .in, .co.jp, .com.au, .sg, .ae, .sa or .eg.",
+            "schema": {
+              "type": "string",
+              "maxLength": 2000,
+              "pattern": "^https?:\\/\\/(smile\\.amazon\\.com|(www\\.)?amazon\\.(com|co\\.uk|de|fr|it|es|nl|se|pl|com\\.be|com\\.tr|ca|com\\.mx|com\\.br|in|co\\.jp|com\\.au|sg|ae|sa|eg))(\\/[^\\s?#]*)?\\/(dp|gp\\/product|gp\\/aw\\/d)\\/[A-Za-z0-9]{10}([/?#]\\S*)?$"
+            },
+            "example": "https://www.amazon.com/dp/0735211299"
+          },
+          {
+            "name": "timeout",
+            "in": "query",
+            "required": false,
+            "description": "Milliseconds per fetch attempt, 5000 to 60000. It can only shorten attempts: each one stops at 8.5 s and the whole call by about 25 s. Defaults to 30000.",
+            "schema": {
+              "type": "integer",
+              "minimum": 5000,
+              "maximum": 60000,
+              "default": 30000
             }
           }
         ],
