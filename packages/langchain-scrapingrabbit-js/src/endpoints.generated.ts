@@ -33,7 +33,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/amazon/bestsellers",
     "title": "Amazon Best Sellers API",
     "group": "Amazon",
-    "description": "See the top-selling products in any Amazon category. Costs 1 credit per successful call. Amazon.com only, and the list changes through the day. A wrong category id returns no results.",
+    "description": "See the top-selling products in any Amazon category. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Amazon.com only, and the list changes through the day. A wrong category id returns no results.",
     "credits": 1,
     "params": [
       {
@@ -50,7 +50,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/amazon/autocomplete",
     "title": "Amazon Autocomplete API",
     "group": "Amazon",
-    "description": "See the searches Amazon suggests as shoppers type. Costs 1 credit per successful call. Suggestions show what is popular, not how many searches happen. Results can differ by country and change over time.",
+    "description": "See the searches Amazon suggests as shoppers type. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Suggestions show what is popular, not how many searches happen. Results can differ by country and change over time.",
     "credits": 1,
     "params": [
       {
@@ -67,7 +67,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/amazon/search",
     "title": "Amazon Product Search API",
     "group": "Amazon",
-    "description": "Search Amazon and compare products by rating and price. Costs 1 credit per successful call. One page of results per search, from Amazon.com. Prices and stock change often, and some listings show no price.",
+    "description": "Search Amazon and compare products by rating and price. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of results per search, from Amazon.com. Prices and stock change often, and some listings show no price.",
     "credits": 1,
     "params": [
       {
@@ -84,7 +84,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/apple/reviews",
     "title": "App Store Reviews API",
     "group": "Apple App Store",
-    "description": "Read what users say about any app on the App Store. Costs 1 credit per successful call. Shows one page of the most helpful reviews from the US store. Reviews are as the store shows them. We do not edit them.",
+    "description": "Read what users say about any app on the App Store. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Shows one page of the most helpful reviews from the US store. Reviews are as the store shows them. We do not edit them.",
     "credits": 1,
     "params": [
       {
@@ -101,7 +101,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/apple/search",
     "title": "App Store Search API",
     "group": "Apple App Store",
-    "description": "Search the App Store and compare apps by rating and price. Costs 1 credit per successful call. Results are from the US App Store. The order is the store's own and changes over time.",
+    "description": "Search the App Store and compare apps by rating and price. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results are from the US App Store. The order is the store's own and changes over time.",
     "credits": 1,
     "params": [
       {
@@ -118,7 +118,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/seo/domain-age",
     "title": "Domain Age API",
     "group": "SEO",
-    "description": "See when a domain was registered and how old it is. Costs 1 credit per successful call. The date is when the domain was first registered, not when the website launched. Some registries do not publish creation dates, so a few domains return no result.",
+    "description": "See when a domain was registered and how old it is. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The date is when the domain was first registered, not when the website launched. Some registries do not publish creation dates, so a few domains return no result.",
     "credits": 1,
     "params": [
       {
@@ -135,7 +135,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/seo/domain-authority",
     "title": "Domain Authority API",
     "group": "SEO",
-    "description": "See a website's Moz Domain Authority, Page Authority and spam score. Costs 1 credit per successful call. Domain Authority is a Moz score. It is a rough guide to link strength, not a Google ranking factor. Scores move as Moz updates its index, so compare sites on the same day. A new site with few links usually scores low even if its content is good.",
+    "description": "See a website's Moz Domain Authority, Page Authority and spam score. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Domain Authority is a Moz score. It is a rough guide to link strength, not a Google ranking factor. Scores move as Moz updates its index, so compare sites on the same day. A new site with few links usually scores low even if its content is good.",
     "credits": 1,
     "params": [
       {
@@ -152,7 +152,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/email/verify",
     "title": "Email Verification API",
     "group": "SEO",
-    "description": "Check the format, mail servers and type of any email address. Costs 1 credit per successful call. This checks the format and the domain's mail setup. It does not connect to the mailbox, so it cannot prove a specific inbox exists. Catch-all domains accept every address, so a valid result there is not a guarantee.",
+    "description": "Check the format, mail servers and type of any email address. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). This checks the format and the domain's mail setup. It does not connect to the mailbox, so it cannot prove a specific inbox exists. Catch-all domains accept every address, so a valid result there is not a guarantee.",
     "credits": 1,
     "params": [
       {
@@ -165,11 +165,73 @@ export const ENDPOINTS: Endpoint[] = [
     ]
   },
   {
+    "name": "google_ads_ads",
+    "path": "/google/ads-transparency/ads",
+    "title": "Google Ads Transparency Ads API",
+    "group": "Google",
+    "description": "Ads from the Google Ads Transparency Center for an advertiser or a domain, 40 per page: advertiser, creative id, format, first and last shown. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send advertiser_id or domain. Each page is one call, charged separately.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "advertiser_id",
+        "required": false,
+        "description": "The advertiser id, like AR16735076323512287233 (from the advertisers endpoint).",
+        "maxLength": 27,
+        "pattern": "^AR\\d{15,25}$"
+      },
+      {
+        "name": "domain",
+        "required": false,
+        "description": "A domain name, like nike.com.",
+        "maxLength": 253,
+        "pattern": "^(?=.{3,253}$)(?![Ww][Ww][Ww]\\.[A-Za-z]{2,63}$)([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?\\.)+[A-Za-z]{2,63}$"
+      },
+      {
+        "name": "region",
+        "required": false,
+        "description": "Two-letter country code to show ads shown there, for example us.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "format",
+        "required": false,
+        "description": "text, image or video.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "page_token",
+        "required": false,
+        "description": "The next_page_token from the previous page's response.",
+        "maxLength": 500,
+        "pattern": "^[A-Za-z0-9+/=_-]{10,500}$"
+      }
+    ]
+  },
+  {
+    "name": "google_ads_advertisers",
+    "path": "/google/ads-transparency/advertisers",
+    "title": "Google Ads Transparency Advertisers API",
+    "group": "Google",
+    "description": "Advertisers in the Google Ads Transparency Center whose name matches a search: advertiser id, name, country and ad count. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+    "credits": 5,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 100 characters.",
+        "maxLength": 100,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      }
+    ]
+  },
+  {
     "name": "google_autocomplete",
     "path": "/google/autocomplete",
     "title": "Google Autocomplete API",
     "group": "SEO",
-    "description": "See the searches Google suggests as people type. Costs 1 credit per successful call. Suggestions are not search volumes. They show what is popular, not how many searches happen. Results can differ by country, language and time.",
+    "description": "See the searches Google suggests as people type. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Suggestions are not search volumes. They show what is popular, not how many searches happen. Results can differ by country, language and time.",
     "credits": 1,
     "params": [
       {
@@ -182,11 +244,230 @@ export const ENDPOINTS: Endpoint[] = [
     ]
   },
   {
+    "name": "google_finance",
+    "path": "/google/finance",
+    "title": "Google Finance API",
+    "group": "Google",
+    "description": "A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+    "credits": 5,
+    "params": [
+      {
+        "name": "ticker",
+        "required": true,
+        "description": "The ticker with its exchange, like AAPL:NASDAQ, an index like .DJI:INDEXDJX, or a pair like BTC-USD.",
+        "maxLength": 34,
+        "pattern": "^\\.?[A-Za-z0-9]{1,12}([.-][A-Za-z0-9]{1,6})?(:[A-Za-z0-9]{2,12})?$"
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en.",
+        "maxLength": 5,
+        "pattern": "^[a-z]{2}(-[A-Za-z]{2})?$"
+      }
+    ]
+  },
+  {
+    "name": "google_flights",
+    "path": "/google/flights",
+    "title": "Google Flights API",
+    "group": "Google",
+    "description": "Flights between two airports on a date: the best and other options with price, airlines, times, duration, stops and legs. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). At most 9 travellers in total.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "departure_id",
+        "required": true,
+        "description": "Three-letter airport code to fly from, for example JFK.",
+        "maxLength": 3,
+        "pattern": "^[A-Za-z]{3}$"
+      },
+      {
+        "name": "arrival_id",
+        "required": true,
+        "description": "Three-letter airport code to fly to, for example LAX.",
+        "maxLength": 3,
+        "pattern": "^[A-Za-z]{3}$"
+      },
+      {
+        "name": "outbound_date",
+        "required": true,
+        "description": "Departure date, YYYY-MM-DD, from today to a year ahead.",
+        "maxLength": 10,
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      {
+        "name": "return_date",
+        "required": false,
+        "description": "Return date for a round trip, YYYY-MM-DD, on or after outbound_date. Leave out for one way.",
+        "maxLength": 10,
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      {
+        "name": "adults",
+        "required": false,
+        "description": "Adults, 1 to 9. Defaults to 1.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "children",
+        "required": false,
+        "description": "Children, 0 to 8. Defaults to 0.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "infants_in_seat",
+        "required": false,
+        "description": "Infants with their own seat, 0 to 8. Defaults to 0.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "infants_on_lap",
+        "required": false,
+        "description": "Infants on a lap, 0 to 8, at most one per adult. Defaults to 0.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "travel_class",
+        "required": false,
+        "description": "economy, premium_economy, business or first. Defaults to economy.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "stops",
+        "required": false,
+        "description": "any, nonstop, 1 (up to one stop) or 2 (up to two). Defaults to any.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "currency",
+        "required": false,
+        "description": "Three-letter currency code, for example USD. Defaults to USD.",
+        "maxLength": 3,
+        "pattern": "^[A-Za-z]{3}$"
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us.",
+        "maxLength": 2,
+        "pattern": "^[A-Za-z]{2}$"
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en.",
+        "maxLength": 5,
+        "pattern": "^[a-z]{2}(-[A-Za-z]{2})?$"
+      }
+    ]
+  },
+  {
+    "name": "google_hotels",
+    "path": "/google/hotels",
+    "title": "Google Hotels API",
+    "group": "Google",
+    "description": "Hotels for a place and dates: name, price per night and total, rating, reviews, class, amenities and location, plus a next_page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 150 characters.",
+        "maxLength": 150,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "check_in_date",
+        "required": true,
+        "description": "Check-in date, YYYY-MM-DD, from today to a year ahead.",
+        "maxLength": 10,
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      {
+        "name": "check_out_date",
+        "required": true,
+        "description": "Check-out date, YYYY-MM-DD, 1 to 30 nights after check_in_date.",
+        "maxLength": 10,
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      {
+        "name": "adults",
+        "required": false,
+        "description": "Adults, 1 to 6. Defaults to 2.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "children_ages",
+        "required": false,
+        "description": "Up to 6 children's ages from 0 to 17, comma separated, like 5,9.",
+        "maxLength": 17,
+        "pattern": "^\\d{1,2}(,\\d{1,2}){0,5}$"
+      },
+      {
+        "name": "currency",
+        "required": false,
+        "description": "Three-letter currency code, for example USD. Defaults to USD.",
+        "maxLength": 3,
+        "pattern": "^[A-Za-z]{3}$"
+      },
+      {
+        "name": "sort",
+        "required": false,
+        "description": "relevance, lowest_price, highest_rating or most_reviewed. Defaults to relevance.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "min_rating",
+        "required": false,
+        "description": "Lowest guest rating: 3.5, 4 or 4.5.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "hotel_class",
+        "required": false,
+        "description": "Star classes from 2 to 5, comma separated, like 4,5.",
+        "maxLength": 7,
+        "pattern": "^[2-5](,[2-5]){0,3}$"
+      },
+      {
+        "name": "next_page_token",
+        "required": false,
+        "description": "The next_page_token from the previous page's response.",
+        "maxLength": 200,
+        "pattern": "^[A-Za-z0-9+/=_-]{2,200}$"
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us.",
+        "maxLength": 2,
+        "pattern": "^[A-Za-z]{2}$"
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en.",
+        "maxLength": 5,
+        "pattern": "^[a-z]{2}(-[A-Za-z]{2})?$"
+      }
+    ]
+  },
+  {
     "name": "google_maps_business_search",
     "path": "/google/maps",
     "title": "Google Maps Search API",
     "group": "Google",
-    "description": "Find local businesses with their ratings, phone numbers and websites. Costs 5 credits per successful call. Each search returns one page of results, around 20 businesses. Phone numbers and websites appear only where the business published them.",
+    "description": "Find local businesses with their ratings, phone numbers and websites. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each search returns one page of results, around 20 businesses. Phone numbers and websites appear only where the business published them.",
     "credits": 5,
     "params": [
       {
@@ -199,11 +480,146 @@ export const ENDPOINTS: Endpoint[] = [
     ]
   },
   {
+    "name": "google_maps_photos",
+    "path": "/google/maps/photos",
+    "title": "Google Maps Photos API",
+    "group": "Google",
+    "description": "Photos of a Google Maps place, 10 per page, with the full-size image link, plus a next_page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send data_id or url. Each page is one call, charged separately.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "data_id",
+        "required": false,
+        "description": "The place's data_id, like 0x89c259a61c75684f:0x79d31adb123348d2 (from a Google Maps result).",
+        "maxLength": 43,
+        "pattern": "^0x[0-9a-fA-F]{1,20}:0x[0-9a-fA-F]{1,20}$"
+      },
+      {
+        "name": "url",
+        "required": false,
+        "description": "A Google Maps place link that contains the place's data id (0x...:0x...).",
+        "maxLength": 2000,
+        "pattern": "^https:\\/\\/(www\\.|maps\\.)?google\\.[a-z.]{2,10}\\/maps\\/([^\\s%]|%[0-9A-Fa-f]{2})*0x[0-9a-fA-F]{1,20}(:|%3A|%3a)0x[0-9a-fA-F]{1,20}([^\\s%]|%[0-9A-Fa-f]{2})*$"
+      },
+      {
+        "name": "next_page_token",
+        "required": false,
+        "description": "The next_page_token from the previous page's response.",
+        "maxLength": 2000,
+        "pattern": "^[A-Za-z0-9_+/=-]{8,2000}$"
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en.",
+        "maxLength": 5,
+        "pattern": "^[a-z]{2}(-[A-Za-z]{2})?$"
+      }
+    ]
+  },
+  {
+    "name": "google_maps_place",
+    "path": "/google/maps/place",
+    "title": "Google Maps Place API",
+    "group": "Google",
+    "description": "One Google Maps place: name, data_id and place_id, rating and review count, category, address, coordinates, phone, website, opening hours, description and attributes. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send one of query (the place's name; the first Maps match is used), data_id or url.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "query",
+        "required": false,
+        "description": "Search words, up to 200 characters.",
+        "maxLength": 200,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "data_id",
+        "required": false,
+        "description": "The place's data_id, like 0x89c259a61c75684f:0x79d31adb123348d2 (from a Google Maps result).",
+        "maxLength": 43,
+        "pattern": "^0x[0-9a-fA-F]{1,20}:0x[0-9a-fA-F]{1,20}$"
+      },
+      {
+        "name": "url",
+        "required": false,
+        "description": "A Google Maps place link that contains the place's data id (0x...:0x...).",
+        "maxLength": 2000,
+        "pattern": "^https:\\/\\/(www\\.|maps\\.)?google\\.[a-z.]{2,10}\\/maps\\/([^\\s%]|%[0-9A-Fa-f]{2})*0x[0-9a-fA-F]{1,20}(:|%3A|%3a)0x[0-9a-fA-F]{1,20}([^\\s%]|%[0-9A-Fa-f]{2})*$"
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us.",
+        "maxLength": 2,
+        "pattern": "^[A-Za-z]{2}$"
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en.",
+        "maxLength": 5,
+        "pattern": "^[a-z]{2}(-[A-Za-z]{2})?$"
+      }
+    ]
+  },
+  {
+    "name": "google_maps_reviews",
+    "path": "/google/maps/reviews",
+    "title": "Google Maps Reviews API",
+    "group": "Google",
+    "description": "Reviews of a Google Maps place: rating, text, date, the reviewer and the owner's reply, plus a next_page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send data_id or url. Each page is one call, charged separately.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "data_id",
+        "required": false,
+        "description": "The place's data_id, like 0x89c259a61c75684f:0x79d31adb123348d2 (from a Google Maps result).",
+        "maxLength": 43,
+        "pattern": "^0x[0-9a-fA-F]{1,20}:0x[0-9a-fA-F]{1,20}$"
+      },
+      {
+        "name": "url",
+        "required": false,
+        "description": "A Google Maps place link that contains the place's data id (0x...:0x...).",
+        "maxLength": 2000,
+        "pattern": "^https:\\/\\/(www\\.|maps\\.)?google\\.[a-z.]{2,10}\\/maps\\/([^\\s%]|%[0-9A-Fa-f]{2})*0x[0-9a-fA-F]{1,20}(:|%3A|%3a)0x[0-9a-fA-F]{1,20}([^\\s%]|%[0-9A-Fa-f]{2})*$"
+      },
+      {
+        "name": "sort",
+        "required": false,
+        "description": "relevant, newest, highest or lowest. Defaults to relevant.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "next_page_token",
+        "required": false,
+        "description": "The next_page_token from the previous page's response.",
+        "maxLength": 500,
+        "pattern": "^[A-Za-z0-9_-]{8,500}$"
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us.",
+        "maxLength": 2,
+        "pattern": "^[A-Za-z]{2}$"
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en.",
+        "maxLength": 5,
+        "pattern": "^[a-z]{2}(-[A-Za-z]{2})?$"
+      }
+    ]
+  },
+  {
     "name": "google_news_search",
     "path": "/google/news",
     "title": "Google News API",
     "group": "Google",
-    "description": "Get the latest headlines on any topic from Google News. Costs 5 credits per successful call. Headlines come from Google News and link to the publisher's own page. Results change often, so the list can differ from one hour to the next.",
+    "description": "Get the latest headlines on any topic from Google News. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Headlines come from Google News and link to the publisher's own page. Results change often, so the list can differ from one hour to the next.",
     "credits": 5,
     "params": [
       {
@@ -216,11 +632,361 @@ export const ENDPOINTS: Endpoint[] = [
     ]
   },
   {
+    "name": "google_patent_details",
+    "path": "/google/patents/details",
+    "title": "Google Patent Details API",
+    "group": "Google",
+    "description": "One patent in full: title, abstract, claims, description, inventors, assignees, dates, PDF link, citations and the patents that cite it. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+    "credits": 5,
+    "params": [
+      {
+        "name": "patent_id",
+        "required": true,
+        "description": "The patent number, like US10000000B2 (a patent/US10000000B2/en id from a search works too).",
+        "maxLength": 40,
+        "pattern": "^(patent\\/)?[A-Za-z]{2}[A-Za-z0-9]{3,20}(\\/[A-Za-z]{2})?$"
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Two-letter language code. Defaults to en.",
+        "maxLength": 2,
+        "pattern": "^[A-Za-z]{2}$"
+      }
+    ]
+  },
+  {
+    "name": "google_patents",
+    "path": "/google/patents",
+    "title": "Google Patents Search API",
+    "group": "Google",
+    "description": "Patents matching a search: patent id and link, title, snippet, dates, inventor, assignee and the total count. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 500 characters. Separate several terms with ;.",
+        "maxLength": 500,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Page, 0 to 100. Defaults to 0.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "num",
+        "required": false,
+        "description": "Results per page, 1 to 100. Defaults to 10.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "sort",
+        "required": false,
+        "description": "new or old. Leave out for relevance.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "before",
+        "required": false,
+        "description": "Only before this date, like priority:20200101 (or filing: or publication:).",
+        "maxLength": 20,
+        "pattern": "^(priority|filing|publication):\\d{8}$"
+      },
+      {
+        "name": "after",
+        "required": false,
+        "description": "Only after this date, like priority:20200101 (or filing: or publication:).",
+        "maxLength": 20,
+        "pattern": "^(priority|filing|publication):\\d{8}$"
+      },
+      {
+        "name": "inventor",
+        "required": false,
+        "description": "Inventor name, up to 200 characters, without & or #.",
+        "maxLength": 200,
+        "pattern": "^[^&#\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "assignee",
+        "required": false,
+        "description": "Assignee name, up to 200 characters, without & or #.",
+        "maxLength": 200,
+        "pattern": "^[^&#\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Patent offices as comma-separated 2-letter codes, like US,WO.",
+        "maxLength": 100,
+        "pattern": "^[A-Za-z]{2}(,[A-Za-z]{2})*$"
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Patent languages as comma-separated names, like ENGLISH,GERMAN.",
+        "maxLength": 100,
+        "pattern": "^[A-Za-z]+(,[A-Za-z]+)*$"
+      },
+      {
+        "name": "status",
+        "required": false,
+        "description": "GRANT or APPLICATION.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "type",
+        "required": false,
+        "description": "PATENT or DESIGN.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "litigation",
+        "required": false,
+        "description": "YES or NO.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "clustered",
+        "required": false,
+        "description": "true to group results by classification. Defaults to false.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "dups",
+        "required": false,
+        "description": "language to group results by family language.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "scholar",
+        "required": false,
+        "description": "true to include Google Scholar results. Defaults to false.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "google_play_app",
+    "path": "/google/play/app",
+    "title": "Google Play App API",
+    "group": "Google",
+    "description": "A Google Play app's details: title, developer, description, rating, reviews, installs, price, version, updated date and screenshots. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+    "credits": 5,
+    "params": [
+      {
+        "name": "app_id",
+        "required": true,
+        "description": "The app's package name, like com.whatsapp, or its Google Play link.",
+        "maxLength": 300,
+        "pattern": "^((?=[\\w.]{1,150}$)[A-Za-z]\\w*(\\.\\w+)+|https:\\/\\/play\\.google\\.com\\/store\\/apps\\/details\\?(\\S*&)?id=(?=[\\w.]{1,150}(&|$))[A-Za-z]\\w*(\\.\\w+)+(&\\S*)?)$"
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us.",
+        "maxLength": 2,
+        "pattern": "^[A-Za-z]{2}$"
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en.",
+        "maxLength": 5,
+        "pattern": "^[a-z]{2}(-[A-Za-z]{2})?$"
+      }
+    ]
+  },
+  {
+    "name": "google_play_reviews",
+    "path": "/google/play/reviews",
+    "title": "Google Play Reviews API",
+    "group": "Google",
+    "description": "Reviews of a Google Play app: rating, text, date, likes, app version and the developer's reply, plus a page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "app_id",
+        "required": true,
+        "description": "The app's package name, like com.whatsapp, or its Google Play link.",
+        "maxLength": 300,
+        "pattern": "^((?=[\\w.]{1,150}$)[A-Za-z]\\w*(\\.\\w+)+|https:\\/\\/play\\.google\\.com\\/store\\/apps\\/details\\?(\\S*&)?id=(?=[\\w.]{1,150}(&|$))[A-Za-z]\\w*(\\.\\w+)+(&\\S*)?)$"
+      },
+      {
+        "name": "sort",
+        "required": false,
+        "description": "newest, rating or helpfulness. Defaults to newest.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "num",
+        "required": false,
+        "description": "Reviews per page, 1 to 150. Defaults to 40.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "rating",
+        "required": false,
+        "description": "Only reviews with this star rating, 1 to 5.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "page_token",
+        "required": false,
+        "description": "The next_page_token from the previous page's response.",
+        "maxLength": 2000,
+        "pattern": "^[A-Za-z0-9_=+/-]{10,2000}$"
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us.",
+        "maxLength": 2,
+        "pattern": "^[A-Za-z]{2}$"
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en.",
+        "maxLength": 5,
+        "pattern": "^[a-z]{2}(-[A-Za-z]{2})?$"
+      }
+    ]
+  },
+  {
+    "name": "google_play_search",
+    "path": "/google/play/search",
+    "title": "Google Play Search API",
+    "group": "Google",
+    "description": "Google Play apps matching a search: app id, title, developer, icon, rating and price. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+    "credits": 5,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 200 characters.",
+        "maxLength": 200,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "num",
+        "required": false,
+        "description": "Apps to return, 1 to 50. Defaults to 20.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "price",
+        "required": false,
+        "description": "all, free or paid. Defaults to all.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us.",
+        "maxLength": 2,
+        "pattern": "^[A-Za-z]{2}$"
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en.",
+        "maxLength": 5,
+        "pattern": "^[a-z]{2}(-[A-Za-z]{2})?$"
+      }
+    ]
+  },
+  {
+    "name": "google_scholar_author",
+    "path": "/google/scholar/author",
+    "title": "Google Scholar Author API",
+    "group": "Google",
+    "description": "A Google Scholar author profile: name, affiliation, interests, the citation table (citations, h-index, i10-index) and their articles with citation counts. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "author_id",
+        "required": true,
+        "description": "The author's Scholar id, like JicYPdAAAAAJ (the user= value in a profile link).",
+        "maxLength": 40,
+        "pattern": "^[A-Za-z0-9_-]{1,40}$"
+      },
+      {
+        "name": "results",
+        "required": false,
+        "description": "Articles per page, 1 to 100. Defaults to 20.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Page of articles, 0 to 50. Defaults to 0.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "sort",
+        "required": false,
+        "description": "title or pubdate. Leave out for most cited first.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en.",
+        "maxLength": 5,
+        "pattern": "^[a-z]{2}(-[A-Za-z]{2})?$"
+      }
+    ]
+  },
+  {
+    "name": "google_trends_autocomplete",
+    "path": "/google/trends/autocomplete",
+    "title": "Google Trends Autocomplete API",
+    "group": "Google",
+    "description": "The topics Google Trends suggests for a search: each with its topic id, title and type. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+    "credits": 5,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 100 characters.",
+        "maxLength": 100,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en.",
+        "maxLength": 5,
+        "pattern": "^[a-z]{2}(-[A-Za-z]{2})?$"
+      }
+    ]
+  },
+  {
     "name": "google_trends_explorer",
     "path": "/google/trends",
     "title": "Google Trends API",
     "group": "Google",
-    "description": "See how interest in a search term moved over the past year. Costs 5 credits per successful call. Values are relative on a 0 to 100 scale, where 100 is the term's own peak. They are not search counts. Very rare terms may have too little data to chart.",
+    "description": "See how interest in a search term moved over the past year. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Values are relative on a 0 to 100 scale, where 100 is the term's own peak. They are not search counts. Very rare terms may have too little data to chart.",
     "credits": 5,
     "params": [
       {
@@ -237,7 +1003,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/instagram/highlights",
     "title": "Instagram Highlights API",
     "group": "Instagram",
-    "description": "Browse a profile's Instagram highlights and the stories inside them. Costs 5 credits per successful call. Photo and video links come from Instagram's own servers and may stop working after a while, so open them while you need them. A private account may show no highlights.",
+    "description": "Browse a profile's Instagram highlights and the stories inside them. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Photo and video links come from Instagram's own servers and may stop working after a while, so open them while you need them. A private account may show no highlights.",
     "credits": 5,
     "params": [
       {
@@ -254,7 +1020,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/instagram/profile",
     "title": "Instagram Profile API",
     "group": "Instagram",
-    "description": "View the public stats, bio and links of an Instagram profile. Costs 5 credits per successful call. Only public information is returned. Private accounts show their public header only. Counts are a snapshot and can differ slightly from the app.",
+    "description": "View the public stats, bio and links of an Instagram profile. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Private accounts show their public header only. Counts are a snapshot and can differ slightly from the app.",
     "credits": 5,
     "params": [
       {
@@ -271,7 +1037,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/instagram/username/check",
     "title": "Instagram Username Availability API",
     "group": "Instagram",
-    "description": "See if an Instagram username is free, or who has it. Costs 5 credits per successful call. Results come from public Instagram data at the time of the search. A name shown as available can still be blocked by Instagram at sign-up.",
+    "description": "See if an Instagram username is free, or who has it. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public Instagram data at the time of the search. A name shown as available can still be blocked by Instagram at sign-up.",
     "credits": 5,
     "params": [
       {
@@ -288,7 +1054,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/snapchat/profile",
     "title": "Snapchat Profile API",
     "group": "Snapchat",
-    "description": "See a public Snapchat profile without an account. Costs 5 credits per successful call. Only public profiles can be read. Private accounts show no data. Subscriber counts shown are the ones Snapchat publishes on the profile.",
+    "description": "See a public Snapchat profile without an account. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles can be read. Private accounts show no data. Subscriber counts shown are the ones Snapchat publishes on the profile.",
     "credits": 5,
     "params": [
       {
@@ -305,7 +1071,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/tiktok/engagement",
     "title": "TikTok Engagement Rate API",
     "group": "TikTok",
-    "description": "See an account's engagement rate from its recent videos. Costs 5 credits per successful call. The rate uses only the latest 10 videos, so a recent viral or flop video moves it a lot. Very large accounts often have a low rate by followers but a high rate by views, so read both numbers. Only public data is used.",
+    "description": "See an account's engagement rate from its recent videos. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The rate uses only the latest 10 videos, so a recent viral or flop video moves it a lot. Very large accounts often have a low rate by followers but a high rate by views, so read both numbers. Only public data is used.",
     "credits": 5,
     "params": [
       {
@@ -322,7 +1088,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/tiktok/profile",
     "title": "TikTok Profile API",
     "group": "TikTok",
-    "description": "View the public stats, bio and link of a TikTok profile. Costs 5 credits per successful call. Only public information is returned. Counts are a snapshot and can differ slightly from the app.",
+    "description": "View the public stats, bio and link of a TikTok profile. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Counts are a snapshot and can differ slightly from the app.",
     "credits": 5,
     "params": [
       {
@@ -339,7 +1105,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/tiktok/transcript",
     "title": "TikTok Transcript API",
     "group": "TikTok",
-    "description": "Get the spoken words of any TikTok video as text. Costs 5 credits per successful call. A transcript exists only when TikTok has captions for the video. Videos with no speech or no captions return nothing. Auto-generated captions can contain mistakes. Photo posts and private videos have no transcript.",
+    "description": "Get the spoken words of any TikTok video as text. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when TikTok has captions for the video. Videos with no speech or no captions return nothing. Auto-generated captions can contain mistakes. Photo posts and private videos have no transcript.",
     "credits": 5,
     "params": [
       {
@@ -356,7 +1122,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/tiktok/username/check",
     "title": "TikTok Username Availability API",
     "group": "TikTok",
-    "description": "See if a TikTok username is free, or who has it. Costs 5 credits per successful call. Results come from public TikTok data at the time of the search. A name shown as available can still be blocked by TikTok at sign-up.",
+    "description": "See if a TikTok username is free, or who has it. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public TikTok data at the time of the search. A name shown as available can still be blocked by TikTok at sign-up.",
     "credits": 5,
     "params": [
       {
@@ -373,7 +1139,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/walmart/autocomplete",
     "title": "Walmart Autocomplete API",
     "group": "Walmart",
-    "description": "See the searches Walmart suggests as shoppers type. Costs 1 credit per successful call. Suggestions show what is popular, not how many searches happen. Results can differ over time.",
+    "description": "See the searches Walmart suggests as shoppers type. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Suggestions show what is popular, not how many searches happen. Results can differ over time.",
     "credits": 1,
     "params": [
       {
@@ -390,7 +1156,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/walmart/search",
     "title": "Walmart Product Search API",
     "group": "Walmart",
-    "description": "Search Walmart and compare products by price and rating. Costs 1 credit per successful call. One page of results per search. Prices and stock change often, and some listings show a price range or no price. Walmart sometimes blocks a lookup. If you see an error, try again.",
+    "description": "Search Walmart and compare products by price and rating. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of results per search. Prices and stock change often, and some listings show a price range or no price. Walmart sometimes blocks a lookup. If you see an error, try again.",
     "credits": 1,
     "params": [
       {
@@ -407,7 +1173,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/seo/website-traffic",
     "title": "Website Traffic API",
     "group": "SEO",
-    "description": "Estimate a site's organic search traffic and ranking keywords. Costs 1 credit per successful call. These are estimates built from the keywords a site ranks for. They are not the site's own analytics. Brand-new sites and very small sites often show no data.",
+    "description": "Estimate a site's organic search traffic and ranking keywords. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). These are estimates built from the keywords a site ranks for. They are not the site's own analytics. Brand-new sites and very small sites often show no data.",
     "credits": 1,
     "params": [
       {
@@ -424,7 +1190,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/twitter/transcript",
     "title": "X Video Transcript API",
     "group": "X (Twitter)",
-    "description": "Get the spoken words of any X video as text. Costs 5 credits per successful call. A transcript exists only when X has captions for the video. Many videos have none. Auto-generated captions can contain mistakes. Posts without a video, and private accounts, have no transcript.",
+    "description": "Get the spoken words of any X video as text. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when X has captions for the video. Many videos have none. Auto-generated captions can contain mistakes. Posts without a video, and private accounts, have no transcript.",
     "credits": 5,
     "params": [
       {
@@ -441,7 +1207,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/youtube/channel/banner",
     "title": "YouTube Channel Banner API",
     "group": "YouTube",
-    "description": "Get a channel's full-size banner and profile picture. Costs 1 credit per successful call. Channels without a banner show only the profile picture. Images belong to the channel owner. Use them only as the owner allows.",
+    "description": "Get a channel's full-size banner and profile picture. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Channels without a banner show only the profile picture. Images belong to the channel owner. Use them only as the owner allows.",
     "credits": 1,
     "params": [
       {
@@ -458,7 +1224,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/youtube/resolve",
     "title": "YouTube Channel ID API",
     "group": "YouTube",
-    "description": "Turn a YouTube @handle into the channel ID. Costs 1 credit per successful call. Needs a channel handle (starting with @) or a link that contains one. Channels that have no handle cannot be looked up this way.",
+    "description": "Turn a YouTube @handle into the channel ID. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Needs a channel handle (starting with @) or a link that contains one. Channels that have no handle cannot be looked up this way.",
     "credits": 1,
     "params": [
       {
@@ -475,7 +1241,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/youtube/channel",
     "title": "YouTube Channel API",
     "group": "YouTube",
-    "description": "See a channel's subscribers, views, video count and links. Costs 1 credit per successful call. Only public information is returned. Hidden subscriber counts show as unavailable. YouTube rounds large counts, so figures are close but not exact.",
+    "description": "See a channel's subscribers, views, video count and links. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Hidden subscriber counts show as unavailable. YouTube rounds large counts, so figures are close but not exact.",
     "credits": 1,
     "params": [
       {
@@ -492,7 +1258,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/youtube/comments",
     "title": "YouTube Comments API",
     "group": "YouTube",
-    "description": "Read the top comments of any YouTube video with likes and replies. Costs 1 credit per successful call. This page shows the first page of top comments, not every comment on the video. Videos with comments turned off return nothing.",
+    "description": "Read the top comments of any YouTube video with likes and replies. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). This page shows the first page of top comments, not every comment on the video. Videos with comments turned off return nothing.",
     "credits": 1,
     "params": [
       {
@@ -516,7 +1282,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/youtube/video",
     "title": "YouTube Tags API",
     "group": "YouTube",
-    "description": "See the tags and keywords any YouTube video uses. Costs 1 credit per successful call. Tags are only shown when the creator added them. Many videos have none. Tags are a small signal for YouTube search. Title, description and viewer behavior matter far more.",
+    "description": "See the tags and keywords any YouTube video uses. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Tags are only shown when the creator added them. Many videos have none. Tags are a small signal for YouTube search. Title, description and viewer behavior matter far more.",
     "credits": 1,
     "params": [
       {
@@ -533,7 +1299,7 @@ export const ENDPOINTS: Endpoint[] = [
     "path": "/youtube/transcript",
     "title": "YouTube Transcript API",
     "group": "YouTube",
-    "description": "Convert any YouTube video to a transcript with timestamps. Costs 1 credit per successful call. A transcript exists only when the video has captions, written by the creator or generated by YouTube. Private videos and videos with captions turned off return no transcript. Auto-generated captions can contain mistakes, especially with names and technical terms.",
+    "description": "Convert any YouTube video to a transcript with timestamps. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when the video has captions, written by the creator or generated by YouTube. Private videos and videos with captions turned off return no transcript. Auto-generated captions can contain mistakes, especially with names and technical terms.",
     "credits": 1,
     "params": [
       {
@@ -547,4 +1313,4 @@ export const ENDPOINTS: Endpoint[] = [
   }
 ];
 
-export type EndpointName = "account_credits" | "amazon_best_sellers_viewer" | "amazon_keyword_tool" | "amazon_product_search" | "app_store_reviews_viewer" | "app_store_search" | "domain_age_checker" | "domain_authority_checker" | "email_verifier" | "google_autocomplete" | "google_maps_business_search" | "google_news_search" | "google_trends_explorer" | "instagram_highlight_viewer" | "instagram_profile_viewer" | "instagram_username_checker" | "snapchat_profile_viewer" | "tiktok_engagement_rate_calculator" | "tiktok_profile_viewer" | "tiktok_transcript" | "tiktok_username_checker" | "walmart_keyword_tool" | "walmart_product_search" | "website_traffic_checker" | "x_video_transcript" | "youtube_banner_downloader" | "youtube_channel_id_finder" | "youtube_channel_viewer" | "youtube_comment_extractor" | "youtube_tag_extractor" | "youtube_transcript";
+export type EndpointName = "account_credits" | "amazon_best_sellers_viewer" | "amazon_keyword_tool" | "amazon_product_search" | "app_store_reviews_viewer" | "app_store_search" | "domain_age_checker" | "domain_authority_checker" | "email_verifier" | "google_ads_ads" | "google_ads_advertisers" | "google_autocomplete" | "google_finance" | "google_flights" | "google_hotels" | "google_maps_business_search" | "google_maps_photos" | "google_maps_place" | "google_maps_reviews" | "google_news_search" | "google_patent_details" | "google_patents" | "google_play_app" | "google_play_reviews" | "google_play_search" | "google_scholar_author" | "google_trends_autocomplete" | "google_trends_explorer" | "instagram_highlight_viewer" | "instagram_profile_viewer" | "instagram_username_checker" | "snapchat_profile_viewer" | "tiktok_engagement_rate_calculator" | "tiktok_profile_viewer" | "tiktok_transcript" | "tiktok_username_checker" | "walmart_keyword_tool" | "walmart_product_search" | "website_traffic_checker" | "x_video_transcript" | "youtube_banner_downloader" | "youtube_channel_id_finder" | "youtube_channel_viewer" | "youtube_comment_extractor" | "youtube_tag_extractor" | "youtube_transcript";
