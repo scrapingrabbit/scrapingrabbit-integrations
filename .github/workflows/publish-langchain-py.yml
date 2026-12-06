@@ -1,6 +1,6 @@
 # Publishes packages/langchain-scrapingrabbit-py to PyPI when a tag like langchain-py-v0.1.0 is pushed.
 # Auth: PyPI trusted publishing (OIDC), no token. Before the first upload, add a "pending publisher" on PyPI for
-# project langchain-scrapingrabbit, owner pushkarsingh32, repo scrapingrabbit-integrations,
+# project langchain-scrapingrabbit, owner scrapingrabbit, repo scrapingrabbit-integrations,
 # workflow publish-langchain-py.yml, environment pypi (see SUBMISSION.md).
 name: Publish LangChain Python
 

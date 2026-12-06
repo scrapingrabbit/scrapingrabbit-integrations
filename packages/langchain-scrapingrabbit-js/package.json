@@ -47,13 +47,13 @@
     "typescript": "^5.6.0",
     "zod": "^4.1.0"
   },
-  "homepage": "https://github.com/pushkarsingh32/scrapingrabbit-integrations/tree/HEAD/packages/langchain-scrapingrabbit-js#readme",
+  "homepage": "https://github.com/scrapingrabbit/scrapingrabbit-integrations/tree/HEAD/packages/langchain-scrapingrabbit-js#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/pushkarsingh32/scrapingrabbit-integrations.git",
+    "url": "git+https://github.com/scrapingrabbit/scrapingrabbit-integrations.git",
     "directory": "packages/langchain-scrapingrabbit-js"
   },
   "bugs": {
-    "url": "https://github.com/pushkarsingh32/scrapingrabbit-integrations/issues"
+    "url": "https://github.com/scrapingrabbit/scrapingrabbit-integrations/issues"
   }
 }

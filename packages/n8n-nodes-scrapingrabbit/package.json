@@ -54,13 +54,13 @@
 	"peerDependencies": {
 		"n8n-workflow": "*"
 	},
-	"homepage": "https://github.com/pushkarsingh32/scrapingrabbit-integrations/tree/HEAD/packages/n8n-nodes-scrapingrabbit#readme",
+	"homepage": "https://github.com/scrapingrabbit/scrapingrabbit-integrations/tree/HEAD/packages/n8n-nodes-scrapingrabbit#readme",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/pushkarsingh32/scrapingrabbit-integrations.git",
+		"url": "git+https://github.com/scrapingrabbit/scrapingrabbit-integrations.git",
 		"directory": "packages/n8n-nodes-scrapingrabbit"
 	},
 	"bugs": {
-		"url": "https://github.com/pushkarsingh32/scrapingrabbit-integrations/issues"
+		"url": "https://github.com/scrapingrabbit/scrapingrabbit-integrations/issues"
 	}
 }

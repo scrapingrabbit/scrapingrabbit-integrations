@@ -12,13 +12,13 @@
   "engines": {
     "node": ">=18"
   },
-  "homepage": "https://github.com/pushkarsingh32/scrapingrabbit-integrations/tree/HEAD/packages/make-scrapingrabbit#readme",
+  "homepage": "https://github.com/scrapingrabbit/scrapingrabbit-integrations/tree/HEAD/packages/make-scrapingrabbit#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/pushkarsingh32/scrapingrabbit-integrations.git",
+    "url": "git+https://github.com/scrapingrabbit/scrapingrabbit-integrations.git",
     "directory": "packages/make-scrapingrabbit"
   },
   "bugs": {
-    "url": "https://github.com/pushkarsingh32/scrapingrabbit-integrations/issues"
+    "url": "https://github.com/scrapingrabbit/scrapingrabbit-integrations/issues"
   }
 }

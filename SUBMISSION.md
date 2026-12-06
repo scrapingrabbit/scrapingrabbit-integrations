@@ -6,9 +6,9 @@ Before any release: `node scripts/fetch-spec.mjs`, then `npm run generate` (or `
 
 ## 0. GitHub (do first)
 
-One public monorepo: `github.com/pushkarsingh32/scrapingrabbit-integrations` (personal account, not an agency one), pushed as-is.
+One public monorepo: `github.com/scrapingrabbit/scrapingrabbit-integrations` (the `scrapingrabbit` GitHub organisation, where the public developer repos live), pushed as-is.
 
-1. `gh auth switch --user pushkarsingh32`, then `gh repo create pushkarsingh32/scrapingrabbit-integrations --public --source . --push` (the developer can do this once the owner says go).
+1. Done 2026-12-06: created, then transferred to the `scrapingrabbit` organisation; environment `pypi` exists.
 2. Each npm package's `repository` field already points at the monorepo with a `directory` (for example `packages/n8n-nodes-scrapingrabbit`); `homepage` points at the package folder and `bugs` at the repo's issues. The PyPI package's `Source Code` and `Issues` URLs do the same.
 3. Publishing runs from `.github/workflows/`, one workflow per package, triggered by a package-scoped tag. Each checks that the tag version equals the package version, runs lint and tests, then publishes:
 
@@ -32,7 +32,7 @@ Steps:
 1. **(owner)** Sign in to npmjs.com (enable 2FA). Check the names are free: `npm view n8n-nodes-scrapingrabbit` and `npm view langchain-scrapingrabbit` should 404.
 2. **(owner)** Create a granular access token: Access Tokens > Generate New Token > Granular, permission **Read and write**, packages: all (they don't exist yet), expiry 7 days. Add it to the GitHub repo: Settings > Secrets and variables > Actions > `NPM_TOKEN`.
 3. Push tags `n8n-v0.1.0` and `langchain-js-v0.1.0`; watch both workflows go green.
-4. **(owner)** For each package on npmjs.com: Settings > Trusted Publisher > GitHub Actions: owner `pushkarsingh32`, repository `scrapingrabbit-integrations`, workflow `publish-n8n.yml` (or `publish-langchain-js.yml`), environment blank. Then Settings > Publishing access > "Require two-factor authentication and disallow tokens".
+4. **(owner)** For each package on npmjs.com: Settings > Trusted Publisher > GitHub Actions: owner `scrapingrabbit`, repository `scrapingrabbit-integrations`, workflow `publish-n8n.yml` (or `publish-langchain-js.yml`), environment blank. Then Settings > Publishing access > "Require two-factor authentication and disallow tokens".
 5. **(owner)** Delete the `NPM_TOKEN` secret and revoke the token. Later releases use OIDC only.
 
 ## 2. n8n: `n8n-nodes-scrapingrabbit`
@@ -55,7 +55,7 @@ Risk: a reviewer could treat a multi-platform data API as a "proxy". The node ca
 
 PyPI supports a **pending publisher**, so no token is needed, even for the first upload.
 
-1. **(owner)** pypi.org > Your account > Publishing > Add a new pending publisher > GitHub: PyPI project name `langchain-scrapingrabbit`, owner `pushkarsingh32`, repository `scrapingrabbit-integrations`, workflow `publish-langchain-py.yml`, environment `pypi`.
+1. **(owner)** pypi.org > Your account > Publishing > Add a new pending publisher > GitHub: PyPI project name `langchain-scrapingrabbit`, owner `scrapingrabbit`, repository `scrapingrabbit-integrations`, workflow `publish-langchain-py.yml`, environment `pypi`.
 2. **(owner)** In the GitHub repo: Settings > Environments > New environment `pypi` (optionally require the owner's approval).
 3. Push tag `langchain-py-v0.1.0`; the workflow lints, tests, runs `uv build` and uploads.
 4. **(owner, GitHub)** Listing: open the integration listing issue in `github.com/langchain-ai/docs` (Issues > New > integration listing form). A maintainer adds `integration-run` and automation opens the docs PR. Don't open a manual PR or write an MDX page.
