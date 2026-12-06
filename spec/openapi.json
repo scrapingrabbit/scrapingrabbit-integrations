@@ -79,6 +79,9 @@
       "name": "Kwai"
     },
     {
+      "name": "Cosmos"
+    },
+    {
       "name": "Account"
     }
   ],
@@ -14225,6 +14228,1055 @@
                     "timestamp": "2026-12-06T21:16:48.762Z",
                     "apiVersion": "1.0",
                     "engine": "kwai_post"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/cosmos/profile": {
+      "get": {
+        "operationId": "cosmosProfile",
+        "summary": "Cosmos Profile API",
+        "description": "A Cosmos profile: name, bio, avatar, website, premium status, post and collection counts and social links. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+        "tags": [
+          "Cosmos"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "handle",
+            "in": "query",
+            "required": true,
+            "description": "A Cosmos username, up to 40 letters, digits, dots, dashes or underscores (a leading @ is fine).",
+            "schema": {
+              "type": "string",
+              "maxLength": 41,
+              "pattern": "^@?[A-Za-z0-9._-]{1,40}$"
+            },
+            "example": "cosmos"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                },
+                "example": {
+                  "success": true,
+                  "message": "OK",
+                  "data": {
+                    "id": "108564255",
+                    "username": "cosmos",
+                    "url": "https://www.cosmos.so/cosmos",
+                    "full_name": "Cosmos",
+                    "bio": "Your space for inspiration.",
+                    "avatar_url": "https://cdn.cosmos.so/a658f9e9-e757-4f32-8e78-7c5d78bed9a8",
+                    "website": "cosmos.so",
+                    "is_premium": true,
+                    "posts": 759,
+                    "collections": 33,
+                    "social_links": {
+                      "instagram": "https://www.instagram.com/cosmos",
+                      "twitter": "https://x.com/thecosmos",
+                      "tiktok": null,
+                      "spotify": null
+                    }
+                  },
+                  "meta": {
+                    "timestamp": "2026-12-06T21:25:37.757Z",
+                    "apiVersion": "1.0",
+                    "engine": "cosmos_profile"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/cosmos/user-posts": {
+      "get": {
+        "operationId": "cosmosUserPosts",
+        "summary": "Cosmos User Posts API",
+        "description": "A Cosmos user's public posts, 40 per page, with type, date, caption, source link and author, and images or video. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Posts carry the owner's username and, when Cosmos knows it, the original source link and author. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+        "tags": [
+          "Cosmos"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "handle",
+            "in": "query",
+            "required": true,
+            "description": "A Cosmos username, up to 40 letters, digits, dots, dashes or underscores (a leading @ is fine).",
+            "schema": {
+              "type": "string",
+              "maxLength": 41,
+              "pattern": "^@?[A-Za-z0-9._-]{1,40}$"
+            },
+            "example": "cosmos"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "The cursor from the previous page's response.",
+            "schema": {
+              "type": "string",
+              "maxLength": 1000,
+              "pattern": "^[A-Za-z0-9+/=:?&._%-]{1,1000}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                },
+                "example": {
+                  "success": true,
+                  "message": "OK",
+                  "data": {
+                    "username": "cosmos",
+                    "posts": [
+                      {
+                        "id": "2025505025",
+                        "type": "media",
+                        "url": "https://www.cosmos.so/e/2025505025",
+                        "created_at": "2026-04-24T08:40:41.407634Z",
+                        "owner": "samyak1",
+                        "caption": null,
+                        "text": null,
+                        "source_url": "https://lemanoosh.com/tagged/metal/",
+                        "source_author": {
+                          "username": "audefontaine",
+                          "name": "Aude Renon",
+                          "url": "https://www.pinterest.com/audefontaine"
+                        },
+                        "media": [
+                          {
+                            "type": "image",
+                            "url": "https://cdn.cosmos.so/f6172f0b-938e-48b7-b134-9c906d085c8f",
+                            "width": 388,
+                            "height": 585,
+                            "video_url": null,
+                            "duration": null
+                          }
+                        ],
+                        "product": null,
+                        "website": null
+                      },
+                      {
+                        "id": "1719259965",
+                        "type": "media",
+                        "url": "https://www.cosmos.so/e/1719259965",
+                        "created_at": "2023-07-26T18:56:43.998389Z",
+                        "owner": "armenmn",
+                        "caption": null,
+                        "text": null,
+                        "source_url": "https://d2w9rnfcy7mm78.cloudfront.net/21945810/original_2a934e3c83eeef6201fe73466a61c5bf.jpg",
+                        "source_author": null,
+                        "media": [
+                          {
+                            "type": "image",
+                            "url": "https://cdn.cosmos.so/4967b845-0589-419c-8b5e-e8047517fdfe",
+                            "width": 1600,
+                            "height": 960,
+                            "video_url": null,
+                            "duration": null
+                          }
+                        ],
+                        "product": null,
+                        "website": null
+                      },
+                      {
+                        "id": "501802954",
+                        "type": "media",
+                        "url": "https://www.cosmos.so/e/501802954",
+                        "created_at": "2023-06-04T04:45:36.679644Z",
+                        "owner": "cosmos",
+                        "caption": "Cover art for the game Darkness, developed by Ruanth Chrisley.",
+                        "text": null,
+                        "source_url": "https://www.are.na/block/21950688",
+                        "source_author": null,
+                        "media": [
+                          {
+                            "type": "animated_image",
+                            "url": "https://cdn.cosmos.so/26b8e996-9a83-4fdf-bb27-8295e2486887",
+                            "width": 500,
+                            "height": 500,
+                            "video_url": "https://cdn.cosmos.so/20ef30db-a514-4a7c-bd71-6358de0b5b40.mp4",
+                            "duration": null
+                          }
+                        ],
+                        "product": null,
+                        "website": null
+                      }
+                    ],
+                    "cursor": "eyJ2MSI6NzMxLjI1LCJ2MiI6MTIyMzA4fQ=="
+                  },
+                  "meta": {
+                    "timestamp": "2026-12-06T21:25:38.015Z",
+                    "apiVersion": "1.0",
+                    "engine": "cosmos_user_posts"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/cosmos/user-collections": {
+      "get": {
+        "operationId": "cosmosUserCollections",
+        "summary": "Cosmos User Collections API",
+        "description": "A Cosmos user's public collections, 20 per page, with name, link, description, post count and cover image. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+        "tags": [
+          "Cosmos"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "handle",
+            "in": "query",
+            "required": true,
+            "description": "A Cosmos username, up to 40 letters, digits, dots, dashes or underscores (a leading @ is fine).",
+            "schema": {
+              "type": "string",
+              "maxLength": 41,
+              "pattern": "^@?[A-Za-z0-9._-]{1,40}$"
+            },
+            "example": "cosmos"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "The cursor from the previous page's response.",
+            "schema": {
+              "type": "string",
+              "maxLength": 1000,
+              "pattern": "^[A-Za-z0-9+/=:?&._%-]{1,1000}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                },
+                "example": {
+                  "success": true,
+                  "message": "OK",
+                  "data": {
+                    "username": "cosmos",
+                    "total": 33,
+                    "collections": [
+                      {
+                        "id": "577804873",
+                        "name": "Gift Selects",
+                        "slug": "gift-selects",
+                        "url": "https://www.cosmos.so/cosmos/gift-selects",
+                        "description": null,
+                        "posts": 43,
+                        "cover_image": "https://cdn.cosmos.so/01a18adc-f949-74e7-be29-fce82900d362",
+                        "owner": {
+                          "username": "cosmos",
+                          "name": "Cosmos"
+                        }
+                      },
+                      {
+                        "id": "1799209375",
+                        "name": "Genesis",
+                        "slug": "genesis",
+                        "url": "https://www.cosmos.so/cosmos/genesis",
+                        "description": null,
+                        "posts": 201,
+                        "cover_image": "https://cdn.cosmos.so/a369df88-f606-4716-81e3-4c86881712f5",
+                        "owner": {
+                          "username": "cosmos",
+                          "name": "Cosmos"
+                        }
+                      },
+                      {
+                        "id": "1386329262",
+                        "name": "Blokecore",
+                        "slug": "blokecore",
+                        "url": "https://www.cosmos.so/cosmos/blokecore",
+                        "description": null,
+                        "posts": 60,
+                        "cover_image": "https://cdn.cosmos.so/60bdd143-a233-421c-8a4b-d46c05b9bd36",
+                        "owner": {
+                          "username": "cosmos",
+                          "name": "Cosmos"
+                        }
+                      }
+                    ],
+                    "cursor": "eyJ2MSI6IjE5NzAtMDEtMDFUMDA6MDA6MDBaIiwidjIiOiIyMDI2LTAyLTE3VDIxOjM0OjQ2LjYxODU5OFoiLCJ2MyI6ODkwNTQ1NX0="
+                  },
+                  "meta": {
+                    "timestamp": "2026-12-06T21:25:38.257Z",
+                    "apiVersion": "1.0",
+                    "engine": "cosmos_user_collections"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/cosmos/collection": {
+      "get": {
+        "operationId": "cosmosCollection",
+        "summary": "Cosmos Collection API",
+        "description": "One Cosmos collection: name, link, description, post count, cover image and owner. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+        "tags": [
+          "Cosmos"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "description": "A Cosmos collection link like https://www.cosmos.so/<username>/<collection>.",
+            "schema": {
+              "type": "string",
+              "maxLength": 2000,
+              "pattern": "^https:\\/\\/(www\\.)?cosmos\\.so\\/(?!(e|search|explore|login|signup|start|sequence|settings|about|api|_next)\\/)[A-Za-z0-9._-]{1,40}\\/[A-Za-z0-9_-]{1,120}\\/?([?#]\\S*)?$"
+            },
+            "example": "https://www.cosmos.so/cosmos/gift-selects"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                },
+                "example": {
+                  "success": true,
+                  "message": "OK",
+                  "data": {
+                    "id": "577804873",
+                    "name": "Gift Selects",
+                    "slug": "gift-selects",
+                    "url": "https://www.cosmos.so/cosmos/gift-selects",
+                    "description": null,
+                    "posts": 43,
+                    "cover_image": "https://cdn.cosmos.so/01a18adc-f949-74e7-be29-fce82900d362",
+                    "owner": {
+                      "username": "cosmos",
+                      "name": "Cosmos"
+                    }
+                  },
+                  "meta": {
+                    "timestamp": "2026-12-06T21:25:38.389Z",
+                    "apiVersion": "1.0",
+                    "engine": "cosmos_collection"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/cosmos/collection-posts": {
+      "get": {
+        "operationId": "cosmosCollectionPosts",
+        "summary": "Cosmos Collection Posts API",
+        "description": "The posts in a Cosmos collection, 40 per page, with type, date, owner, caption, source link and author, and images or video. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Posts carry the owner's username and, when Cosmos knows it, the original source link and author. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+        "tags": [
+          "Cosmos"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "description": "A Cosmos collection link like https://www.cosmos.so/<username>/<collection>.",
+            "schema": {
+              "type": "string",
+              "maxLength": 2000,
+              "pattern": "^https:\\/\\/(www\\.)?cosmos\\.so\\/(?!(e|search|explore|login|signup|start|sequence|settings|about|api|_next)\\/)[A-Za-z0-9._-]{1,40}\\/[A-Za-z0-9_-]{1,120}\\/?([?#]\\S*)?$"
+            },
+            "example": "https://www.cosmos.so/cosmos/gift-selects"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "The cursor from the previous page's response.",
+            "schema": {
+              "type": "string",
+              "maxLength": 1000,
+              "pattern": "^[A-Za-z0-9+/=:?&._%-]{1,1000}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                },
+                "example": {
+                  "success": true,
+                  "message": "OK",
+                  "data": {
+                    "collection": "https://www.cosmos.so/cosmos/gift-selects",
+                    "posts": [
+                      {
+                        "id": "13047314",
+                        "type": "media",
+                        "url": "https://www.cosmos.so/e/13047314",
+                        "created_at": "2026-11-03T20:46:09.948051Z",
+                        "owner": "claudehome",
+                        "caption": null,
+                        "text": null,
+                        "source_url": null,
+                        "source_author": null,
+                        "media": [
+                          {
+                            "type": "image",
+                            "url": "https://cdn.cosmos.so/01a1a331-c349-7eca-b61c-78a99573be08",
+                            "width": 3333,
+                            "height": 5000,
+                            "video_url": null,
+                            "duration": null
+                          },
+                          {
+                            "type": "image",
+                            "url": "https://cdn.cosmos.so/01a1a331-cd6f-7cd7-8720-edbf0ff89708",
+                            "width": 2250,
+                            "height": 3000,
+                            "video_url": null,
+                            "duration": null
+                          },
+                          {
+                            "type": "image",
+                            "url": "https://cdn.cosmos.so/01a1a331-cef6-77cb-9d52-5126b6e3c4ff",
+                            "width": 2250,
+                            "height": 3000,
+                            "video_url": null,
+                            "duration": null
+                          }
+                        ],
+                        "product": null,
+                        "website": null
+                      },
+                      {
+                        "id": "1116930468",
+                        "type": "media",
+                        "url": "https://www.cosmos.so/e/1116930468",
+                        "created_at": "2026-10-27T07:04:48.965487Z",
+                        "owner": "jeanpaulgaultier",
+                        "caption": null,
+                        "text": null,
+                        "source_url": null,
+                        "source_author": null,
+                        "media": [
+                          {
+                            "type": "image",
+                            "url": "https://cdn.cosmos.so/01a17c2d-0a7a-7177-9810-c977f12fcef9",
+                            "width": 2000,
+                            "height": 2667,
+                            "video_url": null,
+                            "duration": null
+                          },
+                          {
+                            "type": "image",
+                            "url": "https://cdn.cosmos.so/01a17c2d-0a82-77d5-9a86-8eaa73468dd9",
+                            "width": 2000,
+                            "height": 2667,
+                            "video_url": null,
+                            "duration": null
+                          },
+                          {
+                            "type": "image",
+                            "url": "https://cdn.cosmos.so/01a17c2d-0a86-7e08-94ec-40eefc852303",
+                            "width": 2000,
+                            "height": 2667,
+                            "video_url": null,
+                            "duration": null
+                          }
+                        ],
+                        "product": null,
+                        "website": null
+                      },
+                      {
+                        "id": "1037613123",
+                        "type": "media",
+                        "url": "https://www.cosmos.so/e/1037613123",
+                        "created_at": "2026-11-17T04:30:29.877581Z",
+                        "owner": "pierceward",
+                        "caption": null,
+                        "text": null,
+                        "source_url": null,
+                        "source_author": null,
+                        "media": [
+                          {
+                            "type": "image",
+                            "url": "https://cdn.cosmos.so/01a1e7c5-53e5-7f8f-9128-c88c641181cd",
+                            "width": 1144,
+                            "height": 1050,
+                            "video_url": null,
+                            "duration": null
+                          },
+                          {
+                            "type": "image",
+                            "url": "https://cdn.cosmos.so/01a1e7c5-536e-735b-985b-a195c2938249",
+                            "width": 1144,
+                            "height": 1050,
+                            "video_url": null,
+                            "duration": null
+                          },
+                          {
+                            "type": "image",
+                            "url": "https://cdn.cosmos.so/01a1e7c5-53ff-7de5-a0b6-f52b9c40e1d9",
+                            "width": 1144,
+                            "height": 1050,
+                            "video_url": null,
+                            "duration": null
+                          }
+                        ],
+                        "product": null,
+                        "website": null
+                      }
+                    ],
+                    "cursor": "eyJ2MSI6My4wLCJ2MiI6NTg2NTcyNjN9"
+                  },
+                  "meta": {
+                    "timestamp": "2026-12-06T21:25:38.538Z",
+                    "apiVersion": "1.0",
+                    "engine": "cosmos_collection_posts"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/cosmos/post": {
+      "get": {
+        "operationId": "cosmosPost",
+        "summary": "Cosmos Post API",
+        "description": "One Cosmos post: type, date, owner, caption or text, source link and author, images or video, and product or website details when it has them. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Posts carry the owner's username and, when Cosmos knows it, the original source link and author. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+        "tags": [
+          "Cosmos"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "description": "A Cosmos post link like https://www.cosmos.so/e/<id>.",
+            "schema": {
+              "type": "string",
+              "maxLength": 2000,
+              "pattern": "^https:\\/\\/(www\\.)?cosmos\\.so\\/e\\/\\d{1,15}\\/?([?#]\\S*)?$"
+            },
+            "example": "https://www.cosmos.so/e/2025505025"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                },
+                "example": {
+                  "success": true,
+                  "message": "OK",
+                  "data": {
+                    "id": "2025505025",
+                    "type": "media",
+                    "url": "https://www.cosmos.so/e/2025505025",
+                    "created_at": "2026-04-24T08:40:41.407634Z",
+                    "owner": "samyak1",
+                    "caption": null,
+                    "text": null,
+                    "source_url": "https://lemanoosh.com/tagged/metal/",
+                    "source_author": {
+                      "username": "audefontaine",
+                      "name": "Aude Renon",
+                      "url": "https://www.pinterest.com/audefontaine"
+                    },
+                    "media": [
+                      {
+                        "type": "image",
+                        "url": "https://cdn.cosmos.so/f6172f0b-938e-48b7-b134-9c906d085c8f",
+                        "width": 388,
+                        "height": 585,
+                        "video_url": null,
+                        "duration": null
+                      }
+                    ],
+                    "product": null,
+                    "website": null
+                  },
+                  "meta": {
+                    "timestamp": "2026-12-06T21:25:38.672Z",
+                    "apiVersion": "1.0",
+                    "engine": "cosmos_post"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/cosmos/search": {
+      "get": {
+        "operationId": "cosmosSearch",
+        "summary": "Cosmos Search API",
+        "description": "Search Cosmos posts by keyword, 40 per page, with owner, caption, source link and author, and images or video. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Posts carry the owner's username and, when Cosmos knows it, the original source link and author. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+        "tags": [
+          "Cosmos"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "description": "Search words, up to 200 characters.",
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+            },
+            "example": "architecture"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "The cursor from the previous page's response.",
+            "schema": {
+              "type": "string",
+              "maxLength": 1000,
+              "pattern": "^[A-Za-z0-9+/=:?&._%-]{1,1000}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                },
+                "example": {
+                  "success": true,
+                  "message": "OK",
+                  "data": {
+                    "query": "architecture",
+                    "total": 500,
+                    "posts": [
+                      {
+                        "id": "547956585",
+                        "type": "media",
+                        "url": "https://www.cosmos.so/e/547956585",
+                        "created_at": "2025-06-19T12:57:19.994842Z",
+                        "owner": "joris.kahl",
+                        "caption": "An architectural poster created using Midjourney v7.",
+                        "text": null,
+                        "source_url": "https://www.instagram.com/p/DK2wZxvMsbf/",
+                        "source_author": {
+                          "username": "ai_architecture_awards",
+                          "name": "AI Architecture",
+                          "url": "https://www.instagram.com/ai_architecture_awards"
+                        },
+                        "media": [
+                          {
+                            "type": "image",
+                            "url": "https://cdn.cosmos.so/e00a12d4-1e19-45de-9649-b42e9c9f724a",
+                            "width": 928,
+                            "height": 1232,
+                            "video_url": null,
+                            "duration": null
+                          },
+                          {
+                            "type": "image",
+                            "url": "https://cdn.cosmos.so/4c815d2f-c297-4bee-89f3-bdc8e952440f",
+                            "width": 928,
+                            "height": 1232,
+                            "video_url": null,
+                            "duration": null
+                          },
+                          {
+                            "type": "image",
+                            "url": "https://cdn.cosmos.so/6399cf64-a4ee-4388-b9f9-6622bbc6d743",
+                            "width": 928,
+                            "height": 1232,
+                            "video_url": null,
+                            "duration": null
+                          }
+                        ],
+                        "product": null,
+                        "website": null
+                      },
+                      {
+                        "id": "598968361",
+                        "type": "media",
+                        "url": "https://www.cosmos.so/e/598968361",
+                        "created_at": "2025-06-19T12:57:22.732525Z",
+                        "owner": null,
+                        "caption": "A Brutalist architectural illustration created using Midjourney v7.",
+                        "text": null,
+                        "source_url": "https://www.instagram.com/p/DK2wZxvMsbf/",
+                        "source_author": {
+                          "username": "ai_architecture_awards",
+                          "name": "AI Architecture",
+                          "url": "https://www.instagram.com/ai_architecture_awards"
+                        },
+                        "media": [
+                          {
+                            "type": "image",
+                            "url": "https://cdn.cosmos.so/4c815d2f-c297-4bee-89f3-bdc8e952440f",
+                            "width": 928,
+                            "height": 1232,
+                            "video_url": null,
+                            "duration": null
+                          }
+                        ],
+                        "product": null,
+                        "website": null
+                      },
+                      {
+                        "id": "1388049261",
+                        "type": "media",
+                        "url": "https://www.cosmos.so/e/1388049261",
+                        "created_at": "2025-11-04T14:26:39.960682Z",
+                        "owner": null,
+                        "caption": null,
+                        "text": null,
+                        "source_url": "https://www.instagram.com/p/DQn378WjLoY/",
+                        "source_author": {
+                          "username": "culturainquieta",
+                          "name": "Cultura Inquieta",
+                          "url": "https://www.instagram.com/culturainquieta"
+                        },
+                        "media": [
+                          {
+                            "type": "image",
+                            "url": "https://cdn.cosmos.so/915ca042-5c31-46f4-ab05-22e7efa5e2ef",
+                            "width": 1080,
+                            "height": 1435,
+                            "video_url": null,
+                            "duration": null
+                          }
+                        ],
+                        "product": null,
+                        "website": null
+                      }
+                    ],
+                    "cursor": "cursor://recsys/search?user_id=0&profile=search__dual70_nouser_recql&query=architecture&last=39&count=500"
+                  },
+                  "meta": {
+                    "timestamp": "2026-12-06T21:25:38.827Z",
+                    "apiVersion": "1.0",
+                    "engine": "cosmos_search"
                   }
                 }
               }

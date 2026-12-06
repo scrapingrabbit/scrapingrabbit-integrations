@@ -354,6 +354,153 @@ export const ENDPOINTS: Endpoint[] = [
     ]
   },
   {
+    "name": "cosmos_collection",
+    "path": "/cosmos/collection",
+    "title": "Cosmos Collection API",
+    "group": "Cosmos",
+    "description": "One Cosmos collection: name, link, description, post count, cover image and owner. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A Cosmos collection link like https://www.cosmos.so/<username>/<collection>.",
+        "maxLength": 2000,
+        "pattern": "^https:\\/\\/(www\\.)?cosmos\\.so\\/(?!(e|search|explore|login|signup|start|sequence|settings|about|api|_next)\\/)[A-Za-z0-9._-]{1,40}\\/[A-Za-z0-9_-]{1,120}\\/?([?#]\\S*)?$"
+      }
+    ]
+  },
+  {
+    "name": "cosmos_collection_posts",
+    "path": "/cosmos/collection-posts",
+    "title": "Cosmos Collection Posts API",
+    "group": "Cosmos",
+    "description": "The posts in a Cosmos collection, 40 per page, with type, date, owner, caption, source link and author, and images or video. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Posts carry the owner's username and, when Cosmos knows it, the original source link and author. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A Cosmos collection link like https://www.cosmos.so/<username>/<collection>.",
+        "maxLength": 2000,
+        "pattern": "^https:\\/\\/(www\\.)?cosmos\\.so\\/(?!(e|search|explore|login|signup|start|sequence|settings|about|api|_next)\\/)[A-Za-z0-9._-]{1,40}\\/[A-Za-z0-9_-]{1,120}\\/?([?#]\\S*)?$"
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "description": "The cursor from the previous page's response.",
+        "maxLength": 1000,
+        "pattern": "^[A-Za-z0-9+/=:?&._%-]{1,1000}$"
+      }
+    ]
+  },
+  {
+    "name": "cosmos_post",
+    "path": "/cosmos/post",
+    "title": "Cosmos Post API",
+    "group": "Cosmos",
+    "description": "One Cosmos post: type, date, owner, caption or text, source link and author, images or video, and product or website details when it has them. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Posts carry the owner's username and, when Cosmos knows it, the original source link and author. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A Cosmos post link like https://www.cosmos.so/e/<id>.",
+        "maxLength": 2000,
+        "pattern": "^https:\\/\\/(www\\.)?cosmos\\.so\\/e\\/\\d{1,15}\\/?([?#]\\S*)?$"
+      }
+    ]
+  },
+  {
+    "name": "cosmos_profile",
+    "path": "/cosmos/profile",
+    "title": "Cosmos Profile API",
+    "group": "Cosmos",
+    "description": "A Cosmos profile: name, bio, avatar, website, premium status, post and collection counts and social links. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "handle",
+        "required": true,
+        "description": "A Cosmos username, up to 40 letters, digits, dots, dashes or underscores (a leading @ is fine).",
+        "maxLength": 41,
+        "pattern": "^@?[A-Za-z0-9._-]{1,40}$"
+      }
+    ]
+  },
+  {
+    "name": "cosmos_search",
+    "path": "/cosmos/search",
+    "title": "Cosmos Search API",
+    "group": "Cosmos",
+    "description": "Search Cosmos posts by keyword, 40 per page, with owner, caption, source link and author, and images or video. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Posts carry the owner's username and, when Cosmos knows it, the original source link and author. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 200 characters.",
+        "maxLength": 200,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "description": "The cursor from the previous page's response.",
+        "maxLength": 1000,
+        "pattern": "^[A-Za-z0-9+/=:?&._%-]{1,1000}$"
+      }
+    ]
+  },
+  {
+    "name": "cosmos_user_collections",
+    "path": "/cosmos/user-collections",
+    "title": "Cosmos User Collections API",
+    "group": "Cosmos",
+    "description": "A Cosmos user's public collections, 20 per page, with name, link, description, post count and cover image. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "handle",
+        "required": true,
+        "description": "A Cosmos username, up to 40 letters, digits, dots, dashes or underscores (a leading @ is fine).",
+        "maxLength": 41,
+        "pattern": "^@?[A-Za-z0-9._-]{1,40}$"
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "description": "The cursor from the previous page's response.",
+        "maxLength": 1000,
+        "pattern": "^[A-Za-z0-9+/=:?&._%-]{1,1000}$"
+      }
+    ]
+  },
+  {
+    "name": "cosmos_user_posts",
+    "path": "/cosmos/user-posts",
+    "title": "Cosmos User Posts API",
+    "group": "Cosmos",
+    "description": "A Cosmos user's public posts, 40 per page, with type, date, caption, source link and author, and images or video. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Posts carry the owner's username and, when Cosmos knows it, the original source link and author. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "handle",
+        "required": true,
+        "description": "A Cosmos username, up to 40 letters, digits, dots, dashes or underscores (a leading @ is fine).",
+        "maxLength": 41,
+        "pattern": "^@?[A-Za-z0-9._-]{1,40}$"
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "description": "The cursor from the previous page's response.",
+        "maxLength": 1000,
+        "pattern": "^[A-Za-z0-9+/=:?&._%-]{1,1000}$"
+      }
+    ]
+  },
+  {
     "name": "domain_age_checker",
     "path": "/seo/domain-age",
     "title": "Domain Age API",
@@ -2631,4 +2778,4 @@ export const ENDPOINTS: Endpoint[] = [
   }
 ];
 
-export type EndpointName = "account_credits" | "amazon_best_sellers_viewer" | "amazon_keyword_tool" | "amazon_offers" | "amazon_product" | "amazon_product_search" | "app_store_reviews_viewer" | "app_store_search" | "apple_music_album" | "apple_music_artist" | "apple_music_search" | "apple_music_track" | "apple_product" | "bluesky_post" | "bluesky_posts" | "bluesky_profile" | "domain_age_checker" | "domain_authority_checker" | "email_verifier" | "github_contributions" | "github_trending" | "github_trending_developers" | "google_ads_ads" | "google_ads_advertisers" | "google_autocomplete" | "google_finance" | "google_flights" | "google_hotels" | "google_maps_business_search" | "google_maps_photos" | "google_maps_place" | "google_maps_reviews" | "google_news_search" | "google_patent_details" | "google_patents" | "google_play_app" | "google_play_reviews" | "google_play_search" | "google_scholar_author" | "google_trends_autocomplete" | "google_trends_explorer" | "instagram_highlight_viewer" | "instagram_profile_viewer" | "instagram_username_checker" | "kwai_post" | "kwai_posts" | "kwai_profile" | "pinterest_board" | "pinterest_boards" | "pinterest_pin" | "pinterest_profile" | "pinterest_search" | "pinterest_topic" | "pinterest_user_pins" | "rumble_channel" | "rumble_video" | "snapchat_profile_viewer" | "soundcloud_artist" | "soundcloud_track" | "soundcloud_tracks" | "spotify_album" | "spotify_artist" | "spotify_episodes" | "spotify_playlist" | "spotify_podcast" | "spotify_search" | "spotify_track" | "telegram_channel" | "telegram_post" | "telegram_posts" | "tiktok_engagement_rate_calculator" | "tiktok_profile_viewer" | "tiktok_transcript" | "tiktok_username_checker" | "twitch_channel" | "twitch_clip" | "twitch_schedule" | "twitch_videos" | "walmart_keyword_tool" | "walmart_product" | "walmart_product_search" | "walmart_reviews" | "website_traffic_checker" | "x_video_transcript" | "youtube_banner_downloader" | "youtube_channel_id_finder" | "youtube_channel_playlists" | "youtube_channel_posts" | "youtube_channel_search" | "youtube_channel_videos" | "youtube_channel_viewer" | "youtube_comment_extractor" | "youtube_comment_replies" | "youtube_frames" | "youtube_hashtag" | "youtube_playlist" | "youtube_post" | "youtube_search" | "youtube_search_suggestions" | "youtube_shorts_trending" | "youtube_tag_extractor" | "youtube_transcript" | "youtube_transcript_languages" | "youtube_video_dislikes" | "youtube_video_sponsors";
+export type EndpointName = "account_credits" | "amazon_best_sellers_viewer" | "amazon_keyword_tool" | "amazon_offers" | "amazon_product" | "amazon_product_search" | "app_store_reviews_viewer" | "app_store_search" | "apple_music_album" | "apple_music_artist" | "apple_music_search" | "apple_music_track" | "apple_product" | "bluesky_post" | "bluesky_posts" | "bluesky_profile" | "cosmos_collection" | "cosmos_collection_posts" | "cosmos_post" | "cosmos_profile" | "cosmos_search" | "cosmos_user_collections" | "cosmos_user_posts" | "domain_age_checker" | "domain_authority_checker" | "email_verifier" | "github_contributions" | "github_trending" | "github_trending_developers" | "google_ads_ads" | "google_ads_advertisers" | "google_autocomplete" | "google_finance" | "google_flights" | "google_hotels" | "google_maps_business_search" | "google_maps_photos" | "google_maps_place" | "google_maps_reviews" | "google_news_search" | "google_patent_details" | "google_patents" | "google_play_app" | "google_play_reviews" | "google_play_search" | "google_scholar_author" | "google_trends_autocomplete" | "google_trends_explorer" | "instagram_highlight_viewer" | "instagram_profile_viewer" | "instagram_username_checker" | "kwai_post" | "kwai_posts" | "kwai_profile" | "pinterest_board" | "pinterest_boards" | "pinterest_pin" | "pinterest_profile" | "pinterest_search" | "pinterest_topic" | "pinterest_user_pins" | "rumble_channel" | "rumble_video" | "snapchat_profile_viewer" | "soundcloud_artist" | "soundcloud_track" | "soundcloud_tracks" | "spotify_album" | "spotify_artist" | "spotify_episodes" | "spotify_playlist" | "spotify_podcast" | "spotify_search" | "spotify_track" | "telegram_channel" | "telegram_post" | "telegram_posts" | "tiktok_engagement_rate_calculator" | "tiktok_profile_viewer" | "tiktok_transcript" | "tiktok_username_checker" | "twitch_channel" | "twitch_clip" | "twitch_schedule" | "twitch_videos" | "walmart_keyword_tool" | "walmart_product" | "walmart_product_search" | "walmart_reviews" | "website_traffic_checker" | "x_video_transcript" | "youtube_banner_downloader" | "youtube_channel_id_finder" | "youtube_channel_playlists" | "youtube_channel_posts" | "youtube_channel_search" | "youtube_channel_videos" | "youtube_channel_viewer" | "youtube_comment_extractor" | "youtube_comment_replies" | "youtube_frames" | "youtube_hashtag" | "youtube_playlist" | "youtube_post" | "youtube_search" | "youtube_search_suggestions" | "youtube_shorts_trending" | "youtube_tag_extractor" | "youtube_transcript" | "youtube_transcript_languages" | "youtube_video_dislikes" | "youtube_video_sponsors";
