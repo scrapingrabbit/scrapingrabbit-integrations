@@ -82,6 +82,9 @@
       "name": "Cosmos"
     },
     {
+      "name": "Link in bio"
+    },
+    {
       "name": "Account"
     }
   ],
@@ -15277,6 +15280,127 @@
                     "timestamp": "2026-12-06T21:25:38.827Z",
                     "apiVersion": "1.0",
                     "engine": "cosmos_search"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/GatewayTimeout"
+          }
+        }
+      }
+    },
+    "/linkinbio": {
+      "get": {
+        "operationId": "linkInBioPage",
+        "summary": "Link in Bio API",
+        "description": "A link-in-bio page from Linktree, Komi, Pillar or link.me: name, bio, avatar, verification, its links and its social profiles, in one shape for all four. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each platform fills different fields: verified is always null on Komi, bio is always null on Pillar, and any page can come back with no links. The platform field says which one answered. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+        "tags": [
+          "Link in bio"
+        ],
+        "x-credits": 1,
+        "x-timeout-seconds": 30,
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "description": "A profile page like https://linktr.ee/<name>, https://<name>.komi.io, https://pillar.io/<name> or https://link.me/<name>.",
+            "schema": {
+              "type": "string",
+              "maxLength": 2000,
+              "pattern": "^https:\\/\\/((www\\.)?(linktr\\.ee|komi\\.io|pillar\\.io|link\\.me)\\/[A-Za-z0-9_.-]{1,64}|[a-z0-9-]{1,63}\\.komi\\.io)\\/?([?#]\\S*)?$"
+            },
+            "example": "https://linktr.ee/selenagomez"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, in the standard envelope.",
+            "headers": {
+              "X-Credits-Charged": {
+                "description": "Credits this call cost.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Limit": {
+                "description": "Requests a minute your plan allows.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                },
+                "example": {
+                  "success": true,
+                  "message": "OK",
+                  "data": {
+                    "platform": "linktree",
+                    "username": "selenagomez",
+                    "name": "@selenagomez",
+                    "bio": "“In The Dark” & “I Said I Love You First...And You Said It Back” Out Now",
+                    "avatar": "https://ugc.production.linktr.ee/2be337b1-59dd-41e2-9c2d-9ecd765d1a76_506310332-18609160939019724-3952420009186030627-n.jpeg",
+                    "verified": true,
+                    "links": [
+                      {
+                        "title": "Listen To Te Olvido (La La)",
+                        "url": "https://bennyblanco.lnk.to/TeOlvido"
+                      },
+                      {
+                        "title": "Rare Beauty Social Impact Report",
+                        "url": "https://cdn.shopify.com/s/files/1/0314/1143/7703/files/RB-SOCIAL-IMPACT-REPORT-2025_DIGITAL_V1_OPTIMIZED_SPREADS.pdf"
+                      },
+                      {
+                        "title": "Selena Gomez - Revival LP - Selena Gomez Official Shop",
+                        "url": "https://store.selenagomez.com/collections/revival/products/revival-vinyl"
+                      }
+                    ],
+                    "socials": [
+                      {
+                        "platform": "facebook",
+                        "url": "https://facebook.com/Selena"
+                      },
+                      {
+                        "platform": "instagram",
+                        "url": "https://instagram.com/selenagomez"
+                      },
+                      {
+                        "platform": "tiktok",
+                        "url": "https://tiktok.com/@selenagomez"
+                      }
+                    ]
+                  },
+                  "meta": {
+                    "timestamp": "2026-12-06T21:36:27.446Z",
+                    "apiVersion": "1.0",
+                    "engine": "linkinbio"
                   }
                 }
               }

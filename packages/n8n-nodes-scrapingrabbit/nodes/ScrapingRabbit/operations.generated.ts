@@ -1594,6 +1594,25 @@ export const operations: GeneratedOperation[] = [
 		]
 	},
 	{
+		"resource": "linkInBio",
+		"resourceName": "Link in bio",
+		"value": "linkInBioPage",
+		"name": "Link in Bio",
+		"action": "A link-in-bio page from Linktree, Komi, Pillar or link.me: name, bio, avatar, verification, its links and its social profiles, in one shape for all four",
+		"description": "A link-in-bio page from Linktree, Komi, Pillar or link.me: name, bio, avatar, verification, its links and its social profiles, in one shape for all four. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each platform fills different fields: verified is always null on Komi, bio is always null on Pillar, and any page can come back with no links. The platform field says which one answered. A successful answer with nothing in it (for example an account with no posts) is still charged 1 credit. Costs 1 credit per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"path": "/linkinbio",
+		"credits": 1,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "A profile page like https://linktr.ee/<name>, https://<name>.komi.io, https://pillar.io/<name> or https://link.me/<name>",
+				"description": "",
+				"required": true,
+				"example": "https://linktr.ee/selenagomez"
+			}
+		]
+	},
+	{
 		"resource": "pinterest",
 		"resourceName": "Pinterest",
 		"value": "pinterestBoard",
