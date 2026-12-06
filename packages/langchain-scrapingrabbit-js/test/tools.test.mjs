@@ -114,3 +114,8 @@ test("loader prefers a ready text field and falls back to JSON for other endpoin
   const [age] = await new ScrapingRabbitLoader({ endpoint: "/seo/domain-age", params: { domain: "example.com" }, apiKey: KEY, fetch: other }).load();
   assert.deepEqual(JSON.parse(age.pageContent), { domain: "example.com", ageYears: 30 });
 });
+
+test("the default timeout outlasts the slowest gateway route (70 s), so the API's own 504 (not charged) arrives first", async () => {
+  const { DEFAULT_TIMEOUT_MS } = await import("../dist/client.js");
+  assert.ok(DEFAULT_TIMEOUT_MS > 70_000, `DEFAULT_TIMEOUT_MS is ${DEFAULT_TIMEOUT_MS}`);
+});

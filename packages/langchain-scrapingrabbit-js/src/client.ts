@@ -1,7 +1,8 @@
 import { ENDPOINTS, type Endpoint } from "./endpoints.generated.js";
 
 export const DEFAULT_BASE_URL = "https://api.scrapingrabbit.com/v1";
-const DEFAULT_TIMEOUT_MS = 60_000;
+/** Past the gateway's longest time limit (70 s for slow routes), so the API's own 504 (not charged) arrives first. */
+export const DEFAULT_TIMEOUT_MS = 90_000;
 
 export interface ScrapingRabbitClientOptions {
   /** Defaults to the SCRAPINGRABBIT_API_KEY environment variable. */
