@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-scrapingrabbit",
-	"version": "0.2.2",
+	"version": "0.2.3",
 	"description": "n8n community node for the ScrapingRabbit web data API: YouTube transcripts, TikTok, Instagram, Amazon, Walmart, Google and SEO data as JSON.",
 	"license": "MIT",
 	"keywords": [
