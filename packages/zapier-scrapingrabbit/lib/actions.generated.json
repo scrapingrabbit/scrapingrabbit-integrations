@@ -674,7 +674,7 @@
       "zapierKind": "search",
       "label": "Find Search Results",
       "noun": "Result",
-      "description": "Returns public search results for a query: news articles, local businesses, apps or search suggestions. Costs 10 to 50 credits per successful call, depending on the result type. Failed calls are not charged.",
+      "description": "Returns public search results for a query: news articles, local businesses, apps or search suggestions. Costs 10 credits per successful call. Failed calls are not charged.",
       "input": {
         "key": "query",
         "label": "Query",
@@ -694,7 +694,7 @@
           "param": "query",
           "listKey": "news_results",
           "path": "/google/news",
-          "credits": 50,
+          "credits": 10,
           "sample": {
             "feed_title": "\"openai\" - Google News",
             "news_results": [
@@ -732,7 +732,7 @@
           "param": "query",
           "listKey": "local_results",
           "path": "/google/maps",
-          "credits": 50,
+          "credits": 10,
           "sample": {
             "query": "coffee in austin tx",
             "page": 1,

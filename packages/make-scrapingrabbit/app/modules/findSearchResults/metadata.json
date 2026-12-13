@@ -1,7 +1,7 @@
 {
 	"name": "findSearchResults",
 	"label": "Search results",
-	"description": "Returns public search results for a query: news articles, local businesses, apps or search suggestions. Costs 10 to 50 credits per successful call, depending on the result type. Failed calls are not charged.",
+	"description": "Returns public search results for a query: news articles, local businesses, apps or search suggestions. Costs 10 credits per successful call. Failed calls are not charged.",
 	"type": "search",
 	"connection": "scrapingrabbit"
 }
