@@ -7,7 +7,7 @@
       "zapierKind": "create",
       "label": "Get Video Transcript",
       "noun": "Transcript",
-      "description": "Returns the spoken words of a public video as timed lines and as one joined text field. Works with links from several video platforms. Costs 1 to 5 credits per successful call, depending on the link. Failed calls are not charged.",
+      "description": "Returns the spoken words of a public video as timed lines and as one joined text field. Works with links from several video platforms. Costs 10 to 50 credits per successful call, depending on the link. Failed calls are not charged.",
       "input": {
         "key": "video_url",
         "label": "Video Link",
@@ -24,7 +24,7 @@
           "param": "url",
           "pattern": "^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:youtube\\.com|youtu\\.be)(?:[\\/?#:][^\\s]*)?\\s*$",
           "path": "/youtube/transcript",
-          "credits": 1,
+          "credits": 10,
           "sample": {
             "videoId": "dQw4w9WgXcQ",
             "transcript": [
@@ -56,7 +56,7 @@
           "param": "url",
           "pattern": "^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:tiktok\\.com)(?:[\\/?#:][^\\s]*)?\\s*$",
           "path": "/tiktok/transcript",
-          "credits": 5,
+          "credits": 50,
           "sample": {
             "videoId": "7697653789007908126",
             "author": "mrbeast",
@@ -100,7 +100,7 @@
           "param": "url",
           "pattern": "^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:x\\.com|twitter\\.com)(?:[\\/?#:][^\\s]*)?\\s*$",
           "path": "/twitter/transcript",
-          "credits": 5,
+          "credits": 50,
           "sample": {
             "tweetId": "2119833829389041896",
             "url": "https://x.com/NASA/status/2119833829389041896",
@@ -144,7 +144,7 @@
       "zapierKind": "create",
       "label": "Get Video Details",
       "noun": "Video",
-      "description": "Returns the title, description, tags, channel and view counts of a public video by its link. Costs 1 credit per successful call. Failed calls are not charged.",
+      "description": "Returns the title, description, tags, channel and view counts of a public video by its link. Costs 10 credits per successful call. Failed calls are not charged.",
       "input": {
         "key": "video_url",
         "label": "Video Link",
@@ -161,7 +161,7 @@
           "param": "url",
           "pattern": "^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:youtube\\.com|youtu\\.be)(?:[\\/?#:][^\\s]*)?\\s*$",
           "path": "/youtube/video",
-          "credits": 1,
+          "credits": 10,
           "sample": {
             "video_id": "dQw4w9WgXcQ",
             "title": "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)",
@@ -210,7 +210,7 @@
       "zapierKind": "create",
       "label": "Get Profile Details",
       "noun": "Profile",
-      "description": "Returns the public details of a social profile or channel, such as name, bio and follower counts, by its link. Costs 1 to 5 credits per successful call, depending on the link. Failed calls are not charged.",
+      "description": "Returns the public details of a social profile or channel, such as name, bio and follower counts, by its link. Costs 10 to 50 credits per successful call, depending on the link. Failed calls are not charged.",
       "input": {
         "key": "profile_url",
         "label": "Profile Link",
@@ -226,7 +226,7 @@
           "param": "channel_id",
           "pattern": "^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:youtube\\.com)(?:[\\/?#:][^\\s]*)?\\s*$",
           "path": "/youtube/channel",
-          "credits": 1,
+          "credits": 10,
           "sample": {
             "about": {
               "description": "SUBSCRIBE FOR A COOKIE!\nNew MrBeast or MrBeast Gaming video every single Saturday at noon eastern time!\nAccomplishments:\n- Raised $20,000,00...",
@@ -378,7 +378,7 @@
           "param": "username",
           "pattern": "^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:tiktok\\.com)(?:[\\/?#:][^\\s]*)?\\s*$",
           "path": "/tiktok/profile",
-          "credits": 5,
+          "credits": 50,
           "sample": {
             "id": "68616495085350913",
             "secUid": "MS4wLjABAAAANnzJ9pdfxtlf3m5Ku_M-rCXVitJC13w4GavqyUD3RE8h1cZ-7O9FT-uQ9rCJjU_E",
@@ -408,7 +408,7 @@
           "param": "username",
           "pattern": "^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:instagram\\.com)(?:[\\/?#:][^\\s]*)?\\s*$",
           "path": "/instagram/profile",
-          "credits": 5,
+          "credits": 50,
           "sample": {
             "id": "528817151",
             "username": "nasa",
@@ -446,7 +446,7 @@
           "extract": "snapchat\\.com\\/(?:add\\/|@)?([A-Za-z0-9._-]+)",
           "pattern": "^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:snapchat\\.com)(?:[\\/?#:][^\\s]*)?\\s*$",
           "path": "/snapchat/profile",
-          "credits": 5,
+          "credits": 50,
           "sample": {
             "profile": {
               "username": "kyliejenner",
@@ -601,7 +601,7 @@
       "zapierKind": "create",
       "label": "Get Reviews",
       "noun": "Review",
-      "description": "Returns the public user reviews of an app, with rating, title, text and date, by the app's store link. Costs 1 credit per successful call. Failed calls are not charged.",
+      "description": "Returns the public user reviews of an app, with rating, title, text and date, by the app's store link. Costs 10 credits per successful call. Failed calls are not charged.",
       "input": {
         "key": "app_url",
         "label": "App Link",
@@ -619,7 +619,7 @@
           "listKey": "reviews",
           "pattern": "^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:apps\\.apple\\.com|itunes\\.apple\\.com)(?:[\\/?#:][^\\s]*)?\\s*$",
           "path": "/apple/reviews",
-          "credits": 1,
+          "credits": 10,
           "sample": {
             "product_id": "1232780281",
             "country": "us",
@@ -674,7 +674,7 @@
       "zapierKind": "search",
       "label": "Find Search Results",
       "noun": "Result",
-      "description": "Returns public search results for a query: news articles, local businesses, apps or search suggestions. Costs 1 to 5 credits per successful call, depending on the result type. Failed calls are not charged.",
+      "description": "Returns public search results for a query: news articles, local businesses, apps or search suggestions. Costs 10 credits per successful call. Failed calls are not charged.",
       "input": {
         "key": "query",
         "label": "Query",
@@ -694,7 +694,7 @@
           "param": "query",
           "listKey": "news_results",
           "path": "/google/news",
-          "credits": 5,
+          "credits": 10,
           "sample": {
             "feed_title": "\"openai\" - Google News",
             "news_results": [
@@ -732,7 +732,7 @@
           "param": "query",
           "listKey": "local_results",
           "path": "/google/maps",
-          "credits": 5,
+          "credits": 10,
           "sample": {
             "query": "coffee in austin tx",
             "page": 1,
@@ -834,7 +834,7 @@
           "param": "query",
           "listKey": "organic_results",
           "path": "/apple/search",
-          "credits": 1,
+          "credits": 10,
           "sample": {
             "term": "notion",
             "country": "us",
@@ -1119,7 +1119,7 @@
           "param": "query",
           "listKey": "suggestions",
           "path": "/google/autocomplete",
-          "credits": 1,
+          "credits": 10,
           "sample": {
             "query": "youtube transcript",
             "suggestions": [
@@ -1148,7 +1148,7 @@
       "zapierKind": "search",
       "label": "Find Social Profiles",
       "noun": "Profile",
-      "description": "Returns, for one username, whether a public profile with that name exists on each supported social network, with basic profile details when it does. Costs 10 credits per successful call. Failed calls are not charged.",
+      "description": "Returns, for one username, whether a public profile with that name exists on each supported social network, with basic profile details when it does. Costs 100 credits per successful call. Failed calls are not charged.",
       "input": {
         "key": "username",
         "label": "Username",
@@ -1161,7 +1161,7 @@
           "operationId": "tiktokUsernameChecker",
           "param": "username",
           "path": "/tiktok/username/check",
-          "credits": 5,
+          "credits": 50,
           "sample": {
             "username": "zachking",
             "taken": true,
@@ -1180,7 +1180,7 @@
           "operationId": "instagramUsernameChecker",
           "param": "username",
           "path": "/instagram/username/check",
-          "credits": 5,
+          "credits": 50,
           "sample": {
             "username": "nasa",
             "taken": true,
@@ -1201,7 +1201,7 @@
       "zapierKind": "create",
       "label": "Get Domain Authority",
       "noun": "Domain",
-      "description": "Returns authority, page rank and spam scores for a domain. Costs 1 credit per successful call. Failed calls are not charged.",
+      "description": "Returns authority, page rank and spam scores for a domain. Costs 10 credits per successful call. Failed calls are not charged.",
       "input": {
         "key": "domain",
         "label": "Domain",
@@ -1213,7 +1213,7 @@
           "operationId": "domainAuthorityChecker",
           "param": "domain",
           "path": "/seo/domain-authority",
-          "credits": 1,
+          "credits": 10,
           "sample": [
             {
               "input_url": "https://example.com",
@@ -1246,7 +1246,7 @@
       "zapierKind": "create",
       "label": "Get Website Traffic",
       "noun": "Domain",
-      "description": "Returns the estimated monthly search traffic and number of ranking keywords for a website. Costs 1 credit per successful call. Failed calls are not charged.",
+      "description": "Returns the estimated monthly search traffic and number of ranking keywords for a website. Costs 10 credits per successful call. Failed calls are not charged.",
       "input": {
         "key": "domain",
         "label": "Domain",
@@ -1258,7 +1258,7 @@
           "operationId": "websiteTrafficChecker",
           "param": "domain",
           "path": "/seo/website-traffic",
-          "credits": 1,
+          "credits": 10,
           "sample": [
             {
               "domain_name": "github.com",
@@ -1278,7 +1278,7 @@
       "zapierKind": "create",
       "label": "Get Domain Age",
       "noun": "Domain",
-      "description": "Returns when a domain was registered and how old it is. Costs 1 credit per successful call. Failed calls are not charged.",
+      "description": "Returns when a domain was registered and how old it is. Costs 10 credits per successful call. Failed calls are not charged.",
       "input": {
         "key": "domain",
         "label": "Domain",
@@ -1290,7 +1290,7 @@
           "operationId": "domainAgeChecker",
           "param": "domain",
           "path": "/seo/domain-age",
-          "credits": 1,
+          "credits": 10,
           "sample": {
             "domain_name": "example.com",
             "domain_creation_date": "1995-08-14",
@@ -1308,7 +1308,7 @@
       "zapierKind": "create",
       "label": "Verify Email Address",
       "noun": "Email",
-      "description": "Returns whether an email address looks deliverable: syntax, domain mail servers, and disposable or role-based address checks. Costs 1 credit per successful call. Failed calls are not charged.",
+      "description": "Returns whether an email address looks deliverable: syntax, domain mail servers, and disposable or role-based address checks. Costs 10 credits per successful call. Failed calls are not charged.",
       "input": {
         "key": "email",
         "label": "Email Address",
@@ -1320,7 +1320,7 @@
           "operationId": "emailVerifier",
           "param": "email",
           "path": "/email/verify",
-          "credits": 1,
+          "credits": 10,
           "sample": {
             "success": true,
             "email": "hello@example.com",
