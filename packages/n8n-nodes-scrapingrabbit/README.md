@@ -10,7 +10,7 @@ In n8n: **Settings > Community Nodes > Install**, enter `n8n-nodes-scrapingrabbi
 
 ## Credentials
 
-1. Create a free key (100 credits, no card) at https://scrapingrabbit.com/dashboard/keys.
+1. Sign in at https://scrapingrabbit.com/login to get a free key (free credits on sign-up, no card). Your first key is created for you and shown once on the dashboard.
 2. In n8n, add a **ScrapingRabbit API** credential and paste the key. n8n checks it against `GET /v1/account/credits`, which costs nothing.
 
 The key is sent in the `x-api-key` header, never in the URL.

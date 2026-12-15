@@ -10,14 +10,14 @@ npm install langchain-scrapingrabbit @langchain/core zod
 
 `@langchain/core` and `zod` are peer dependencies, so the tools use the same copies as the rest of your app (zod 3.25+ or 4).
 
-Get a free key (100 credits, no card) at https://scrapingrabbit.com/dashboard/keys and set `SCRAPINGRABBIT_API_KEY`, or pass `apiKey` to any constructor.
+Sign in at https://scrapingrabbit.com/login to get a free key (free credits on sign-up, no card; your first key is shown once on the dashboard), then set `SCRAPINGRABBIT_API_KEY`, or pass `apiKey` to any constructor.
 
 ## Tools
 
 ```ts
 import { getScrapingRabbitTools, ScrapingRabbitTool } from "langchain-scrapingrabbit";
 
-// Every data endpoint as a tool (65 today), or filter by group or name.
+// Every data endpoint as a tool (114 in version 0.2.4), or filter by group or name.
 const tools = getScrapingRabbitTools({ groups: ["YouTube", "SEO"] });
 
 // One endpoint
