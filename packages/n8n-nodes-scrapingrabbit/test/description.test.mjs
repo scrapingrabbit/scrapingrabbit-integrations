@@ -31,11 +31,21 @@ test('each resource option has an operation picker, and options carry an action'
 	}
 });
 
+// A field is matched by the query parameter it sends: a parameter named like a picker (operation) gets another field name.
+const fieldFor = (op, paramName) =>
+	props.find((p) => p.routing?.send?.property === paramName && p.displayOptions?.show?.operation?.includes(op.value));
+// Only GET paths are operations; the keyless sign-up POSTs are not part of the node.
+const getPaths = Object.entries(spec.paths).filter(([, item]) => item.get);
+
+test('a parameter named like a picker does not replace the picker', () => {
+	for (const picker of props.filter((p) => p.name === 'operation')) assert.ok(Array.isArray(picker.options), JSON.stringify(picker.displayOptions));
+});
+
 test('every query parameter is a field shown only for its operation and sent as a query value', () => {
-	for (const [path, item] of Object.entries(spec.paths)) {
+	for (const [path, item] of getPaths) {
 		const op = allOps.find((o) => o.routing.request.url === path);
 		for (const param of item.get.parameters ?? []) {
-			const field = props.find((p) => p.name === param.name && p.displayOptions?.show?.operation?.includes(op.value));
+			const field = fieldFor(op, param.name);
 			assert.ok(field, `${path} is missing field ${param.name}`);
 			assert.equal(field.required, Boolean(param.required), `${path}.${param.name} required flag`);
 			assert.deepEqual(field.displayOptions.show.resource, [op.resource]);
@@ -56,12 +66,12 @@ const endsAtSentence = (label, specText) => {
 };
 
 test('field labels and operation actions stop at a sentence end, not at a dot inside a word', () => {
-	for (const [path, item] of Object.entries(spec.paths)) {
+	for (const [path, item] of getPaths) {
 		const op = allOps.find((o) => o.routing.request.url === path);
 		assert.ok(endsAtSentence(op.action, item.get.description), `${path} action cut mid-word: "${op.action}"`);
 		for (const param of item.get.parameters ?? []) {
 			if (!param.description) continue;
-			const field = props.find((p) => p.name === param.name && p.displayOptions?.show?.operation?.includes(op.value));
+			const field = fieldFor(op, param.name);
 			assert.ok(endsAtSentence(field.displayName, param.description), `${path}.${param.name} label cut mid-word: "${field.displayName}"`);
 		}
 	}

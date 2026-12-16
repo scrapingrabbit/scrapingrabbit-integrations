@@ -14,6 +14,11 @@ function groupByResource(list: GeneratedOperation[]): Map<string, GeneratedOpera
 	return groups;
 }
 
+// The node's own pickers use these names; an API parameter with the same name (Idealista's `operation`, sale or rent)
+// would be read as the picker. Such a field gets another property name and still sends the API's name.
+const PICKER_NAMES = new Set(['resource', 'operation']);
+const fieldName = (paramName: string) => (PICKER_NAMES.has(paramName) ? `${paramName}Param` : paramName);
+
 export function buildProperties(list: GeneratedOperation[] = operations): INodeProperties[] {
 	const groups = groupByResource(list);
 
@@ -63,7 +68,7 @@ export function buildProperties(list: GeneratedOperation[] = operations): INodeP
 	const fields: INodeProperties[] = list.flatMap((op) =>
 		op.params.map((param) => ({
 			displayName: param.displayName,
-			name: param.name,
+			name: fieldName(param.name),
 			type: 'string' as const,
 			required: param.required,
 			default: '',
