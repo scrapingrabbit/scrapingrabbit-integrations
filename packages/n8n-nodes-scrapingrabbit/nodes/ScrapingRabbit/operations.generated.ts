@@ -33,6 +33,133 @@ export const operations: GeneratedOperation[] = [
 		"params": []
 	},
 	{
+		"resource": "airbnb",
+		"resourceName": "Airbnb",
+		"value": "airbnbListing",
+		"name": "Airbnb Listing",
+		"action": "One Airbnb listing in full: title, type, guests, rooms, description, location, rating with its categories, host (name, superhost, stats, response rate), highlights, amenities, house rules, safety notes and all photos",
+		"description": "One Airbnb listing in full: title, type, guests, rooms, description, location, rating with its categories, host (name, superhost, stats, response rate), highlights, amenities, house rules, safety notes and all photos. No price: search with dates for that. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send listing_id or url. A removed or private listing is a 404. Airbnb answers only through proxy exits on our side, which is why this costs the proxied tier. Costs 10 credits per successful call. The time limit is 70 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"path": "/airbnb/listing",
+		"credits": 10,
+		"params": [
+			{
+				"name": "listing_id",
+				"displayName": "The Airbnb listing id: the number after /rooms/ in its link",
+				"description": "The Airbnb listing id: the number after /rooms/ in its link.",
+				"required": false,
+				"example": "1117637038297971773"
+			},
+			{
+				"name": "url",
+				"displayName": "Instead of listing_id: an Airbnb listing link (…/rooms/<id>, any Airbnb country site)",
+				"description": "Instead of listing_id: an Airbnb listing link (…/rooms/<id>, any Airbnb country site).",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "airbnb",
+		"resourceName": "Airbnb",
+		"value": "airbnbReviews",
+		"name": "Airbnb Reviews",
+		"action": "Reviews of one Airbnb listing, 50 a page: rating, text, language, date, reviewer (first name, avatar, time on Airbnb), host response and photos, plus the total and the review topics",
+		"description": "Reviews of one Airbnb listing, 50 a page: rating, text, language, date, reviewer (first name, avatar, time on Airbnb), host response and photos, plus the total and the review topics. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send listing_id or url. A removed or private listing is a 404. Each page is one call, charged separately. Costs 10 credits per successful call. The time limit is 70 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"path": "/airbnb/reviews",
+		"credits": 10,
+		"params": [
+			{
+				"name": "listing_id",
+				"displayName": "The Airbnb listing id: the number after /rooms/ in its link",
+				"description": "The Airbnb listing id: the number after /rooms/ in its link.",
+				"required": false,
+				"example": "1117637038297971773"
+			},
+			{
+				"name": "url",
+				"displayName": "Instead of listing_id: an Airbnb listing link (…/rooms/<id>, any Airbnb country site)",
+				"description": "Instead of listing_id: an Airbnb listing link (…/rooms/<id>, any Airbnb country site).",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "page",
+				"displayName": "Results page, 1 to 100",
+				"description": "Results page, 1 to 100. Defaults to 1.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "sort",
+				"displayName": "Order of the reviews",
+				"description": "Order of the reviews. Defaults to recent.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "airbnb",
+		"resourceName": "Airbnb",
+		"value": "airbnbSearch",
+		"name": "Airbnb Search",
+		"action": "Airbnb stays for a place: listing id, title, type, rating, review count, price for the dates, badges, map position, photos and link, with cursors for the next pages",
+		"description": "Airbnb stays for a place: listing id, title, type, rating, review count, price for the dates, badges, map position, photos and link, with cursors for the next pages. About 18 stays a page. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Airbnb answers only through proxy exits on our side, which is why this costs the proxied tier. Costs 10 credits per successful call. The time limit is 70 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"path": "/airbnb/search",
+		"credits": 10,
+		"params": [
+			{
+				"name": "location",
+				"displayName": "A place as you would type it on Airbnb, up to 150 characters",
+				"description": "",
+				"required": true,
+				"example": "Lisbon, Portugal"
+			},
+			{
+				"name": "check_in",
+				"displayName": "Arrival date, like 2027-02-10",
+				"description": "Arrival date, like 2027-02-10. Send with check_out for prices of that stay.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "check_out",
+				"displayName": "Departure date, like 2027-02-14",
+				"description": "Departure date, like 2027-02-14. Must be after check_in.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "adults",
+				"displayName": "Adults, 1 to 16",
+				"description": "Adults, 1 to 16. Defaults to 1.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "children",
+				"displayName": "Children, 0 to 15",
+				"description": "Children, 0 to 15. Defaults to 0.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "currency",
+				"displayName": "Three-letter currency code for prices, like USD or EUR",
+				"description": "Three-letter currency code for prices, like USD or EUR. Defaults to USD.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "cursor",
+				"displayName": "A page cursor from page_cursors (or next_page_cursor) in an earlier answer",
+				"description": "A page cursor from page_cursors (or next_page_cursor) in an earlier answer.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
 		"resource": "amazon",
 		"resourceName": "Amazon",
 		"value": "amazonKeywordTool",
@@ -56,15 +183,15 @@ export const operations: GeneratedOperation[] = [
 		"resourceName": "Amazon",
 		"value": "amazonBestSellersViewer",
 		"name": "Amazon Best Sellers",
-		"action": "See the top-selling products in any Amazon category",
-		"description": "See the top-selling products in any Amazon category. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Amazon.com only, and the list changes through the day. A wrong category id returns no results.",
+		"action": "See the top 100 best-selling products in any Amazon category",
+		"description": "See the top 100 best-selling products in any Amazon category. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Amazon.com (US) Best Sellers lists only, ranks 1 to 100. Other Amazon country sites and other lists such as New Releases are not covered. Rank is Amazon's best sellers rank, updated through the day. Amazon does not publish units sold, so there are no sales numbers. Amazon sometimes sends only part of a list. Some ranks are then missing: this page says so in the heading, and the API sets partial to true. Try again later. A list takes about 10 seconds to load. On this page, results are kept for an hour, so a list read again in that time shows the same ranks.",
 		"path": "/amazon/bestsellers",
 		"credits": 10,
 		"params": [
 			{
 				"name": "category_id",
-				"displayName": "Category id",
-				"description": "Use a category id such as electronics, books or home-garden. A sub-category looks like electronics/281407.",
+				"displayName": "Best sellers link or category id",
+				"description": "An amazon.com Best Sellers link for any department or sub-category, or a category id like electronics or electronics/281407.",
 				"required": true,
 				"example": "electronics"
 			}
@@ -300,7 +427,7 @@ export const operations: GeneratedOperation[] = [
 				"displayName": "Results to return, 1 to 200",
 				"description": "Results to return, 1 to 200. Defaults to 25.",
 				"required": false,
-				"example": ""
+				"example": "50"
 			}
 		]
 	},
@@ -320,6 +447,121 @@ export const operations: GeneratedOperation[] = [
 				"description": "",
 				"required": true,
 				"example": "https://music.apple.com/us/album/get-lucky-feat-pharrell-williams-nile-rodgers/617154241?i=617154366"
+			}
+		]
+	},
+	{
+		"resource": "autoscout24",
+		"resourceName": "AutoScout24",
+		"value": "autoscout24Listing",
+		"name": "AutoScout24 Listing",
+		"action": "One AutoScout24 car listing in full: price, vehicle data (mileage, registration, power, fuel, gearbox, body, colour), equipment list, description, seller and all photos",
+		"description": "One AutoScout24 car listing in full: price, vehicle data (mileage, registration, power, fuel, gearbox, body, colour), equipment list, description, seller and all photos. A sold or removed car is a 404. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"path": "/autoscout24/listing",
+		"credits": 10,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "An autoscout24 listing link (…/offers/<name>-<id>, any AutoScout24 country site) or the listing id",
+				"description": "",
+				"required": true,
+				"example": "https://www.autoscout24.com/offers/bmw-320-3-serie-320d-efficientdynamics-leder-cruise-diesel-grey-cat_ma13mo1641-00e2e3c5-c461-4a3e-afad-1c354b41f44f"
+			}
+		]
+	},
+	{
+		"resource": "autoscout24",
+		"resourceName": "AutoScout24",
+		"value": "autoscout24Search",
+		"name": "AutoScout24 Search",
+		"action": "Used and new cars for sale on AutoScout24 (Europe) by make and model: price, price rating, mileage, first registration, fuel, gearbox, power, location, dealer and photos",
+		"description": "Used and new cars for sale on AutoScout24 (Europe) by make and model: price, price rating, mileage, first registration, fuel, gearbox, power, location, dealer and photos. About 20 cars a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"path": "/autoscout24/search",
+		"credits": 10,
+		"params": [
+			{
+				"name": "make",
+				"displayName": "The make as in AutoScout24's links, like bmw, mercedes-benz or volkswagen",
+				"description": "An unknown make is a 404.",
+				"required": true,
+				"example": "bmw"
+			},
+			{
+				"name": "model",
+				"displayName": "The model as in AutoScout24's links, like 3-series or golf",
+				"description": "The model as in AutoScout24's links, like 3-series or golf.",
+				"required": false,
+				"example": "3-series"
+			},
+			{
+				"name": "page",
+				"displayName": "Results page, 1 to 200",
+				"description": "Results page, 1 to 200. Defaults to 1.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "sort",
+				"displayName": "Order of the results",
+				"description": "Order of the results. Defaults to standard.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "country",
+				"displayName": "Only cars in this market",
+				"description": "Only cars in this market. Leave out for all markets.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "fuel",
+				"displayName": "Fuel type",
+				"description": "Fuel type.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "gear",
+				"displayName": "Gearbox",
+				"description": "Gearbox.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "min_price",
+				"displayName": "Lowest price in euros",
+				"description": "Lowest price in euros. A whole number from 0 to 100000000.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "max_price",
+				"displayName": "Highest price in euros",
+				"description": "Highest price in euros. A whole number from 0 to 100000000.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "min_year",
+				"displayName": "Earliest first-registration year",
+				"description": "Earliest first-registration year. A whole number from 0 to 2100.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "max_year",
+				"displayName": "Latest first-registration year",
+				"description": "Latest first-registration year. A whole number from 0 to 2100.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "max_mileage",
+				"displayName": "Highest mileage in km",
+				"description": "Highest mileage in km. A whole number from 0 to 10000000.",
+				"required": false,
+				"example": ""
 			}
 		]
 	},
@@ -549,6 +791,32 @@ export const operations: GeneratedOperation[] = [
 		]
 	},
 	{
+		"resource": "creatorEmails",
+		"resourceName": "Creator emails",
+		"value": "creatorEmails",
+		"name": "Creator Emails",
+		"action": "Public contact emails for a creator, found from a handle: the profile's own text and links, the link-in-bio pages it points to and the homepages of the websites linked there, each email with the place it came from",
+		"description": "Public contact emails for a creator, found from a handle: the profile's own text and links, the link-in-bio pages it points to and the homepages of the websites linked there, each email with the place it came from. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The search has a 25 second budget. When it runs out after the profile loaded, you get the emails found so far with a warning and partial: true; a profile that does not load in time returns 504. An empty emails list is a normal answer (many creators publish none) and is still charged 10 credits. pages_checked counts the link-in-bio pages and websites that were read. Twitter reads need a scraper account on our side and can answer 503 when none is available; that answer is never charged. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"path": "/social-profiles/emails",
+		"credits": 10,
+		"params": [
+			{
+				"name": "platform",
+				"displayName": "The creator's platform: instagram, tiktok, youtube, twitter, linkedin, twitch or facebook",
+				"description": "",
+				"required": true,
+				"example": "instagram"
+			},
+			{
+				"name": "handle",
+				"displayName": "The creator's handle (a leading @ is fine), or a link to their profile",
+				"description": "For YouTube, a channel id, @handle or channel link.",
+				"required": true,
+				"example": "natgeo"
+			}
+		]
+	},
+	{
 		"resource": "github",
 		"resourceName": "GitHub",
 		"value": "githubContributions",
@@ -608,7 +876,7 @@ export const operations: GeneratedOperation[] = [
 				"displayName": "A GitHub language slug like python, c++ or typescript",
 				"description": "A GitHub language slug like python, c++ or typescript. Leave out for all languages.",
 				"required": false,
-				"example": ""
+				"example": "python"
 			},
 			{
 				"name": "since",
@@ -616,6 +884,32 @@ export const operations: GeneratedOperation[] = [
 				"description": "daily, weekly or monthly. Defaults to daily.",
 				"required": false,
 				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "google",
+		"resourceName": "Google",
+		"value": "googleAdsAd",
+		"name": "Google Ads Transparency Ad",
+		"action": "One ad from the Google Ads Transparency Center: advertiser, format, last shown, regions shown and every variation with its image",
+		"description": "One ad from the Google Ads Transparency Center: advertiser, format, last shown, regions shown and every variation with its image. Get both ids from the ads endpoint. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"path": "/google/ads-transparency/ad",
+		"credits": 10,
+		"params": [
+			{
+				"name": "advertiser_id",
+				"displayName": "The advertiser id, like AR16735076323512287233",
+				"description": "",
+				"required": true,
+				"example": "AR16735076323512287233"
+			},
+			{
+				"name": "creative_id",
+				"displayName": "The ad's creative id, like CR08484288644310368257 (from the ads endpoint)",
+				"description": "",
+				"required": true,
+				"example": "CR08484288644310368257"
 			}
 		]
 	},
@@ -682,6 +976,25 @@ export const operations: GeneratedOperation[] = [
 				"description": "",
 				"required": true,
 				"example": "nike"
+			}
+		]
+	},
+	{
+		"resource": "google",
+		"resourceName": "Google",
+		"value": "googleAutocomplete",
+		"name": "Google Autocomplete",
+		"action": "See the searches Google suggests as people type",
+		"description": "See the searches Google suggests as people type. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Suggestions are not search volumes. They show what is popular, not how many searches happen. Results can differ by country, language and time.",
+		"path": "/google/autocomplete",
+		"credits": 10,
+		"params": [
+			{
+				"name": "query",
+				"displayName": "Start of a search",
+				"description": "Type a word or phrase. Add a trailing space to see what usually comes next.",
+				"required": true,
+				"example": "youtube transcript"
 			}
 		]
 	},
@@ -913,6 +1226,25 @@ export const operations: GeneratedOperation[] = [
 	{
 		"resource": "google",
 		"resourceName": "Google",
+		"value": "googleGoto",
+		"name": "Google Link Resolver",
+		"action": "The address a Google result link points to",
+		"description": "The address a Google result link points to. Send a google.com /goto or /url link and get the destination, the last HTTP status and the number of hops. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The destination page itself is never requested, only Google's redirect. A /url?q= link is decoded without a request. The whole chain has a 25 second limit. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails is not charged.",
+		"path": "/google/goto",
+		"credits": 10,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "A Google /goto or /url link, like https://www.google.com/url?q=https://example.com or just /url?q=... (https on google.com only)",
+				"description": "",
+				"required": true,
+				"example": "https://www.google.com/url?q=https://example.com/"
+			}
+		]
+	},
+	{
+		"resource": "google",
+		"resourceName": "Google",
 		"value": "googleMapsPhotos",
 		"name": "Google Maps Photos",
 		"action": "Photos of a Google Maps place, 10 per page, with the full-size image link, plus a next_page_token for more",
@@ -1075,15 +1407,15 @@ export const operations: GeneratedOperation[] = [
 		"resourceName": "Google",
 		"value": "googleNewsSearch",
 		"name": "Google News",
-		"action": "Get the latest headlines on any topic from Google News",
-		"description": "Get the latest headlines on any topic from Google News. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Headlines come from Google News and link to the publisher's own page. Results change often, so the list can differ from one hour to the next.",
+		"action": "Search Google News and export the headlines with source, date and link",
+		"description": "Search Google News and export the headlines with source, date and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Headlines, sources, dates and links only: Google News search results carry no article text or summary. Up to about 100 stories per search, in the order Google News lists them, which is not strictly newest first. Links open through Google News, which forwards to the publisher's page. On this page, results are kept for 30 minutes, so the same search run again in that time shows the same list.",
 		"path": "/google/news",
 		"credits": 10,
 		"params": [
 			{
 				"name": "query",
 				"displayName": "Topic or company",
-				"description": "Type a topic, a company or a person.",
+				"description": "A topic, company or person, up to 150 characters. Add when:7d for the last 7 days, or \"quotes\" for an exact phrase.",
 				"required": true,
 				"example": "openai"
 			}
@@ -1402,7 +1734,7 @@ export const operations: GeneratedOperation[] = [
 				"displayName": "Articles per page, 1 to 100",
 				"description": "Articles per page, 1 to 100. Defaults to 20.",
 				"required": false,
-				"example": ""
+				"example": "100"
 			},
 			{
 				"name": "page",
@@ -1415,6 +1747,46 @@ export const operations: GeneratedOperation[] = [
 				"name": "sort",
 				"displayName": "title or pubdate",
 				"description": "title or pubdate. Leave out for most cited first.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "language",
+				"displayName": "Language code like en or en-US",
+				"description": "Language code like en or en-US. Defaults to en.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "google",
+		"resourceName": "Google",
+		"value": "googleSearchLight",
+		"name": "Google Search Light",
+		"action": "Google's organic web results only, from its lighter results page: position, title, link, domain and snippet",
+		"description": "Google's organic web results only, from its lighter results page: position, title, link, domain and snippet. No ads, answer boxes or related searches. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Read through a paid unblocker, so a call can take about 20 seconds. The time limit is 70 seconds.",
+		"path": "/google/search/light",
+		"credits": 25,
+		"params": [
+			{
+				"name": "query",
+				"displayName": "Search words, up to 200 characters",
+				"description": "",
+				"required": true,
+				"example": "running shoes"
+			},
+			{
+				"name": "page",
+				"displayName": "Results page, 1 to 10 (10 results per page)",
+				"description": "Results page, 1 to 10 (10 results per page). Defaults to 1.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "country",
+				"displayName": "Two-letter country code, for example us",
+				"description": "Two-letter country code, for example us. Defaults to us.",
 				"required": false,
 				"example": ""
 			},
@@ -1467,6 +1839,98 @@ export const operations: GeneratedOperation[] = [
 				"name": "language",
 				"displayName": "Language code like en or en-US",
 				"description": "Language code like en or en-US. Defaults to en.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "homeDepot",
+		"resourceName": "Home Depot",
+		"value": "homeDepotProduct",
+		"name": "Home Depot Product",
+		"action": "One Home Depot product: title, brand, model, price, rating, reviews, UPC, store SKU, description, highlights, bullet points, categories, buyable and discontinued flags, and all images",
+		"description": "One Home Depot product: title, brand, model, price, rating, reviews, UPC, store SKU, description, highlights, bullet points, categories, buyable and discontinued flags, and all images. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send id or url. An unknown item is a 404. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"path": "/homedepot/product",
+		"credits": 10,
+		"params": [
+			{
+				"name": "id",
+				"displayName": "The 9-digit Home Depot item id, like 325479354",
+				"description": "The 9-digit Home Depot item id, like 325479354.",
+				"required": false,
+				"example": "325479354"
+			},
+			{
+				"name": "url",
+				"displayName": "Instead of id: a homedepot.com product link (/p/...)",
+				"description": "Instead of id: a homedepot.com product link (/p/...).",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "homeDepot",
+		"resourceName": "Home Depot",
+		"value": "homeDepotSearch",
+		"name": "Home Depot Search",
+		"action": "Products on homedepot.com for a search: title, brand, model, price and original price, rating, review count, department, badges, image and link",
+		"description": "Products on homedepot.com for a search: title, brand, model, price and original price, rating, review count, department, badges, image and link. 24 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Some searches open a Home Depot category page instead of a results page (type is category in the answer). Category pages have 12 products a page (page_size in the answer); a department page that lists its own products has page 1 only, and page 2 or later is a 400. Home Depot answers only on US residential exits, which is why this costs the proxied tier. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"path": "/homedepot/search",
+		"credits": 10,
+		"params": [
+			{
+				"name": "query",
+				"displayName": "Search words, up to 100 characters",
+				"description": "",
+				"required": true,
+				"example": "cordless drill"
+			},
+			{
+				"name": "page",
+				"displayName": "Results page, 1 to 30",
+				"description": "Results page, 1 to 30. Defaults to 1.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "idealista",
+		"resourceName": "Idealista",
+		"value": "idealistaSearch",
+		"name": "Idealista Search",
+		"action": "Homes for sale or rent in Spain from Idealista: price, price per m², rooms, size, details, description, agency, link and photos",
+		"description": "Homes for sale or rent in Spain from Idealista: price, price per m², rooms, size, details, description, agency, link and photos. 30 homes a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send location or url, not both. Each page is one call, charged separately. Idealista answers only on Spanish residential exits, which is why this costs the proxied tier. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"path": "/idealista/search",
+		"credits": 10,
+		"params": [
+			{
+				"name": "location",
+				"displayName": "Idealista's location slug, the part after /venta-viviendas/ in its links, like madrid-madrid or barcelona-barcelona",
+				"description": "Idealista's location slug, the part after /venta-viviendas/ in its links, like madrid-madrid or barcelona-barcelona. An unknown place is a 404.",
+				"required": false,
+				"example": "madrid-madrid"
+			},
+			{
+				"name": "operation",
+				"displayName": "sale or rent",
+				"description": "sale or rent. Defaults to sale.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "page",
+				"displayName": "Results page, 1 to 60",
+				"description": "Results page, 1 to 60. Defaults to 1.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "url",
+				"displayName": "Instead of location: an idealista.com homes search link, like https://www.idealista.com/alquiler-viviendas/barcelona-barcelona/pagina-2.htm",
+				"description": "Instead of location: an idealista.com homes search link, like https://www.idealista.com/alquiler-viviendas/barcelona-barcelona/pagina-2.htm. Its operation and page are used.",
 				"required": false,
 				"example": ""
 			}
@@ -1526,6 +1990,60 @@ export const operations: GeneratedOperation[] = [
 				"description": "Type a username with or without the @, or paste a profile link.",
 				"required": true,
 				"example": "nasa"
+			}
+		]
+	},
+	{
+		"resource": "kleinanzeigen",
+		"resourceName": "Kleinanzeigen",
+		"value": "kleinanzeigenSearch",
+		"name": "Kleinanzeigen Search",
+		"action": "Classified ads on Kleinanzeigen (Germany, formerly eBay Kleinanzeigen) by keywords: title, price, location, date, description snippet, photo and link",
+		"description": "Classified ads on Kleinanzeigen (Germany, formerly eBay Kleinanzeigen) by keywords: title, price, location, date, description snippet, photo and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"path": "/kleinanzeigen/search",
+		"credits": 10,
+		"params": [
+			{
+				"name": "query",
+				"displayName": "Search words, up to 100 characters",
+				"description": "",
+				"required": true,
+				"example": "iphone"
+			},
+			{
+				"name": "page",
+				"displayName": "Results page, 1 to 50",
+				"description": "Results page, 1 to 50. Defaults to 1.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "sort",
+				"displayName": "newest (the default) or price_low",
+				"description": "newest (the default) or price_low.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "min_price",
+				"displayName": "Lowest price in euros",
+				"description": "Lowest price in euros. A whole number from 0 to 100000000.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "max_price",
+				"displayName": "Highest price in euros",
+				"description": "Highest price in euros. A whole number from 0 to 100000000.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "location_id",
+				"displayName": "Kleinanzeigen's numeric location id, like 3331 for Berlin",
+				"description": "Kleinanzeigen's numeric location id, like 3331 for Berlin. A whole number from 0 to 99999999.",
+				"required": false,
+				"example": ""
 			}
 		]
 	},
@@ -1613,6 +2131,93 @@ export const operations: GeneratedOperation[] = [
 		]
 	},
 	{
+		"resource": "olx",
+		"resourceName": "OLX",
+		"value": "olxOffer",
+		"name": "OLX Offer",
+		"action": "One OLX ad in full: title, price, description, parameters (condition, brand, model and so on), location, seller and all photos",
+		"description": "One OLX ad in full: title, price, description, parameters (condition, brand, model and so on), location, seller and all photos. A removed ad is a 404. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send the country the ad is on; an id from another OLX site is a 404. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"path": "/olx/offer",
+		"credits": 10,
+		"params": [
+			{
+				"name": "id",
+				"displayName": "The numeric OLX offer id, from the search endpoint",
+				"description": "",
+				"required": true,
+				"example": "1115083548"
+			},
+			{
+				"name": "country",
+				"displayName": "Which OLX site: pl (olx.pl), ro, pt, bg, ua or kz",
+				"description": "Which OLX site: pl (olx.pl), ro, pt, bg, ua or kz. Defaults to pl.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "olx",
+		"resourceName": "OLX",
+		"value": "olxSearch",
+		"name": "OLX Search",
+		"action": "Classified ads on OLX (Poland, Romania, Portugal, Bulgaria, Ukraine, Kazakhstan) by keywords or category: title, price, location, date, seller, photos and link",
+		"description": "Classified ads on OLX (Poland, Romania, Portugal, Bulgaria, Ukraine, Kazakhstan) by keywords or category: title, price, location, date, seller, photos and link. 40 ads a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send query, category_id or both. Each page is one call, charged separately. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"path": "/olx/search",
+		"credits": 10,
+		"params": [
+			{
+				"name": "query",
+				"displayName": "Search words, up to 200 characters",
+				"description": "Search words, up to 200 characters.",
+				"required": false,
+				"example": "iphone"
+			},
+			{
+				"name": "country",
+				"displayName": "Which OLX site: pl (olx.pl), ro, pt, bg, ua or kz",
+				"description": "Which OLX site: pl (olx.pl), ro, pt, bg, ua or kz. Defaults to pl.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "category_id",
+				"displayName": "OLX's numeric category id",
+				"description": "OLX's numeric category id.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "sort",
+				"displayName": "Order of the results",
+				"description": "Order of the results. Defaults to OLX's relevance order.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "min_price",
+				"displayName": "Lowest price",
+				"description": "Lowest price. In the site's currency, 0 to 1000000000.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "max_price",
+				"displayName": "Highest price",
+				"description": "Highest price. In the site's currency, 0 to 1000000000.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "page",
+				"displayName": "Results page, 1 to 25",
+				"description": "Results page, 1 to 25. Defaults to 1.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
 		"resource": "pinterest",
 		"resourceName": "Pinterest",
 		"value": "pinterestBoard",
@@ -1679,7 +2284,7 @@ export const operations: GeneratedOperation[] = [
 				"displayName": "A Pinterest pin link like https://www.pinterest.com/pin/<id>/",
 				"description": "",
 				"required": true,
-				"example": "https://www.pinterest.com/pin/424605071145711021/"
+				"example": "https://www.pinterest.com/pin/99360735500167749/"
 			}
 		]
 	},
@@ -1768,6 +2373,124 @@ export const operations: GeneratedOperation[] = [
 				"name": "cursor",
 				"displayName": "The cursor from the previous page's response",
 				"description": "The cursor from the previous page's response.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "researchPapers",
+		"resourceName": "Research papers",
+		"value": "scholarPapersPaper",
+		"name": "Research Paper Details",
+		"action": "One paper in full: title, year, abstract, venue, citation count, open-access PDF link, DOI and other ids, authors, and up to 25 of the papers it cites",
+		"description": "One paper in full: title, year, abstract, venue, citation count, open-access PDF link, DOI and other ids, authors, and up to 25 of the papers it cites. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Data comes from OpenAlex (a DOI that OpenAlex lacks is filled in from Crossref), not from Google Scholar. The response fields follow an academic-graph shape (paperId, citationCount, externalIds, authors). A paper that cannot be found returns 404 and is not charged. The backend allows 30 requests a minute per IP, and the gateway has its own limit on top. Over either you get 429, which is not charged. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"path": "/scholar/papers/paper",
+		"credits": 10,
+		"params": [
+			{
+				"name": "id",
+				"displayName": "An OpenAlex paper id like W2626778328, an openalex.org link to one, or a DOI (10.1126/science.1231143, doi:10..., or a doi.org link)",
+				"description": "",
+				"required": true,
+				"example": "W2626778328"
+			}
+		]
+	},
+	{
+		"resource": "researchPapers",
+		"resourceName": "Research papers",
+		"value": "scholarPapersSearch",
+		"name": "Research Paper Search",
+		"action": "Search scholarly papers by keywords: title, year, abstract, venue, citation and reference counts, open-access PDF link, DOI and other ids, and authors",
+		"description": "Search scholarly papers by keywords: title, year, abstract, venue, citation and reference counts, open-access PDF link, DOI and other ids, and authors. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Data comes from OpenAlex (a DOI that OpenAlex lacks is filled in from Crossref), not from Google Scholar. The response fields follow an academic-graph shape (paperId, citationCount, externalIds, authors). Each page is one call, charged separately. total is the number of matches, and next is the offset of the following page (null on the last one). The backend allows 30 requests a minute per IP, and the gateway has its own limit on top. Over either you get 429, which is not charged. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"path": "/scholar/papers/search",
+		"credits": 10,
+		"params": [
+			{
+				"name": "query",
+				"displayName": "Search words, up to 300 characters",
+				"description": "",
+				"required": true,
+				"example": "graph neural networks"
+			},
+			{
+				"name": "limit",
+				"displayName": "Papers per page, 1 to 100",
+				"description": "Papers per page, 1 to 100. Defaults to 10.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "offset",
+				"displayName": "Papers to skip, 0 to 9999",
+				"description": "Papers to skip, 0 to 9999. Defaults to 0. Use the next value from the response for the following page.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "year",
+				"displayName": "One year (2020), a range (2018-2022), or open-ended (2020- for 2020 and later, -2015 for 2015 and earlier)",
+				"description": "One year (2020), a range (2018-2022), or open-ended (2020- for 2020 and later, -2015 for 2015 and earlier). Years start at 1000.",
+				"required": false,
+				"example": "2020-"
+			},
+			{
+				"name": "fields",
+				"displayName": "Comma-separated fields to keep in each paper: paperId, title, year, abstract, venue, citationCount, referenceCount, openAccessPdf, externalIds, authors, url",
+				"description": "Comma-separated fields to keep in each paper: paperId, title, year, abstract, venue, citationCount, referenceCount, openAccessPdf, externalIds, authors, url. Defaults to all.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "researchPapers",
+		"resourceName": "Research papers",
+		"value": "scholarPapersAuthor",
+		"name": "Researcher Profile",
+		"action": "A researcher's profile: name, affiliations, paper and citation counts, h-index, ORCID and other ids, and their most cited papers",
+		"description": "A researcher's profile: name, affiliations, paper and citation counts, h-index, ORCID and other ids, and their most cited papers. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Data comes from OpenAlex (a DOI that OpenAlex lacks is filled in from Crossref), not from Google Scholar. The response fields follow an academic-graph shape (paperId, citationCount, externalIds, authors). An author that cannot be found returns 404 and is not charged. The backend allows 30 requests a minute per IP, and the gateway has its own limit on top. Over either you get 429, which is not charged. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"path": "/scholar/papers/author",
+		"credits": 10,
+		"params": [
+			{
+				"name": "id",
+				"displayName": "An OpenAlex author id like A5103024730 (from Researcher Search), or an ORCID like 0000-0002-7794-2085 (a orcid.org or openalex.org link works too)",
+				"description": "",
+				"required": true,
+				"example": "A5103024730"
+			},
+			{
+				"name": "limit",
+				"displayName": "Most cited papers to include, 1 to 100",
+				"description": "Most cited papers to include, 1 to 100. Defaults to 10.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "researchPapers",
+		"resourceName": "Research papers",
+		"value": "scholarPapersAuthorSearch",
+		"name": "Researcher Search",
+		"action": "Find researchers by name: matching author profiles with their id, affiliations, paper and citation counts and h-index",
+		"description": "Find researchers by name: matching author profiles with their id, affiliations, paper and citation counts and h-index. Use the id with Researcher Profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Data comes from OpenAlex (a DOI that OpenAlex lacks is filled in from Crossref), not from Google Scholar. The response fields follow an academic-graph shape (paperId, citationCount, externalIds, authors). Returns one page only: there is no offset, so next is always null. The backend allows 30 requests a minute per IP, and the gateway has its own limit on top. Over either you get 429, which is not charged. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"path": "/scholar/papers/author/search",
+		"credits": 10,
+		"params": [
+			{
+				"name": "query",
+				"displayName": "Search words, up to 300 characters",
+				"description": "",
+				"required": true,
+				"example": "geoffrey hinton"
+			},
+			{
+				"name": "limit",
+				"displayName": "Authors to return, 1 to 50",
+				"description": "Authors to return, 1 to 50. Defaults to 10.",
 				"required": false,
 				"example": ""
 			}
@@ -1872,25 +2595,6 @@ export const operations: GeneratedOperation[] = [
 				"description": "Enter one email address.",
 				"required": true,
 				"example": "hello@example.com"
-			}
-		]
-	},
-	{
-		"resource": "seo",
-		"resourceName": "SEO",
-		"value": "googleAutocomplete",
-		"name": "Google Autocomplete",
-		"action": "See the searches Google suggests as people type",
-		"description": "See the searches Google suggests as people type. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Suggestions are not search volumes. They show what is popular, not how many searches happen. Results can differ by country, language and time.",
-		"path": "/google/autocomplete",
-		"credits": 10,
-		"params": [
-			{
-				"name": "query",
-				"displayName": "Start of a search",
-				"description": "Type a word or phrase. Add a trailing space to see what usually comes next.",
-				"required": true,
-				"example": "youtube transcript"
 			}
 		]
 	},
@@ -2068,7 +2772,7 @@ export const operations: GeneratedOperation[] = [
 				"displayName": "A Spotify artist link like https://open.spotify.com/artist/<id>",
 				"description": "",
 				"required": true,
-				"example": "https://open.spotify.com/artist/0TnOYISbd1XYRBk9myaseg"
+				"example": "https://open.spotify.com/artist/06HL4z0CvFAxyc27GXpf02"
 			}
 		]
 	},
@@ -2495,6 +3199,173 @@ export const operations: GeneratedOperation[] = [
 		]
 	},
 	{
+		"resource": "weibo",
+		"resourceName": "Weibo",
+		"value": "weiboComments",
+		"name": "Weibo Comments",
+		"action": "Comments on a Weibo post: text, author, time and like count, with a cursor for the next page",
+		"description": "Comments on a Weibo post: text, author, time and like count, with a cursor for the next page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"path": "/weibo/comments",
+		"credits": 10,
+		"params": [
+			{
+				"name": "id",
+				"displayName": "A Weibo post id (numeric like 5375068964397170, or short like RvuSYirU6) or its weibo.com / m.weibo.cn link",
+				"description": "",
+				"required": true,
+				"example": "5375068964397170"
+			},
+			{
+				"name": "cursor",
+				"displayName": "The next_cursor from the previous page",
+				"description": "The next_cursor from the previous page.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "weibo",
+		"resourceName": "Weibo",
+		"value": "weiboPost",
+		"name": "Weibo Post",
+		"action": "One Weibo post: text, author, time, repost, comment and like counts, images, posting app and region",
+		"description": "One Weibo post: text, author, time, repost, comment and like counts, images, posting app and region. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"path": "/weibo/post",
+		"credits": 10,
+		"params": [
+			{
+				"name": "id",
+				"displayName": "A Weibo post id (numeric like 5375068964397170, or short like RvuSYirU6) or its weibo.com / m.weibo.cn link",
+				"description": "",
+				"required": true,
+				"example": "5375068964397170"
+			}
+		]
+	},
+	{
+		"resource": "weibo",
+		"resourceName": "Weibo",
+		"value": "weiboProfile",
+		"name": "Weibo Profile",
+		"action": "A Weibo user's public profile: name, bio, location, gender, follower, following and post counts, verification, avatar and link",
+		"description": "A Weibo user's public profile: name, bio, location, gender, follower, following and post counts, verification, avatar and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send uid or screen_name; uid wins when both are sent. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"path": "/weibo/profile",
+		"credits": 10,
+		"params": [
+			{
+				"name": "uid",
+				"displayName": "The numeric Weibo user id",
+				"description": "The numeric Weibo user id.",
+				"required": false,
+				"example": "2803301701"
+			},
+			{
+				"name": "screen_name",
+				"displayName": "Instead of uid: the user's screen name, up to 40 characters",
+				"description": "Instead of uid: the user's screen name, up to 40 characters.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "weibo",
+		"resourceName": "Weibo",
+		"value": "weiboTrending",
+		"name": "Weibo Trending",
+		"action": "Weibo's hot search list right now: rank, topic, heat score, label and link",
+		"description": "Weibo's hot search list right now: rank, topic, heat score, label and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"path": "/weibo/trending",
+		"credits": 10,
+		"params": []
+	},
+	{
+		"resource": "x",
+		"resourceName": "X (Twitter)",
+		"value": "twitterTweet",
+		"name": "X (Twitter) Post",
+		"action": "One X post: text, time, language, author, likes, reply count, hashtags, mentions, links, photos and videos (with the MP4 link), and the quoted post",
+		"description": "One X post: text, time, language, author, likes, reply count, hashtags, mentions, links, photos and videos (with the MP4 link), and the quoted post. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or tweet_id. A deleted or private post is a 404. View and repost counts are not in this answer; the posts endpoint has them. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"path": "/twitter/tweet",
+		"credits": 10,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "An x.com or twitter.com post link (…/<user>/status/<id>)",
+				"description": "An x.com or twitter.com post link (…/<user>/status/<id>).",
+				"required": false,
+				"example": "https://x.com/SpaceX/status/2131794819584491979"
+			},
+			{
+				"name": "tweet_id",
+				"displayName": "Instead of url: the numeric post id",
+				"description": "Instead of url: the numeric post id.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "x",
+		"resourceName": "X (Twitter)",
+		"value": "twitterTweets",
+		"name": "X (Twitter) Posts",
+		"action": "An X account's latest posts: text, date, likes, replies, reposts, views, reply/repost/quote flags, hashtags and links",
+		"description": "An X account's latest posts: text, date, likes, replies, reposts, views, reply/repost/quote flags, hashtags and links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send username or url. Reposts are included (isRetweet is true). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"path": "/twitter/tweets",
+		"credits": 10,
+		"params": [
+			{
+				"name": "username",
+				"displayName": "An X handle, up to 15 letters, digits or underscores (a leading @ is fine)",
+				"description": "An X handle, up to 15 letters, digits or underscores (a leading @ is fine).",
+				"required": false,
+				"example": "NASA"
+			},
+			{
+				"name": "url",
+				"displayName": "Instead of username: an x.com or twitter.com profile link",
+				"description": "Instead of username: an x.com or twitter.com profile link.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "limit",
+				"displayName": "How many posts, 1 to 100",
+				"description": "How many posts, 1 to 100. Defaults to 20.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "x",
+		"resourceName": "X (Twitter)",
+		"value": "twitterProfile",
+		"name": "X (Twitter) Profile",
+		"action": "A public X account: name, bio, location, website, avatar, banner, follower, following, post, like and media counts, verified and private flags, join date and pinned post ids",
+		"description": "A public X account: name, bio, location, website, avatar, banner, follower, following, post, like and media counts, verified and private flags, join date and pinned post ids. No X account needed. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send username or url. An unknown or suspended account is a 404. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"path": "/twitter/profile",
+		"credits": 10,
+		"params": [
+			{
+				"name": "username",
+				"displayName": "An X handle, up to 15 letters, digits or underscores (a leading @ is fine)",
+				"description": "An X handle, up to 15 letters, digits or underscores (a leading @ is fine).",
+				"required": false,
+				"example": "NASA"
+			},
+			{
+				"name": "url",
+				"displayName": "Instead of username: an x.com or twitter.com profile link",
+				"description": "Instead of username: an x.com or twitter.com profile link.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
 		"resource": "x",
 		"resourceName": "X (Twitter)",
 		"value": "xVideoTranscript",
@@ -2510,6 +3381,77 @@ export const operations: GeneratedOperation[] = [
 				"description": "Paste the link of a post that has a video. x.com and twitter.com links both work.",
 				"required": true,
 				"example": "https://x.com/NASA/status/2119833829389041896"
+			}
+		]
+	},
+	{
+		"resource": "yahooFinance",
+		"resourceName": "Yahoo Finance",
+		"value": "yahooFinanceChart",
+		"name": "Yahoo Finance Chart",
+		"action": "Price history for one ticker: open, high, low, close, adjusted close and volume per point, for a range and interval you choose, plus the name, currency, exchange and current price",
+		"description": "Price history for one ticker: open, high, low, close, adjusted close and volume per point, for a range and interval you choose, plus the name, currency, exchange and current price. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Yahoo keeps minute data only for recent days: interval 1m works with range 1d or 5d, and a longer range fails (502, not charged). For long ranges with a short interval Yahoo may return a coarser interval; the interval field in the answer says which. An unknown ticker is a 404. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"path": "/yahoo-finance/chart",
+		"credits": 10,
+		"params": [
+			{
+				"name": "symbol",
+				"displayName": "One ticker, like AAPL, BRK-B, ^GSPC, EURUSD=X or BTC-USD",
+				"description": "",
+				"required": true,
+				"example": "AAPL"
+			},
+			{
+				"name": "range",
+				"displayName": "How far back",
+				"description": "How far back. Defaults to 1mo.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "interval",
+				"displayName": "Time between points",
+				"description": "Time between points. Defaults to 1d.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "yahooFinance",
+		"resourceName": "Yahoo Finance",
+		"value": "yahooFinanceQuote",
+		"name": "Yahoo Finance Quote",
+		"action": "Live quotes for up to 50 tickers (stocks, ETFs, indexes, currencies, crypto): price, change, day range, volume, pre- and after-market price, market cap, 52-week range, averages, P/E, EPS, dividend, analyst rating and earnings date",
+		"description": "Live quotes for up to 50 tickers (stocks, ETFs, indexes, currencies, crypto): price, change, day range, volume, pre- and after-market price, market cap, 52-week range, averages, P/E, EPS, dividend, analyst rating and earnings date. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Unknown tickers are listed in not_found. A call where every ticker is unknown still answers with an empty quotes list and is charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"path": "/yahoo-finance/quote",
+		"credits": 10,
+		"params": [
+			{
+				"name": "symbols",
+				"displayName": "1 to 50 tickers, comma separated, like AAPL,MSFT,BTC-USD,^GSPC",
+				"description": "",
+				"required": true,
+				"example": "AAPL,MSFT"
+			}
+		]
+	},
+	{
+		"resource": "yahooFinance",
+		"resourceName": "Yahoo Finance",
+		"value": "yahooFinanceSearch",
+		"name": "Yahoo Finance Search",
+		"action": "Tickers and news matching a company name or ticker: symbol, name, type, exchange, sector and industry, plus recent news with publisher, link, time and related tickers",
+		"description": "Tickers and news matching a company name or ticker: symbol, name, type, exchange, sector and industry, plus recent news with publisher, link, time and related tickers. Up to 10 of each. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"path": "/yahoo-finance/search",
+		"credits": 10,
+		"params": [
+			{
+				"name": "query",
+				"displayName": "Search words, up to 100 characters",
+				"description": "",
+				"required": true,
+				"example": "apple"
 			}
 		]
 	},
@@ -2920,7 +3862,7 @@ export const operations: GeneratedOperation[] = [
 				"displayName": "Search words, up to 200 characters",
 				"description": "",
 				"required": true,
-				"example": "minecraft"
+				"example": "python"
 			},
 			{
 				"name": "country",

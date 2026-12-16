@@ -55,7 +55,8 @@ const operations = Object.entries(spec.paths)
 					displayName: firstSentence(param.description ?? param.name),
 					description: param.required ? restAfterFirst(param.description ?? '') : param.description ?? '',
 					required: Boolean(param.required),
-					example: param.example ?? '',
+					// The spec has numeric examples (limit: 50); the field is a placeholder string.
+					example: param.example == null ? '' : String(param.example),
 				})),
 		};
 	})
