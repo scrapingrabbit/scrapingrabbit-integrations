@@ -17,7 +17,7 @@ Sign in at https://scrapingrabbit.com/login to get a free key (free credits on s
 ```ts
 import { getScrapingRabbitTools, ScrapingRabbitTool } from "langchain-scrapingrabbit";
 
-// Every data endpoint as a tool (143 in version 0.3.0), or filter by group or name.
+// Every data endpoint as a tool (172 in version 0.4.0), or filter by group or name.
 const tools = getScrapingRabbitTools({ groups: ["YouTube", "SEO"] });
 
 // One endpoint

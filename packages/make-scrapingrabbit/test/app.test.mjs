@@ -151,6 +151,11 @@ test('check a username calls every network and outputs all answers', () => {
 	assert.deepEqual(reqs[1].response.output.profiles, [{ network: 'tiktok', result: '{{temp.answer0}}' }, { network: 'instagram', result: '{{body.data}}' }]);
 });
 
+test('check a username states the price of all its calls together', () => {
+	const total = requestsOf('findSocialProfiles').reduce((sum, req) => sum + spec.paths[req.url].get['x-credits'], 0);
+	assert.match(read('app/modules/findSocialProfiles/metadata.json').description, new RegExp(`Costs ${total} credits per successful call\\.`));
+});
+
 test('interface fields match the keys of the saved sample', () => {
 	for (const name of moduleNames) {
 		const sample = read(`app/modules/${name}/samples.json`);

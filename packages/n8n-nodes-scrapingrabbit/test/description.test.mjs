@@ -55,6 +55,17 @@ test('every query parameter is a field shown only for its operation and sent as 
 	}
 });
 
+// "from" is a reserved word in some languages (it broke the Python SDK), so check the operations that take it.
+test('the calendar operations have a field named from that is sent as from', () => {
+	for (const path of ['/forexfactory/calendar', '/investing/economic-calendar']) {
+		const op = allOps.find((o) => o.routing.request.url === path);
+		assert.ok(op, `${path} is not an operation`);
+		const field = fieldFor(op, 'from');
+		assert.equal(field?.name, 'from');
+		assert.deepEqual(field.routing.send, { type: 'query', property: 'from', value: '={{ $value || undefined }}' });
+	}
+});
+
 // Labels are the first sentence of the spec text. A dot inside a domain or an ID ("amazon.com", "PL...") is not a
 // sentence end, so the label must be followed in the spec by a dot and then a space or the end of the text.
 const endsAtSentence = (label, specText) => {

@@ -7,7 +7,7 @@
       "zapierKind": "create",
       "label": "Get Video Transcript",
       "noun": "Transcript",
-      "description": "Returns the spoken words of a public video as timed lines and as one joined text field. Works with links from several video platforms. Costs 10 to 50 credits per successful call, depending on the link. Failed calls are not charged.",
+      "description": "Returns the spoken words of a public video as timed lines and as one joined text field. Works with links from several video platforms. Costs 10 credits per successful call. Failed calls are not charged.",
       "input": {
         "key": "video_url",
         "label": "Video Link",
@@ -56,7 +56,7 @@
           "param": "url",
           "pattern": "^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:tiktok\\.com)(?:[\\/?#:][^\\s]*)?\\s*$",
           "path": "/tiktok/transcript",
-          "credits": 50,
+          "credits": 10,
           "sample": {
             "videoId": "7697653789007908126",
             "author": "mrbeast",
@@ -100,7 +100,7 @@
           "param": "url",
           "pattern": "^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:x\\.com|twitter\\.com)(?:[\\/?#:][^\\s]*)?\\s*$",
           "path": "/twitter/transcript",
-          "credits": 50,
+          "credits": 10,
           "sample": {
             "tweetId": "2119833829389041896",
             "url": "https://x.com/NASA/status/2119833829389041896",
@@ -210,7 +210,7 @@
       "zapierKind": "create",
       "label": "Get Profile Details",
       "noun": "Profile",
-      "description": "Returns the public details of a social profile or channel, such as name, bio and follower counts, by its link. Costs 10 to 50 credits per successful call, depending on the link. Failed calls are not charged.",
+      "description": "Returns the public details of a social profile or channel, such as name, bio and follower counts, by its link. Costs 10 credits per successful call. Failed calls are not charged.",
       "input": {
         "key": "profile_url",
         "label": "Profile Link",
@@ -378,7 +378,7 @@
           "param": "username",
           "pattern": "^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:tiktok\\.com)(?:[\\/?#:][^\\s]*)?\\s*$",
           "path": "/tiktok/profile",
-          "credits": 50,
+          "credits": 10,
           "sample": {
             "id": "68616495085350913",
             "secUid": "MS4wLjABAAAANnzJ9pdfxtlf3m5Ku_M-rCXVitJC13w4GavqyUD3RE8h1cZ-7O9FT-uQ9rCJjU_E",
@@ -408,7 +408,7 @@
           "param": "username",
           "pattern": "^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:instagram\\.com)(?:[\\/?#:][^\\s]*)?\\s*$",
           "path": "/instagram/profile",
-          "credits": 50,
+          "credits": 10,
           "sample": {
             "id": "528817151",
             "username": "nasa",
@@ -446,7 +446,7 @@
           "extract": "snapchat\\.com\\/(?:add\\/|@)?([A-Za-z0-9._-]+)",
           "pattern": "^\\s*(?:https?:\\/\\/)?(?:[^\\/?#@\\s]+\\.)?(?:snapchat\\.com)(?:[\\/?#:][^\\s]*)?\\s*$",
           "path": "/snapchat/profile",
-          "credits": 50,
+          "credits": 10,
           "sample": {
             "profile": {
               "username": "kyliejenner",
@@ -1042,7 +1042,7 @@
       "zapierKind": "search",
       "label": "Find Social Profiles",
       "noun": "Profile",
-      "description": "Returns, for one username, whether a public profile with that name exists on each supported social network, with basic profile details when it does. Costs 100 credits per successful call. Failed calls are not charged.",
+      "description": "Returns, for one username, whether a public profile with that name exists on each supported social network, with basic profile details when it does. Costs 20 credits per successful call. Failed calls are not charged.",
       "input": {
         "key": "username",
         "label": "Username",
@@ -1055,7 +1055,7 @@
           "operationId": "tiktokUsernameChecker",
           "param": "username",
           "path": "/tiktok/username/check",
-          "credits": 50,
+          "credits": 10,
           "sample": {
             "username": "zachking",
             "taken": true,
@@ -1074,7 +1074,7 @@
           "operationId": "instagramUsernameChecker",
           "param": "username",
           "path": "/instagram/username/check",
-          "credits": 50,
+          "credits": 10,
           "sample": {
             "username": "nasa",
             "taken": true,

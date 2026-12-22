@@ -61,6 +61,13 @@ test('every route points at a GET path in the spec and sends a parameter that pa
   }
 });
 
+test('find social profiles states the price of all its calls together', () => {
+  const spec = JSON.parse(readFileSync(join(__dirname, '..', '..', '..', 'spec', 'openapi.json'), 'utf8'));
+  const action = generated.actions.find((a) => a.key === 'find_social_profiles');
+  const total = action.routes.reduce((sum, route) => sum + spec.paths[route.path].get['x-credits'], 0);
+  assert.match(App.searches.find_social_profiles.display.description, new RegExp(`Costs ${total} credits per successful call\\.`));
+});
+
 test('the action list is the task-based set', () => {
   assert.deepEqual(Object.keys(App.creates).sort(), [
     'get_domain_age', 'get_domain_authority', 'get_profile_details', 'get_reviews', 'get_video_details',
