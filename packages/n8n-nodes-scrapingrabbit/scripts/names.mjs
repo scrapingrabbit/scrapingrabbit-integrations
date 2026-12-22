@@ -37,8 +37,16 @@ function sentenceCase(name, group) {
 	return out.join(' ');
 }
 
-// "X Search" finds X, except here: this one searches the videos inside one channel.
-const EXCEPTIONS = { 'YouTube Channel Search': 'Search YouTube channel videos' };
+// Endpoint titles for which the rule would say something wrong or odd.
+export const EXCEPTIONS = {
+	'Email Verification': 'Verify email address',
+	'Google Link Resolver': 'Resolve Google link',
+	// These say whether a visible account uses a name, not whether the name is free.
+	'Instagram Username Availability': 'Check Instagram username',
+	'TikTok Username Availability': 'Check TikTok username',
+	// This searches the videos inside one channel, not for channels.
+	'YouTube Channel Search': 'Search YouTube channel videos',
+};
 
 const plural = (text) => (/(^|\s)[a-z]*[a-rt-z]$/.test(text) ? `${text}s` : text);
 

@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { actionFor, labelFor } from '../scripts/names.mjs';
+import { actionFor, EXCEPTIONS, labelFor } from '../scripts/names.mjs';
 
 const require = createRequire(import.meta.url);
 const { ScrapingRabbit } = require('../dist/nodes/ScrapingRabbit/ScrapingRabbit.node.js');
@@ -147,6 +147,10 @@ test('a workflow saved with the published version loads with every value it had'
 		const loaded = load({ resource: op.resource, operation: op.value, ...values });
 		for (const [name, value] of Object.entries({ operation: op.value, ...values })) assert.equal(loaded[name], value, `${op.value}.${name}`);
 	}
+});
+
+test('every exception to the naming rule still belongs to an endpoint', () => {
+	for (const [title, action] of Object.entries(EXCEPTIONS)) assert.equal(allOps.find((o) => o.name === title)?.action, action, title);
 });
 
 function generate(edit) {
