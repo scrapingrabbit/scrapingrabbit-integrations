@@ -1,7 +1,7 @@
 import type { INodeProperties, INodePropertyOptions } from 'n8n-workflow';
 
 import { throwOnApiError } from './errors';
-import { operations, type GeneratedOperation } from './operations.generated';
+import { defaultOperations, defaultResource, operations, type GeneratedOperation } from './operations.generated';
 
 /**
  * Turns the generated operation list into n8n node properties: one Resource picker (one option per API group), one
@@ -26,7 +26,6 @@ export function buildProperties(list: GeneratedOperation[] = operations): INodeP
 		.map((ops) => ({ name: ops[0].resourceName, value: ops[0].resource }))
 		.sort((a, b) => a.name.localeCompare(b.name));
 
-	const defaultResource = String(resourceOptions[0].value);
 	const resource: INodeProperties = {
 		displayName: 'Resource',
 		name: 'resource',
@@ -53,7 +52,8 @@ export function buildProperties(list: GeneratedOperation[] = operations): INodeP
 				},
 			}))
 			.sort((a, b) => a.name.localeCompare(b.name));
-		const defaultOperation = options[0].value;
+		// Fixed per resource, not the first in the list: n8n leaves a default out of saved workflows, so it must not move.
+		const defaultOperation = defaultOperations[resourceValue];
 		return {
 			displayName: 'Operation',
 			name: 'operation',

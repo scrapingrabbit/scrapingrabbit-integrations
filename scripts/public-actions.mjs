@@ -44,6 +44,8 @@ const firstListKey = (data) => (data && typeof data === 'object' && !Array.isArr
 export function resolvePublicActions(spec, config = loadPublicActions()) {
 	const byId = new Map(Object.entries(spec.paths).filter(([, item]) => item.get).map(([path, item]) => [item.get.operationId, { path, op: item.get }]));
 	return config.actions.map((action) => {
+		// The dropdown's default is written by hand, so reordering or adding routes cannot change what an existing step does.
+		if (action.typeField && !action.routes.some((route) => route.value === action.typeField.default)) throw new Error(`${action.key}: typeField.default must be one of its route values`);
 		const routes = action.routes.map((route) => {
 			const found = byId.get(route.operationId);
 			if (!found) throw new Error(`${action.key}: ${route.operationId} is not in the spec any more`);

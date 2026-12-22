@@ -38,7 +38,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "airbnbListing",
 		"name": "Airbnb Listing",
 		"action": "One Airbnb listing in full: title, type, guests, rooms, description, location, rating with its categories, host (name, superhost, stats, response rate), highlights, amenities, house rules, safety notes and all photos",
-		"description": "One Airbnb listing in full: title, type, guests, rooms, description, location, rating with its categories, host (name, superhost, stats, response rate), highlights, amenities, house rules, safety notes and all photos. No price: search with dates for that. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send listing_id or url. A removed or private listing is a 404. Airbnb answers only through proxy exits on our side, which is why this costs the proxied tier. Costs 10 credits per successful call. The time limit is 70 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"description": "One Airbnb listing in full: title, type, guests, rooms, description, location, rating with its categories, host (name, superhost, stats, response rate), highlights, amenities, house rules, safety notes and all photos. No price: search with dates for that. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send listing_id or url. A removed or private listing is a 404. Airbnb answers only through proxy exits on our side, which is why this costs the proxied tier.",
 		"path": "/airbnb/listing",
 		"credits": 10,
 		"params": [
@@ -64,7 +64,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "airbnbReviews",
 		"name": "Airbnb Reviews",
 		"action": "Reviews of one Airbnb listing, 50 a page: rating, text, language, date, reviewer (first name, avatar, time on Airbnb), host response and photos, plus the total and the review topics",
-		"description": "Reviews of one Airbnb listing, 50 a page: rating, text, language, date, reviewer (first name, avatar, time on Airbnb), host response and photos, plus the total and the review topics. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send listing_id or url. A removed or private listing is a 404. Each page is one call, charged separately. Costs 10 credits per successful call. The time limit is 70 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"description": "Reviews of one Airbnb listing, 50 a page: rating, text, language, date, reviewer (first name, avatar, time on Airbnb), host response and photos, plus the total and the review topics. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send listing_id or url. A removed or private listing is a 404. Each page is one call, charged separately.",
 		"path": "/airbnb/reviews",
 		"credits": 10,
 		"params": [
@@ -104,7 +104,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "airbnbSearch",
 		"name": "Airbnb Search",
 		"action": "Airbnb stays for a place: listing id, title, type, rating, review count, price for the dates, badges, map position, photos and link, with cursors for the next pages",
-		"description": "Airbnb stays for a place: listing id, title, type, rating, review count, price for the dates, badges, map position, photos and link, with cursors for the next pages. About 18 stays a page. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Airbnb answers only through proxy exits on our side, which is why this costs the proxied tier. Costs 10 credits per successful call. The time limit is 70 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"description": "Airbnb stays for a place: listing id, title, type, rating, review count, price for the dates, badges, map position, photos and link, with cursors for the next pages. About 18 stays a page. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Airbnb answers only through proxy exits on our side, which is why this costs the proxied tier.",
 		"path": "/airbnb/search",
 		"credits": 10,
 		"params": [
@@ -295,7 +295,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "appleProduct",
 		"name": "App Store App",
 		"action": "One App Store app's full record: title, developer, description, price, ratings, genres, version and release notes, size, languages, age rating and screenshots",
-		"description": "One App Store app's full record: title, developer, description, price, ratings, genres, version and release notes, size, languages, age rating and screenshots. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"description": "One App Store app's full record: title, developer, description, price, ratings, genres, version and release notes, size, languages, age rating and screenshots. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/apple/product",
 		"credits": 10,
 		"params": [
@@ -359,7 +359,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "appleMusicAlbum",
 		"name": "Apple Music Album",
 		"action": "An Apple Music album: name, artist, release date, genre, copyright, price, artwork and the track list",
-		"description": "An Apple Music album: name, artist, release date, genre, copyright, price, artwork and the track list. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "An Apple Music album: name, artist, release date, genre, copyright, price, artwork and the track list. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/apple-music/album",
 		"credits": 10,
 		"params": [
@@ -378,7 +378,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "appleMusicArtist",
 		"name": "Apple Music Artist",
 		"action": "An Apple Music artist: name, genre, link and the artist's albums and songs",
-		"description": "An Apple Music artist: name, genre, link and the artist's albums and songs. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "An Apple Music artist: name, genre, link and the artist's albums and songs. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/apple-music/artist",
 		"credits": 10,
 		"params": [
@@ -397,7 +397,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "appleMusicSearch",
 		"name": "Apple Music Search",
 		"action": "Search Apple Music for songs, albums, artists or music videos, with ids, links, artwork, release dates and prices",
-		"description": "Search Apple Music for songs, albums, artists or music videos, with ids, links, artwork, release dates and prices. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "Search Apple Music for songs, albums, artists or music videos, with ids, links, artwork, release dates and prices. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
 		"path": "/apple-music/search",
 		"credits": 10,
 		"params": [
@@ -437,7 +437,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "appleMusicTrack",
 		"name": "Apple Music Track",
 		"action": "One Apple Music song: name, artist, album, track number, length, release date, genre, price, preview link and artwork",
-		"description": "One Apple Music song: name, artist, album, track number, length, release date, genre, price, preview link and artwork. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "One Apple Music song: name, artist, album, track number, length, release date, genre, price, preview link and artwork. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/apple-music/track",
 		"credits": 10,
 		"params": [
@@ -456,7 +456,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "autoscout24Listing",
 		"name": "AutoScout24 Listing",
 		"action": "One AutoScout24 car listing in full: price, vehicle data (mileage, registration, power, fuel, gearbox, body, colour), equipment list, description, seller and all photos",
-		"description": "One AutoScout24 car listing in full: price, vehicle data (mileage, registration, power, fuel, gearbox, body, colour), equipment list, description, seller and all photos. A sold or removed car is a 404. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"description": "One AutoScout24 car listing in full: price, vehicle data (mileage, registration, power, fuel, gearbox, body, colour), equipment list, description, seller and all photos. A sold or removed car is a 404. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/autoscout24/listing",
 		"credits": 10,
 		"params": [
@@ -475,7 +475,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "autoscout24Search",
 		"name": "AutoScout24 Search",
 		"action": "Used and new cars for sale on AutoScout24 (Europe) by make and model: price, price rating, mileage, first registration, fuel, gearbox, power, location, dealer and photos",
-		"description": "Used and new cars for sale on AutoScout24 (Europe) by make and model: price, price rating, mileage, first registration, fuel, gearbox, power, location, dealer and photos. About 20 cars a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"description": "Used and new cars for sale on AutoScout24 (Europe) by make and model: price, price rating, mileage, first registration, fuel, gearbox, power, location, dealer and photos. About 20 cars a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
 		"path": "/autoscout24/search",
 		"credits": 10,
 		"params": [
@@ -571,7 +571,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "blueskyPost",
 		"name": "Bluesky Post",
 		"action": "One Bluesky post with its parent post and the top-level replies",
-		"description": "One Bluesky post with its parent post and the top-level replies. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "One Bluesky post with its parent post and the top-level replies. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/bluesky/post",
 		"credits": 10,
 		"params": [
@@ -590,7 +590,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "blueskyPosts",
 		"name": "Bluesky Posts",
 		"action": "The newest posts and reposts of a Bluesky account, 50 per page, with text, counts, media and a cursor for older ones",
-		"description": "The newest posts and reposts of a Bluesky account, 50 per page, with text, counts, media and a cursor for older ones. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "The newest posts and reposts of a Bluesky account, 50 per page, with text, counts, media and a cursor for older ones. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
 		"path": "/bluesky/posts",
 		"credits": 10,
 		"params": [
@@ -616,7 +616,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "blueskyProfile",
 		"name": "Bluesky Profile",
 		"action": "A Bluesky profile: display name, bio, avatar, banner, follower, following and post counts, verification and join date",
-		"description": "A Bluesky profile: display name, bio, avatar, banner, follower, following and post counts, verification and join date. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "A Bluesky profile: display name, bio, avatar, banner, follower, following and post counts, verification and join date. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/bluesky/profile",
 		"credits": 10,
 		"params": [
@@ -635,7 +635,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "cosmosCollection",
 		"name": "Cosmos Collection",
 		"action": "One Cosmos collection: name, link, description, post count, cover image and owner",
-		"description": "One Cosmos collection: name, link, description, post count, cover image and owner. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "One Cosmos collection: name, link, description, post count, cover image and owner. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/cosmos/collection",
 		"credits": 10,
 		"params": [
@@ -654,7 +654,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "cosmosCollectionPosts",
 		"name": "Cosmos Collection Posts",
 		"action": "The posts in a Cosmos collection, 40 per page, with type, date, owner, caption, source link and author, and images or video",
-		"description": "The posts in a Cosmos collection, 40 per page, with type, date, owner, caption, source link and author, and images or video. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Posts carry the owner's username and, when Cosmos knows it, the original source link and author. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "The posts in a Cosmos collection, 40 per page, with type, date, owner, caption, source link and author, and images or video. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Posts carry the owner's username and, when Cosmos knows it, the original source link and author. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
 		"path": "/cosmos/collection-posts",
 		"credits": 10,
 		"params": [
@@ -680,7 +680,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "cosmosPost",
 		"name": "Cosmos Post",
 		"action": "One Cosmos post: type, date, owner, caption or text, source link and author, images or video, and product or website details when it has them",
-		"description": "One Cosmos post: type, date, owner, caption or text, source link and author, images or video, and product or website details when it has them. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Posts carry the owner's username and, when Cosmos knows it, the original source link and author. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "One Cosmos post: type, date, owner, caption or text, source link and author, images or video, and product or website details when it has them. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Posts carry the owner's username and, when Cosmos knows it, the original source link and author.",
 		"path": "/cosmos/post",
 		"credits": 10,
 		"params": [
@@ -699,7 +699,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "cosmosProfile",
 		"name": "Cosmos Profile",
 		"action": "A Cosmos profile: name, bio, avatar, website, premium status, post and collection counts and social links",
-		"description": "A Cosmos profile: name, bio, avatar, website, premium status, post and collection counts and social links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "A Cosmos profile: name, bio, avatar, website, premium status, post and collection counts and social links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/cosmos/profile",
 		"credits": 10,
 		"params": [
@@ -718,7 +718,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "cosmosSearch",
 		"name": "Cosmos Search",
 		"action": "Search Cosmos posts by keyword, 40 per page, with owner, caption, source link and author, and images or video",
-		"description": "Search Cosmos posts by keyword, 40 per page, with owner, caption, source link and author, and images or video. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Posts carry the owner's username and, when Cosmos knows it, the original source link and author. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "Search Cosmos posts by keyword, 40 per page, with owner, caption, source link and author, and images or video. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Posts carry the owner's username and, when Cosmos knows it, the original source link and author. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
 		"path": "/cosmos/search",
 		"credits": 10,
 		"params": [
@@ -744,7 +744,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "cosmosUserCollections",
 		"name": "Cosmos User Collections",
 		"action": "A Cosmos user's public collections, 20 per page, with name, link, description, post count and cover image",
-		"description": "A Cosmos user's public collections, 20 per page, with name, link, description, post count and cover image. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "A Cosmos user's public collections, 20 per page, with name, link, description, post count and cover image. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
 		"path": "/cosmos/user-collections",
 		"credits": 10,
 		"params": [
@@ -770,7 +770,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "cosmosUserPosts",
 		"name": "Cosmos User Posts",
 		"action": "A Cosmos user's public posts, 40 per page, with type, date, caption, source link and author, and images or video",
-		"description": "A Cosmos user's public posts, 40 per page, with type, date, caption, source link and author, and images or video. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Posts carry the owner's username and, when Cosmos knows it, the original source link and author. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "A Cosmos user's public posts, 40 per page, with type, date, caption, source link and author, and images or video. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Posts carry the owner's username and, when Cosmos knows it, the original source link and author. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
 		"path": "/cosmos/user-posts",
 		"credits": 10,
 		"params": [
@@ -796,7 +796,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "creatorEmails",
 		"name": "Creator Emails",
 		"action": "Public contact emails for a creator, found from a handle: the profile's own text and links, the link-in-bio pages it points to and the homepages of the websites linked there, each email with the place it came from",
-		"description": "Public contact emails for a creator, found from a handle: the profile's own text and links, the link-in-bio pages it points to and the homepages of the websites linked there, each email with the place it came from. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The search has a 25 second budget. When it runs out after the profile loaded, you get the emails found so far with a warning and partial: true; a profile that does not load in time returns 504. An empty emails list is a normal answer (many creators publish none) and is still charged 10 credits. pages_checked counts the link-in-bio pages and websites that were read. Twitter reads need a scraper account on our side and can answer 503 when none is available; that answer is never charged. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "Public contact emails for a creator, found from a handle: the profile's own text and links, the link-in-bio pages it points to and the homepages of the websites linked there, each email with the place it came from. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The search has a 25 second budget. When it runs out after the profile loaded, you get the emails found so far with a warning and partial: true; a profile that does not load in time is a 502 UPSTREAM_ERROR, which is not charged. An empty emails list is a normal answer (many creators publish none) and is still charged 10 credits. pages_checked counts the link-in-bio pages and websites that were read. Twitter reads need a scraper account on our side, so the answer can be a 502 UPSTREAM_ERROR when none is available; that answer is never charged.",
 		"path": "/social-profiles/emails",
 		"credits": 10,
 		"params": [
@@ -817,12 +817,66 @@ export const operations: GeneratedOperation[] = [
 		]
 	},
 	{
+		"resource": "forexFactory",
+		"resourceName": "Forex Factory",
+		"value": "forexfactoryCalendar",
+		"name": "Forex Factory Calendar",
+		"action": "Events from the Forex Factory calendar: date and time, currency and country, impact, actual, forecast and previous values (with revisions), how the actual compared with the forecast, and link",
+		"description": "Events from the Forex Factory calendar: date and time, currency and country, impact, actual, forecast and previous values (with revisions), how the actual compared with the forecast, and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). from and to are days, both included; the default is today and the next 6 days, and a range can span at most 31 days. All-day events (holidays) carry their market's morning, so in UTC a New Zealand or Australian holiday falls on the day before its local date: ask with that market's timezone for local dates. A range with no matching events answers an empty list.",
+		"path": "/forexfactory/calendar",
+		"credits": 10,
+		"params": [
+			{
+				"name": "from",
+				"displayName": "First day as YYYY-MM-DD, in timezone",
+				"description": "First day as YYYY-MM-DD, in timezone. Defaults to today.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "to",
+				"displayName": "Last day as YYYY-MM-DD, in timezone",
+				"description": "Last day as YYYY-MM-DD, in timezone. Defaults to 6 days after from.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "currency",
+				"displayName": "Only these currencies, comma separated: AUD, CAD, CHF, CNY, EUR, GBP, JPY, NZD, USD, ALL",
+				"description": "Only these currencies, comma separated: AUD, CAD, CHF, CNY, EUR, GBP, JPY, NZD, USD, ALL.",
+				"required": false,
+				"example": "USD"
+			},
+			{
+				"name": "impact",
+				"displayName": "Only these impact levels, comma separated: high, medium, low, holiday",
+				"description": "Only these impact levels, comma separated: high, medium, low, holiday.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "query",
+				"displayName": "Only events whose title contains this text, like cpi",
+				"description": "Only events whose title contains this text, like cpi.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "timezone",
+				"displayName": "An IANA time zone name like America/New_York",
+				"description": "An IANA time zone name like America/New_York. Days and times use it. Defaults to UTC.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
 		"resource": "github",
 		"resourceName": "GitHub",
 		"value": "githubContributions",
 		"name": "GitHub Contributions",
 		"action": "A user's last year of contributions: the total and a count and level for each day",
-		"description": "A user's last year of contributions: the total and a count and level for each day. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "A user's last year of contributions: the total and a count and level for each day. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/github/contributions",
 		"credits": 10,
 		"params": [
@@ -841,7 +895,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "githubTrendingDevelopers",
 		"name": "GitHub Trending Developers",
 		"action": "The developers trending on GitHub today, this week or this month, optionally for one language, with the popular repository that put them there",
-		"description": "The developers trending on GitHub today, this week or this month, optionally for one language, with the popular repository that put them there. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "The developers trending on GitHub today, this week or this month, optionally for one language, with the popular repository that put them there. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/github/trending/developers",
 		"credits": 10,
 		"params": [
@@ -867,7 +921,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "githubTrending",
 		"name": "GitHub Trending Repositories",
 		"action": "The repositories trending on GitHub today, this week or this month, optionally for one language: rank, description, stars gained and totals",
-		"description": "The repositories trending on GitHub today, this week or this month, optionally for one language: rank, description, stars gained and totals. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "The repositories trending on GitHub today, this week or this month, optionally for one language: rank, description, stars gained and totals. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/github/trending",
 		"credits": 10,
 		"params": [
@@ -893,7 +947,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "googleAdsAd",
 		"name": "Google Ads Transparency Ad",
 		"action": "One ad from the Google Ads Transparency Center: advertiser, format, last shown, regions shown and every variation with its image",
-		"description": "One ad from the Google Ads Transparency Center: advertiser, format, last shown, regions shown and every variation with its image. Get both ids from the ads endpoint. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"description": "One ad from the Google Ads Transparency Center: advertiser, format, last shown, regions shown and every variation with its image. Get both ids from the ads endpoint. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/google/ads-transparency/ad",
 		"credits": 10,
 		"params": [
@@ -966,7 +1020,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "googleAdsAdvertisers",
 		"name": "Google Ads Transparency Advertisers",
 		"action": "Advertisers in the Google Ads Transparency Center whose name matches a search: advertiser id, name, country and ad count",
-		"description": "Advertisers in the Google Ads Transparency Center whose name matches a search: advertiser id, name, country and ad count. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"description": "Advertisers in the Google Ads Transparency Center whose name matches a search: advertiser id, name, country and ad count. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/google/ads-transparency/advertisers",
 		"credits": 10,
 		"params": [
@@ -1004,7 +1058,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "googleFinance",
 		"name": "Google Finance",
 		"action": "A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs",
-		"description": "A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs. Costs 20 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"description": "A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs. Costs 20 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/google/finance",
 		"credits": 20,
 		"params": [
@@ -1229,7 +1283,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "googleGoto",
 		"name": "Google Link Resolver",
 		"action": "The address a Google result link points to",
-		"description": "The address a Google result link points to. Send a google.com /goto or /url link and get the destination, the last HTTP status and the number of hops. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The destination page itself is never requested, only Google's redirect. A /url?q= link is decoded without a request. The whole chain has a 25 second limit. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails is not charged.",
+		"description": "The address a Google result link points to. Send a google.com /goto or /url link and get the destination, the last HTTP status and the number of hops. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The destination page itself is never requested, only Google's redirect. A /url?q= link is decoded without a request. The whole chain has a 25 second limit.",
 		"path": "/google/goto",
 		"credits": 10,
 		"params": [
@@ -1427,7 +1481,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "googlePatentDetails",
 		"name": "Google Patent Details",
 		"action": "One patent in full: title, abstract, claims, description, inventors, assignees, dates, PDF link, citations and the patents that cite it",
-		"description": "One patent in full: title, abstract, claims, description, inventors, assignees, dates, PDF link, citations and the patents that cite it. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"description": "One patent in full: title, abstract, claims, description, inventors, assignees, dates, PDF link, citations and the patents that cite it. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/google/patents/details",
 		"credits": 10,
 		"params": [
@@ -1577,7 +1631,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "googlePlayApp",
 		"name": "Google Play App",
 		"action": "A Google Play app's details: title, developer, description, rating, reviews, installs, price, version, updated date and screenshots",
-		"description": "A Google Play app's details: title, developer, description, rating, reviews, installs, price, version, updated date and screenshots. Costs 20 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"description": "A Google Play app's details: title, developer, description, rating, reviews, installs, price, version, updated date and screenshots. Costs 20 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/google/play/app",
 		"credits": 20,
 		"params": [
@@ -1671,7 +1725,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "googlePlaySearch",
 		"name": "Google Play Search",
 		"action": "Google Play apps matching a search: app id, title, developer, icon, rating and price",
-		"description": "Google Play apps matching a search: app id, title, developer, icon, rating and price. Costs 20 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"description": "Google Play apps matching a search: app id, title, developer, icon, rating and price. Costs 20 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/google/play/search",
 		"credits": 20,
 		"params": [
@@ -1765,7 +1819,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "googleSearchLight",
 		"name": "Google Search Light",
 		"action": "Google's organic web results only, from its lighter results page: position, title, link, domain and snippet",
-		"description": "Google's organic web results only, from its lighter results page: position, title, link, domain and snippet. No ads, answer boxes or related searches. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Read through a paid unblocker, so a call can take about 20 seconds. The time limit is 70 seconds.",
+		"description": "Google's organic web results only, from its lighter results page: position, title, link, domain and snippet. No ads, answer boxes or related searches. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Read through a paid unblocker, so a call can take about 20 seconds.",
 		"path": "/google/search/light",
 		"credits": 25,
 		"params": [
@@ -1778,8 +1832,8 @@ export const operations: GeneratedOperation[] = [
 			},
 			{
 				"name": "page",
-				"displayName": "Results page, 1 to 10 (10 results per page)",
-				"description": "Results page, 1 to 10 (10 results per page). Defaults to 1.",
+				"displayName": "Results page, 1 to 3 (10 results per page; Google shows no more to visitors who are not signed in)",
+				"description": "Results page, 1 to 3 (10 results per page; Google shows no more to visitors who are not signed in). Defaults to 1.",
 				"required": false,
 				"example": ""
 			},
@@ -1824,7 +1878,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "googleTrendsAutocomplete",
 		"name": "Google Trends Autocomplete",
 		"action": "The topics Google Trends suggests for a search: each with its topic id, title and type",
-		"description": "The topics Google Trends suggests for a search: each with its topic id, title and type. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"description": "The topics Google Trends suggests for a search: each with its topic id, title and type. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/google/trends/autocomplete",
 		"credits": 10,
 		"params": [
@@ -1850,7 +1904,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "homeDepotProduct",
 		"name": "Home Depot Product",
 		"action": "One Home Depot product: title, brand, model, price, rating, reviews, UPC, store SKU, description, highlights, bullet points, categories, buyable and discontinued flags, and all images",
-		"description": "One Home Depot product: title, brand, model, price, rating, reviews, UPC, store SKU, description, highlights, bullet points, categories, buyable and discontinued flags, and all images. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send id or url. An unknown item is a 404. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"description": "One Home Depot product: title, brand, model, price, rating, reviews, UPC, store SKU, description, highlights, bullet points, categories, buyable and discontinued flags, and all images. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send id or url. An unknown item is a 404.",
 		"path": "/homedepot/product",
 		"credits": 10,
 		"params": [
@@ -1876,7 +1930,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "homeDepotSearch",
 		"name": "Home Depot Search",
 		"action": "Products on homedepot.com for a search: title, brand, model, price and original price, rating, review count, department, badges, image and link",
-		"description": "Products on homedepot.com for a search: title, brand, model, price and original price, rating, review count, department, badges, image and link. 24 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Some searches open a Home Depot category page instead of a results page (type is category in the answer). Category pages have 12 products a page (page_size in the answer); a department page that lists its own products has page 1 only, and page 2 or later is a 400. Home Depot answers only on US residential exits, which is why this costs the proxied tier. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"description": "Products on homedepot.com for a search: title, brand, model, price and original price, rating, review count, department, badges, image and link. 24 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Some searches open a Home Depot category page instead of a results page (type is category in the answer). Category pages have 12 products a page (page_size in the answer); a department page that lists its own products has page 1 only, and page 2 or later is a 502 UPSTREAM_ERROR, which is not charged. Home Depot answers only on US residential exits, which is why this costs the proxied tier.",
 		"path": "/homedepot/search",
 		"credits": 10,
 		"params": [
@@ -1902,7 +1956,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "idealistaSearch",
 		"name": "Idealista Search",
 		"action": "Homes for sale or rent in Spain from Idealista: price, price per m², rooms, size, details, description, agency, link and photos",
-		"description": "Homes for sale or rent in Spain from Idealista: price, price per m², rooms, size, details, description, agency, link and photos. 30 homes a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send location or url, not both. Each page is one call, charged separately. Idealista answers only on Spanish residential exits, which is why this costs the proxied tier. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"description": "Homes for sale or rent in Spain from Idealista: price, price per m², rooms, size, details, description, agency, link and photos. 30 homes a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send location or url, not both. Each page is one call, charged separately. Idealista answers only on Spanish residential exits, which is why this costs the proxied tier.",
 		"path": "/idealista/search",
 		"credits": 10,
 		"params": [
@@ -1939,12 +1993,38 @@ export const operations: GeneratedOperation[] = [
 	{
 		"resource": "instagram",
 		"resourceName": "Instagram",
+		"value": "instagramExplore",
+		"name": "Instagram Explore",
+		"action": "The sections of Instagram's logged-out explore page: trending keywords with post counts and a featured reel, celebrity profiles and browse categories",
+		"description": "The sections of Instagram's logged-out explore page: trending keywords with post counts and a featured reel, celebrity profiles and browse categories. Without a section, each section's first 12; with one, that section 12 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). What Instagram shows depends on where the visitor is; these come from our server's location. Each page is one call, charged separately.",
+		"path": "/instagram/explore",
+		"credits": 10,
+		"params": [
+			{
+				"name": "section",
+				"displayName": "One section to page through: trending_now, entertainment, celebrities, browse_categories, get_inspired, learn_something_new, shop_the_trends, trending_month",
+				"description": "One section to page through: trending_now, entertainment, celebrities, browse_categories, get_inspired, learn_something_new, shop_the_trends, trending_month.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "cursor",
+				"displayName": "With section: the next_cursor from the previous page",
+				"description": "With section: the next_cursor from the previous page.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "instagram",
+		"resourceName": "Instagram",
 		"value": "instagramHighlightViewer",
 		"name": "Instagram Highlights",
 		"action": "Browse a profile's Instagram highlights and the stories inside them",
-		"description": "Browse a profile's Instagram highlights and the stories inside them. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Photo and video links come from Instagram's own servers and may stop working after a while, so open them while you need them. A private account may show no highlights.",
+		"description": "Browse a profile's Instagram highlights and the stories inside them. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Photo and video links come from Instagram's own servers and may stop working after a while, so open them while you need them. A private account may show no highlights.",
 		"path": "/instagram/highlights",
-		"credits": 50,
+		"credits": 10,
 		"params": [
 			{
 				"name": "username",
@@ -1961,9 +2041,9 @@ export const operations: GeneratedOperation[] = [
 		"value": "instagramProfileViewer",
 		"name": "Instagram Profile",
 		"action": "View the public stats, bio and links of an Instagram profile",
-		"description": "View the public stats, bio and links of an Instagram profile. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Private accounts show their public header only. Counts are a snapshot and can differ slightly from the app.",
+		"description": "View the public stats, bio and links of an Instagram profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Private accounts show their public header only. Counts are a snapshot and can differ slightly from the app.",
 		"path": "/instagram/profile",
-		"credits": 50,
+		"credits": 10,
 		"params": [
 			{
 				"name": "username",
@@ -1980,9 +2060,9 @@ export const operations: GeneratedOperation[] = [
 		"value": "instagramUsernameChecker",
 		"name": "Instagram Username Availability",
 		"action": "See if an Instagram username is free, or who has it",
-		"description": "See if an Instagram username is free, or who has it. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public Instagram data at the time of the search. A name shown as available can still be blocked by Instagram at sign-up.",
+		"description": "See if an Instagram username is free, or who has it. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public Instagram data at the time of the search. A name shown as available can still be blocked by Instagram at sign-up.",
 		"path": "/instagram/username/check",
-		"credits": 50,
+		"credits": 10,
 		"params": [
 			{
 				"name": "username",
@@ -1994,12 +2074,66 @@ export const operations: GeneratedOperation[] = [
 		]
 	},
 	{
+		"resource": "investingCom",
+		"resourceName": "Investing.com",
+		"value": "investingEconomicCalendar",
+		"name": "Investing.com Economic Calendar",
+		"action": "Economic events from Investing.com's calendar: time, country and currency, event and category, importance, reference period, actual, forecast and previous values (with revisions), how the actual compared with the forecast, source and link",
+		"description": "Economic events from Investing.com's calendar: time, country and currency, event and category, importance, reference period, actual, forecast and previous values (with revisions), how the actual compared with the forecast, source and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). from and to are days, both included; the default is today and the next 6 days, and a range can span at most 31 days. Events come in time order; next_cursor is null on the last page. Each page is one call, charged separately. A range with no matching events answers an empty list.",
+		"path": "/investing/economic-calendar",
+		"credits": 10,
+		"params": [
+			{
+				"name": "from",
+				"displayName": "First day (UTC) as YYYY-MM-DD",
+				"description": "First day (UTC) as YYYY-MM-DD. Defaults to today.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "to",
+				"displayName": "Last day (UTC) as YYYY-MM-DD",
+				"description": "Last day (UTC) as YYYY-MM-DD. Defaults to 6 days after from.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "country",
+				"displayName": "Countries as two-letter codes, comma separated, like US,GB",
+				"description": "Countries as two-letter codes, comma separated, like US,GB. EU, G7 and G20 work too.",
+				"required": false,
+				"example": "US"
+			},
+			{
+				"name": "importance",
+				"displayName": "Only these importance levels, comma separated: low, medium, high",
+				"description": "Only these importance levels, comma separated: low, medium, high.",
+				"required": false,
+				"example": "high"
+			},
+			{
+				"name": "limit",
+				"displayName": "Events per page, 1 to 500",
+				"description": "Events per page, 1 to 500. Defaults to 100.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "cursor",
+				"displayName": "The next_cursor of the previous page, for the next page",
+				"description": "The next_cursor of the previous page, for the next page.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
 		"resource": "kleinanzeigen",
 		"resourceName": "Kleinanzeigen",
 		"value": "kleinanzeigenSearch",
 		"name": "Kleinanzeigen Search",
 		"action": "Classified ads on Kleinanzeigen (Germany, formerly eBay Kleinanzeigen) by keywords: title, price, location, date, description snippet, photo and link",
-		"description": "Classified ads on Kleinanzeigen (Germany, formerly eBay Kleinanzeigen) by keywords: title, price, location, date, description snippet, photo and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"description": "Classified ads on Kleinanzeigen (Germany, formerly eBay Kleinanzeigen) by keywords: title, price, location, date, description snippet, photo and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
 		"path": "/kleinanzeigen/search",
 		"credits": 10,
 		"params": [
@@ -2053,7 +2187,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "kwaiPost",
 		"name": "Kwai Post",
 		"action": "One Kwai post: caption, hashtags, date, views, likes, comments, shares, length, size, cover, video link and author",
-		"description": "One Kwai post: caption, hashtags, date, views, likes, comments, shares, length, size, cover, video link and author. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The video and cover links are Kwai CDN links: save the file if you need it, do not rely on the link staying valid. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "One Kwai post: caption, hashtags, date, views, likes, comments, shares, length, size, cover, video link and author. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The video and cover links are Kwai CDN links: save the file if you need it, do not rely on the link staying valid.",
 		"path": "/kwai/post",
 		"credits": 10,
 		"params": [
@@ -2072,7 +2206,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "kwaiPosts",
 		"name": "Kwai Posts",
 		"action": "A Kwai account's posts, 20 per page, newest first, with caption, hashtags, date, views, likes, comments, shares, size, cover and video link",
-		"description": "A Kwai account's posts, 20 per page, newest first, with caption, hashtags, date, views, likes, comments, shares, size, cover and video link. Pinned post ids are listed separately, on the first page only. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A private account's posts are answered with an error and are not charged. The video and cover links are Kwai CDN links: save the file if you need it, do not rely on the link staying valid. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "A Kwai account's posts, 20 per page, newest first, with caption, hashtags, date, views, likes, comments, shares, size, cover and video link. Pinned post ids are listed separately, on the first page only. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A private account's posts are answered with an error and are not charged. The video and cover links are Kwai CDN links: save the file if you need it, do not rely on the link staying valid. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
 		"path": "/kwai/posts",
 		"credits": 10,
 		"params": [
@@ -2098,7 +2232,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "kwaiProfile",
 		"name": "Kwai Profile",
 		"action": "A Kwai profile: name, bio, avatar, verification, whether it is private, and follower, following, like and post counts",
-		"description": "A Kwai profile: name, bio, avatar, verification, whether it is private, and follower, following, like and post counts. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A private account still returns its profile, with private set to true. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "A Kwai profile: name, bio, avatar, verification, whether it is private, and follower, following, like and post counts. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A private account still returns its profile, with private set to true.",
 		"path": "/kwai/profile",
 		"credits": 10,
 		"params": [
@@ -2117,7 +2251,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "linkInBioPage",
 		"name": "Link in Bio",
 		"action": "A link-in-bio page from Linktree, Komi, Pillar or link.me: name, bio, avatar, verification, its links and its social profiles, in one shape for all four",
-		"description": "A link-in-bio page from Linktree, Komi, Pillar or link.me: name, bio, avatar, verification, its links and its social profiles, in one shape for all four. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each platform fills different fields: verified is always null on Komi, bio is always null on Pillar, and any page can come back with no links. The platform field says which one answered. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "A link-in-bio page from Linktree, Komi, Pillar or link.me: name, bio, avatar, verification, its links and its social profiles, in one shape for all four. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each platform fills different fields: verified is always null on Komi, bio is always null on Pillar, and any page can come back with no links. The platform field says which one answered. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
 		"path": "/linkinbio",
 		"credits": 10,
 		"params": [
@@ -2136,7 +2270,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "olxOffer",
 		"name": "OLX Offer",
 		"action": "One OLX ad in full: title, price, description, parameters (condition, brand, model and so on), location, seller and all photos",
-		"description": "One OLX ad in full: title, price, description, parameters (condition, brand, model and so on), location, seller and all photos. A removed ad is a 404. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send the country the ad is on; an id from another OLX site is a 404. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"description": "One OLX ad in full: title, price, description, parameters (condition, brand, model and so on), location, seller and all photos. A removed ad is a 404. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send the country the ad is on; an id from another OLX site is a 404.",
 		"path": "/olx/offer",
 		"credits": 10,
 		"params": [
@@ -2162,7 +2296,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "olxSearch",
 		"name": "OLX Search",
 		"action": "Classified ads on OLX (Poland, Romania, Portugal, Bulgaria, Ukraine, Kazakhstan) by keywords or category: title, price, location, date, seller, photos and link",
-		"description": "Classified ads on OLX (Poland, Romania, Portugal, Bulgaria, Ukraine, Kazakhstan) by keywords or category: title, price, location, date, seller, photos and link. 40 ads a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send query, category_id or both. Each page is one call, charged separately. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"description": "Classified ads on OLX (Poland, Romania, Portugal, Bulgaria, Ukraine, Kazakhstan) by keywords or category: title, price, location, date, seller, photos and link. 40 ads a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send query, category_id or both. Each page is one call, charged separately.",
 		"path": "/olx/search",
 		"credits": 10,
 		"params": [
@@ -2223,7 +2357,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "pinterestBoard",
 		"name": "Pinterest Board",
 		"action": "A Pinterest board's details (owner, pin count, followers, sections, cover) and its pins, with a cursor for more",
-		"description": "A Pinterest board's details (owner, pin count, followers, sections, cover) and its pins, with a cursor for more. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Logged-out Pinterest gives these pins an obfuscated e1_ id and no url, so they usually carry no url and an id that /pinterest/pin cannot use. That route needs a pin link from elsewhere. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "A Pinterest board's details (owner, pin count, followers, sections, cover) and its pins, with a cursor for more. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Logged-out Pinterest gives these pins an obfuscated e1_ id and no url, so they usually carry no url and an id that /pinterest/pin cannot use. That route needs a pin link from elsewhere. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
 		"path": "/pinterest/board",
 		"credits": 10,
 		"params": [
@@ -2249,7 +2383,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "pinterestBoards",
 		"name": "Pinterest Boards",
 		"action": "The boards of a Pinterest user, about 25 per page, with pin counts, followers and cover image",
-		"description": "The boards of a Pinterest user, about 25 per page, with pin counts, followers and cover image. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "The boards of a Pinterest user, about 25 per page, with pin counts, followers and cover image. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
 		"path": "/pinterest/boards",
 		"credits": 10,
 		"params": [
@@ -2275,7 +2409,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "pinterestPin",
 		"name": "Pinterest Pin",
 		"action": "One Pinterest pin: title, description, image, video, outbound link, saves, comments, pinner and board",
-		"description": "One Pinterest pin: title, description, image, video, outbound link, saves, comments, pinner and board. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "One Pinterest pin: title, description, image, video, outbound link, saves, comments, pinner and board. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/pinterest/pin",
 		"credits": 10,
 		"params": [
@@ -2294,7 +2428,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "pinterestProfile",
 		"name": "Pinterest Profile",
 		"action": "A Pinterest profile: name, about text, avatar, website, follower, following, pin and board counts, and monthly views",
-		"description": "A Pinterest profile: name, about text, avatar, website, follower, following, pin and board counts, and monthly views. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "A Pinterest profile: name, about text, avatar, website, follower, following, pin and board counts, and monthly views. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/pinterest/profile",
 		"credits": 10,
 		"params": [
@@ -2313,7 +2447,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "pinterestSearch",
 		"name": "Pinterest Search",
 		"action": "Pins matching a search, about 15 to 25 per page: image, title, description, link, pinner and reaction count, with a cursor for more",
-		"description": "Pins matching a search, about 15 to 25 per page: image, title, description, link, pinner and reaction count, with a cursor for more. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Logged-out Pinterest gives these pins an obfuscated e1_ id and no url, so they usually carry no url and an id that /pinterest/pin cannot use. That route needs a pin link from elsewhere. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "Pins matching a search, about 15 to 25 per page: image, title, description, link, pinner and reaction count, with a cursor for more. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Logged-out Pinterest gives these pins an obfuscated e1_ id and no url, so they usually carry no url and an id that /pinterest/pin cannot use. That route needs a pin link from elsewhere. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
 		"path": "/pinterest/search",
 		"credits": 10,
 		"params": [
@@ -2339,7 +2473,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "pinterestTopic",
 		"name": "Pinterest Topic",
 		"action": "A Pinterest idea topic: followers, breadcrumbs, refinements, related topics, trending searches and related boards",
-		"description": "A Pinterest idea topic: followers, breadcrumbs, refinements, related topics, trending searches and related boards. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "A Pinterest idea topic: followers, breadcrumbs, refinements, related topics, trending searches and related boards. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/pinterest/topic",
 		"credits": 10,
 		"params": [
@@ -2358,7 +2492,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "pinterestUserPins",
 		"name": "Pinterest User Pins",
 		"action": "The pins a Pinterest user created, about 25 per page, newest first",
-		"description": "The pins a Pinterest user created, about 25 per page, newest first. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "The pins a Pinterest user created, about 25 per page, newest first. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
 		"path": "/pinterest/user-pins",
 		"credits": 10,
 		"params": [
@@ -2384,7 +2518,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "scholarPapersPaper",
 		"name": "Research Paper Details",
 		"action": "One paper in full: title, year, abstract, venue, citation count, open-access PDF link, DOI and other ids, authors, and up to 25 of the papers it cites",
-		"description": "One paper in full: title, year, abstract, venue, citation count, open-access PDF link, DOI and other ids, authors, and up to 25 of the papers it cites. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Data comes from OpenAlex (a DOI that OpenAlex lacks is filled in from Crossref), not from Google Scholar. The response fields follow an academic-graph shape (paperId, citationCount, externalIds, authors). A paper that cannot be found returns 404 and is not charged. The backend allows 30 requests a minute per IP, and the gateway has its own limit on top. Over either you get 429, which is not charged. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "One paper in full: title, year, abstract, venue, citation count, open-access PDF link, DOI and other ids, authors, and up to 25 of the papers it cites. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Data comes from OpenAlex (a DOI that OpenAlex lacks is filled in from Crossref), not from Google Scholar. The response fields follow an academic-graph shape (paperId, citationCount, externalIds, authors). A paper that cannot be found returns 404 and is not charged. The backend allows 30 requests a minute per IP, and the gateway has its own limit on top. Over the backend's limit the answer is a 502 UPSTREAM_ERROR, over the gateway's a 429 RATE_LIMITED; neither is charged.",
 		"path": "/scholar/papers/paper",
 		"credits": 10,
 		"params": [
@@ -2403,7 +2537,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "scholarPapersSearch",
 		"name": "Research Paper Search",
 		"action": "Search scholarly papers by keywords: title, year, abstract, venue, citation and reference counts, open-access PDF link, DOI and other ids, and authors",
-		"description": "Search scholarly papers by keywords: title, year, abstract, venue, citation and reference counts, open-access PDF link, DOI and other ids, and authors. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Data comes from OpenAlex (a DOI that OpenAlex lacks is filled in from Crossref), not from Google Scholar. The response fields follow an academic-graph shape (paperId, citationCount, externalIds, authors). Each page is one call, charged separately. total is the number of matches, and next is the offset of the following page (null on the last one). The backend allows 30 requests a minute per IP, and the gateway has its own limit on top. Over either you get 429, which is not charged. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "Search scholarly papers by keywords: title, year, abstract, venue, citation and reference counts, open-access PDF link, DOI and other ids, and authors. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Data comes from OpenAlex (a DOI that OpenAlex lacks is filled in from Crossref), not from Google Scholar. The response fields follow an academic-graph shape (paperId, citationCount, externalIds, authors). Each page is one call, charged separately. total is the number of matches, and next is the offset of the following page (null on the last one). The backend allows 30 requests a minute per IP, and the gateway has its own limit on top. Over the backend's limit the answer is a 502 UPSTREAM_ERROR, over the gateway's a 429 RATE_LIMITED; neither is charged.",
 		"path": "/scholar/papers/search",
 		"credits": 10,
 		"params": [
@@ -2450,7 +2584,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "scholarPapersAuthor",
 		"name": "Researcher Profile",
 		"action": "A researcher's profile: name, affiliations, paper and citation counts, h-index, ORCID and other ids, and their most cited papers",
-		"description": "A researcher's profile: name, affiliations, paper and citation counts, h-index, ORCID and other ids, and their most cited papers. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Data comes from OpenAlex (a DOI that OpenAlex lacks is filled in from Crossref), not from Google Scholar. The response fields follow an academic-graph shape (paperId, citationCount, externalIds, authors). An author that cannot be found returns 404 and is not charged. The backend allows 30 requests a minute per IP, and the gateway has its own limit on top. Over either you get 429, which is not charged. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "A researcher's profile: name, affiliations, paper and citation counts, h-index, ORCID and other ids, and their most cited papers. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Data comes from OpenAlex (a DOI that OpenAlex lacks is filled in from Crossref), not from Google Scholar. The response fields follow an academic-graph shape (paperId, citationCount, externalIds, authors). An author that cannot be found returns 404 and is not charged. The backend allows 30 requests a minute per IP, and the gateway has its own limit on top. Over the backend's limit the answer is a 502 UPSTREAM_ERROR, over the gateway's a 429 RATE_LIMITED; neither is charged.",
 		"path": "/scholar/papers/author",
 		"credits": 10,
 		"params": [
@@ -2476,7 +2610,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "scholarPapersAuthorSearch",
 		"name": "Researcher Search",
 		"action": "Find researchers by name: matching author profiles with their id, affiliations, paper and citation counts and h-index",
-		"description": "Find researchers by name: matching author profiles with their id, affiliations, paper and citation counts and h-index. Use the id with Researcher Profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Data comes from OpenAlex (a DOI that OpenAlex lacks is filled in from Crossref), not from Google Scholar. The response fields follow an academic-graph shape (paperId, citationCount, externalIds, authors). Returns one page only: there is no offset, so next is always null. The backend allows 30 requests a minute per IP, and the gateway has its own limit on top. Over either you get 429, which is not charged. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "Find researchers by name: matching author profiles with their id, affiliations, paper and citation counts and h-index. Use the id with Researcher Profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Data comes from OpenAlex (a DOI that OpenAlex lacks is filled in from Crossref), not from Google Scholar. The response fields follow an academic-graph shape (paperId, citationCount, externalIds, authors). Returns one page only: there is no offset, so next is always null. The backend allows 30 requests a minute per IP, and the gateway has its own limit on top. Over the backend's limit the answer is a 502 UPSTREAM_ERROR, over the gateway's a 429 RATE_LIMITED; neither is charged.",
 		"path": "/scholar/papers/author/search",
 		"credits": 10,
 		"params": [
@@ -2502,7 +2636,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "rumbleChannel",
 		"name": "Rumble Channel",
 		"action": "A Rumble channel: name, followers, verification and its videos, one page at a time, with length, date, views, likes, dislikes and comments",
-		"description": "A Rumble channel: name, followers, verification and its videos, one page at a time, with length, date, views, likes, dislikes and comments. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. has_next says whether another page exists. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "A Rumble channel: name, followers, verification and its videos, one page at a time, with length, date, views, likes, dislikes and comments. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. has_next says whether another page exists. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
 		"path": "/rumble/channel",
 		"credits": 10,
 		"params": [
@@ -2528,7 +2662,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "rumbleVideo",
 		"name": "Rumble Video",
 		"action": "One Rumble video: title, channel, length, resolution, thumbnail and embed link",
-		"description": "One Rumble video: title, channel, length, resolution, thumbnail and embed link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "One Rumble video: title, channel, length, resolution, thumbnail and embed link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/rumble/video",
 		"credits": 10,
 		"params": [
@@ -2618,14 +2752,90 @@ export const operations: GeneratedOperation[] = [
 		]
 	},
 	{
+		"resource": "shopify",
+		"resourceName": "Shopify",
+		"value": "shopifyStore",
+		"name": "Shopify Store Details",
+		"action": "A Shopify store's details: name, description, domains, shop id, location, currency, product and collection counts, countries it ships to, theme, detected apps, logo and contact details (emails, phones, address, social profiles)",
+		"description": "A Shopify store's details: name, description, domains, shop id, location, currency, product and collection counts, countries it ships to, theme, detected apps, logo and contact details (emails, phones, address, social profiles). Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Parts the store would not give us this time are named in unavailable instead of failing the call. A site that is not a Shopify store is a 404, and a store that blocks us is a 502; neither is charged.",
+		"path": "/shopify/store",
+		"credits": 10,
+		"params": [
+			{
+				"name": "store",
+				"displayName": "A Shopify store's domain like allbirds.com (a link to it works too)",
+				"description": "IP addresses and ports are refused.",
+				"required": true,
+				"example": "allbirds.com"
+			}
+		]
+	},
+	{
+		"resource": "shopify",
+		"resourceName": "Shopify",
+		"value": "shopifyStoreReport",
+		"name": "Shopify Store Report",
+		"action": "Everything in the store details, plus the technologies the store uses, its SimilarWeb traffic, a catalog summary (price range and median, share on sale, top product types and vendors) and an estimated monthly revenue range with the inputs behind it",
+		"description": "Everything in the store details, plus the technologies the store uses, its SimilarWeb traffic, a catalog summary (price range and median, share on sale, top product types and vendors) and an estimated monthly revenue range with the inputs behind it. Costs 20 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The revenue range is a rough estimate (monthly visits x a 1-3% conversion rate x 1 to 1.5 times the median product price) and is marked low confidence. Parts the store would not give us this time are named in unavailable instead of failing the call. A site that is not a Shopify store is a 404, and a store that blocks us is a 502; neither is charged.",
+		"path": "/shopify/store/report",
+		"credits": 20,
+		"params": [
+			{
+				"name": "store",
+				"displayName": "A Shopify store's domain like allbirds.com (a link to it works too)",
+				"description": "IP addresses and ports are refused.",
+				"required": true,
+				"example": "allbirds.com"
+			}
+		]
+	},
+	{
+		"resource": "similarweb",
+		"resourceName": "SimilarWeb",
+		"value": "similarwebSimilarSites",
+		"name": "Similar Sites",
+		"action": "Websites similar to a domain, competitors and online shops included: each with similarity score, monthly visits, rank, category and description",
+		"description": "Websites similar to a domain, competitors and online shops included: each with similarity score, monthly visits, rank, category and description. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A repeat call within 3 days may be served from our cache. A site SimilarWeb has no data for is a 404, which is not charged.",
+		"path": "/similarweb/similar-sites",
+		"credits": 10,
+		"params": [
+			{
+				"name": "domain",
+				"displayName": "A website's domain like nytimes.com (a link works too)",
+				"description": "IP addresses and ports are refused.",
+				"required": true,
+				"example": "allbirds.com"
+			}
+		]
+	},
+	{
+		"resource": "similarweb",
+		"resourceName": "SimilarWeb",
+		"value": "similarwebWebsite",
+		"name": "SimilarWeb Website Traffic",
+		"action": "A website's traffic from SimilarWeb: monthly visits for the last 3 months with change, bounce rate, pages per visit, visit length, global, country and category rank, traffic sources, top countries, audience, search and social traffic, competitors, company, category and description",
+		"description": "A website's traffic from SimilarWeb: monthly visits for the last 3 months with change, bounce rate, pages per visit, visit length, global, country and category rank, traffic sources, top countries, audience, search and social traffic, competitors, company, category and description. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Figures are SimilarWeb's monthly estimates (data_month); a repeat call within 3 days may be served from our cache. A site SimilarWeb has no data for is a 404, which is not charged.",
+		"path": "/similarweb/website",
+		"credits": 10,
+		"params": [
+			{
+				"name": "domain",
+				"displayName": "A website's domain like nytimes.com (a link works too)",
+				"description": "IP addresses and ports are refused.",
+				"required": true,
+				"example": "nytimes.com"
+			}
+		]
+	},
+	{
 		"resource": "snapchat",
 		"resourceName": "Snapchat",
 		"value": "snapchatProfileViewer",
 		"name": "Snapchat Profile",
 		"action": "See a public Snapchat profile without an account",
-		"description": "See a public Snapchat profile without an account. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles can be read. Private accounts show no data. Subscriber counts shown are the ones Snapchat publishes on the profile.",
+		"description": "See a public Snapchat profile without an account. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles can be read. Private accounts show no data. Subscriber counts shown are the ones Snapchat publishes on the profile.",
 		"path": "/snapchat/profile",
-		"credits": 50,
+		"credits": 10,
 		"params": [
 			{
 				"name": "username",
@@ -2642,7 +2852,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "snapchatSpotlight",
 		"name": "Snapchat Spotlight",
 		"action": "One Snapchat Spotlight video: creator, description, upload date, views, likes, comments, shares, recommends, video and thumbnail links, sound and topics",
-		"description": "One Snapchat Spotlight video: creator, description, upload date, views, likes, comments, shares, recommends, video and thumbnail links, sound and topics. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The description is Snapchat's own auto-generated summary of the video. The caption and transcript are null when the video has none. An id that does not exist returns 404. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "One Snapchat Spotlight video: creator, description, upload date, views, likes, comments, shares, recommends, video and thumbnail links, sound and topics. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The description is Snapchat's own auto-generated summary of the video. The caption and transcript are null when the video has none. An id that does not exist returns 404.",
 		"path": "/snapchat/spotlight",
 		"credits": 10,
 		"params": [
@@ -2661,7 +2871,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "snapchatSpotlightComments",
 		"name": "Snapchat Spotlight Comments",
 		"action": "The comments Snapchat shows a logged-out visitor under a Spotlight video: the total, and the first page (about 20 to 25) with text, author, likes, replies and time",
-		"description": "The comments Snapchat shows a logged-out visitor under a Spotlight video: the total, and the first page (about 20 to 25) with text, author, likes, replies and time. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only the first page is public: later pages are not available without the app, so has_more can be true while there is no way to read on. Author names are Snapchat display names. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "The comments Snapchat shows a logged-out visitor under a Spotlight video: the total, and the first page (about 20 to 25) with text, author, likes, replies and time. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only the first page is public: later pages are not available without the app, so has_more can be true while there is no way to read on. Author names are Snapchat display names. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
 		"path": "/snapchat/spotlight/comments",
 		"credits": 10,
 		"params": [
@@ -2680,7 +2890,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "soundcloudArtist",
 		"name": "SoundCloud Artist",
 		"action": "A SoundCloud profile: name, bio, city, avatar, follower, following, track, playlist and like counts, and verification",
-		"description": "A SoundCloud profile: name, bio, city, avatar, follower, following, track, playlist and like counts, and verification. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "A SoundCloud profile: name, bio, city, avatar, follower, following, track, playlist and like counts, and verification. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/soundcloud/artist",
 		"credits": 10,
 		"params": [
@@ -2699,7 +2909,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "soundcloudTrack",
 		"name": "SoundCloud Track",
 		"action": "One SoundCloud track: plays, likes, reposts, comments, downloads, genre, tags, length, label, license, release data and the artist",
-		"description": "One SoundCloud track: plays, likes, reposts, comments, downloads, genre, tags, length, label, license, release data and the artist. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "One SoundCloud track: plays, likes, reposts, comments, downloads, genre, tags, length, label, license, release data and the artist. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/soundcloud/track",
 		"credits": 10,
 		"params": [
@@ -2718,7 +2928,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "soundcloudTracks",
 		"name": "SoundCloud Tracks",
 		"action": "An artist's tracks, 20 per page, newest first, with plays, likes, reposts, comments and release data",
-		"description": "An artist's tracks, 20 per page, newest first, with plays, likes, reposts, comments and release data. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "An artist's tracks, 20 per page, newest first, with plays, likes, reposts, comments and release data. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
 		"path": "/soundcloud/tracks",
 		"credits": 10,
 		"params": [
@@ -2744,7 +2954,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "spotifyAlbum",
 		"name": "Spotify Album",
 		"action": "A Spotify album: name, label, release date, copyright, cover, artists and the track list",
-		"description": "A Spotify album: name, label, release date, copyright, cover, artists and the track list. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "A Spotify album: name, label, release date, copyright, cover, artists and the track list. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/spotify/album",
 		"credits": 10,
 		"params": [
@@ -2763,7 +2973,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "spotifyArtist",
 		"name": "Spotify Artist",
 		"action": "A Spotify artist: name, verification, followers, monthly listeners, world rank, biography, images, top cities, links, top tracks and latest release",
-		"description": "A Spotify artist: name, verification, followers, monthly listeners, world rank, biography, images, top cities, links, top tracks and latest release. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "A Spotify artist: name, verification, followers, monthly listeners, world rank, biography, images, top cities, links, top tracks and latest release. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/spotify/artist",
 		"credits": 10,
 		"params": [
@@ -2782,7 +2992,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "spotifyEpisodes",
 		"name": "Spotify Episodes",
 		"action": "A podcast's episodes, 50 per page, newest first, with title, description, date and length",
-		"description": "A podcast's episodes, 50 per page, newest first, with title, description, date and length. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Episodes of Spotify-exclusive shows can come back marked restricted. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "A podcast's episodes, 50 per page, newest first, with title, description, date and length. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Episodes of Spotify-exclusive shows can come back marked restricted. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
 		"path": "/spotify/episodes",
 		"credits": 10,
 		"params": [
@@ -2808,7 +3018,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "spotifyPlaylist",
 		"name": "Spotify Playlist",
 		"action": "A Spotify playlist: name, description, owner, followers, cover and its tracks, 100 per page",
-		"description": "A Spotify playlist: name, description, owner, followers, cover and its tracks, 100 per page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "A Spotify playlist: name, description, owner, followers, cover and its tracks, 100 per page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
 		"path": "/spotify/playlist",
 		"credits": 10,
 		"params": [
@@ -2834,7 +3044,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "spotifyPodcast",
 		"name": "Spotify Podcast",
 		"action": "A Spotify podcast: name, publisher, description, rating and rating count, topics and cover",
-		"description": "A Spotify podcast: name, publisher, description, rating and rating count, topics and cover. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "A Spotify podcast: name, publisher, description, rating and rating count, topics and cover. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/spotify/podcast",
 		"credits": 10,
 		"params": [
@@ -2853,7 +3063,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "spotifySearch",
 		"name": "Spotify Search",
 		"action": "Search Spotify for tracks, artists, albums, playlists, podcasts and episodes",
-		"description": "Search Spotify for tracks, artists, albums, playlists, podcasts and episodes. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "Search Spotify for tracks, artists, albums, playlists, podcasts and episodes. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
 		"path": "/spotify/search",
 		"credits": 10,
 		"params": [
@@ -2886,7 +3096,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "spotifyTrack",
 		"name": "Spotify Track",
 		"action": "One Spotify track: play count, length, explicit flag, track number, artists and album",
-		"description": "One Spotify track: play count, length, explicit flag, track number, artists and album. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). play_count can be null for some tracks. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "One Spotify track: play count, length, explicit flag, track number, artists and album. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). play_count can be null for some tracks.",
 		"path": "/spotify/track",
 		"credits": 10,
 		"params": [
@@ -2905,7 +3115,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "telegramChannel",
 		"name": "Telegram Channel",
 		"action": "A public Telegram channel: title, description, photo, exact subscriber count and verification",
-		"description": "A public Telegram channel: title, description, photo, exact subscriber count and verification. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public channels with a web preview work. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "A public Telegram channel: title, description, photo, exact subscriber count and verification. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public channels with a web preview work.",
 		"path": "/telegram/channel",
 		"credits": 10,
 		"params": [
@@ -2924,7 +3134,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "telegramPost",
 		"name": "Telegram Post",
 		"action": "One post of a public channel: text, date, views (the rounded figure Telegram shows, with views_text), author, forwarded-from, reply, media and link preview",
-		"description": "One post of a public channel: text, date, views (the rounded figure Telegram shows, with views_text), author, forwarded-from, reply, media and link preview. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "One post of a public channel: text, date, views (the rounded figure Telegram shows, with views_text), author, forwarded-from, reply, media and link preview. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/telegram/post",
 		"credits": 10,
 		"params": [
@@ -2943,7 +3153,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "telegramPosts",
 		"name": "Telegram Posts",
 		"action": "A public channel's newest posts, 20 per page, with text, date, views, media and link preview",
-		"description": "A public channel's newest posts, 20 per page, with text, date, views, media and link preview. Views are the rounded figure Telegram shows (like \"2.49M\"), and views_text holds that text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "A public channel's newest posts, 20 per page, with text, date, views, media and link preview. Views are the rounded figure Telegram shows (like \"2.49M\"), and views_text holds that text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
 		"path": "/telegram/posts",
 		"credits": 10,
 		"params": [
@@ -2964,14 +3174,262 @@ export const operations: GeneratedOperation[] = [
 		]
 	},
 	{
+		"resource": "threads",
+		"resourceName": "Threads",
+		"value": "threadsPost",
+		"name": "Threads Post",
+		"action": "One Threads post with its text, time, counts, images, videos and link, plus the first page of replies",
+		"description": "One Threads post with its text, time, counts, images, videos and link, plus the first page of replies. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only the first page of replies; has_more_replies says whether there are more. A deleted or unknown post is a 404.",
+		"path": "/threads/post",
+		"credits": 10,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "A Threads post link: https://www.threads.com/@<user>/post/<code> (threads.net works too)",
+				"description": "",
+				"required": true,
+				"example": "https://www.threads.com/@zuck/post/Dgps-VkkfXs"
+			}
+		]
+	},
+	{
+		"resource": "threads",
+		"resourceName": "Threads",
+		"value": "threadsPosts",
+		"name": "Threads Posts",
+		"action": "A public Threads profile and its latest posts (about 15) with text, time, likes, replies, reposts, quotes, images, videos and links",
+		"description": "A public Threads profile and its latest posts (about 15) with text, time, likes, replies, reposts, quotes, images, videos and links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Threads shows logged-out visitors only the latest ~15 posts, so there is no next page. A private account returns the profile with no posts.",
+		"path": "/threads/posts",
+		"credits": 10,
+		"params": [
+			{
+				"name": "username",
+				"displayName": "A Threads username like zuck (a leading @ is fine), or a threads.com profile link",
+				"description": "",
+				"required": true,
+				"example": "zuck"
+			}
+		]
+	},
+	{
+		"resource": "threads",
+		"resourceName": "Threads",
+		"value": "threadsProfile",
+		"name": "Threads Profile",
+		"action": "A public Threads profile: name, bio, bio links, follower count, verified and private flags, and profile picture",
+		"description": "A public Threads profile: name, bio, bio links, follower count, verified and private flags, and profile picture. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown account is a 404.",
+		"path": "/threads/profile",
+		"credits": 10,
+		"params": [
+			{
+				"name": "username",
+				"displayName": "A Threads username like zuck (a leading @ is fine), or a threads.com profile link",
+				"description": "",
+				"required": true,
+				"example": "zuck"
+			}
+		]
+	},
+	{
+		"resource": "threads",
+		"resourceName": "Threads",
+		"value": "threadsSearch",
+		"name": "Threads Search",
+		"action": "Top Threads posts for a keyword, with author, text, time, counts and media",
+		"description": "Top Threads posts for a keyword, with author, text, time, counts and media. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Top results only: Threads gives logged-out visitors no recent tab and no next page.",
+		"path": "/threads/search",
+		"credits": 10,
+		"params": [
+			{
+				"name": "query",
+				"displayName": "Search words, up to 200 characters",
+				"description": "",
+				"required": true,
+				"example": "openai"
+			}
+		]
+	},
+	{
+		"resource": "tiktok",
+		"resourceName": "TikTok",
+		"value": "tiktokAdsAdvertisers",
+		"name": "TikTok Ad Library Advertisers",
+		"action": "Advertisers in TikTok's Ad Library whose name matches a search, with their advertiser ids",
+		"description": "Advertisers in TikTok's Ad Library whose name matches a search, with their advertiser ids. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). TikTok's Ad Library covers ads shown in the EU, EEA, UK, Switzerland, Turkey and Brazil only.",
+		"path": "/tiktok/ads/advertisers",
+		"credits": 10,
+		"params": [
+			{
+				"name": "query",
+				"displayName": "Search words, up to 100 characters",
+				"description": "",
+				"required": true,
+				"example": "nike"
+			},
+			{
+				"name": "region",
+				"displayName": "Ad Library region, a country code: AT, BE, BG, BR, CH, CY, CZ, DE, DK, EE, ES, FI, FR, GB, GR, HR, HU, IE, IS, IT, LI, LT, LU, LV, MT, NL, NO, PL, PT, RO, SE, SI, SK, TR",
+				"description": "Ad Library region, a country code: AT, BE, BG, BR, CH, CY, CZ, DE, DK, EE, ES, FI, FR, GB, GR, HR, HU, IE, IS, IT, LI, LT, LU, LV, MT, NL, NO, PL, PT, RO, SE, SI, SK, TR. Defaults to FR.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "tiktok",
+		"resourceName": "TikTok",
+		"value": "tiktokAdsSearch",
+		"name": "TikTok Ad Library Search",
+		"action": "Ads from TikTok's Ad Library matching a keyword or advertiser, newest shown first, 12 a page, with advertiser, caption, first and last shown dates, reach, videos and images",
+		"description": "Ads from TikTok's Ad Library matching a keyword or advertiser, newest shown first, 12 a page, with advertiser, caption, first and last shown dates, reach, videos and images. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Leave query out for every ad in the region. The first call in a while can take up to about a minute (it opens a new Ad Library session); later ones take about 3 seconds. TikTok's Ad Library covers ads shown in the EU, EEA, UK, Switzerland, Turkey and Brazil only. Runs a real browser on our side. When every browser is busy the answer is a 502 UPSTREAM_ERROR, which is not charged. Each page is one call, charged separately.",
+		"path": "/tiktok/ads/search",
+		"credits": 10,
+		"params": [
+			{
+				"name": "query",
+				"displayName": "Search words, up to 100 characters",
+				"description": "Search words, up to 100 characters.",
+				"required": false,
+				"example": "nike"
+			},
+			{
+				"name": "region",
+				"displayName": "Ad Library region, a country code: AT, BE, BG, BR, CH, CY, CZ, DE, DK, EE, ES, FI, FR, GB, GR, HR, HU, IE, IS, IT, LI, LT, LU, LV, MT, NL, NO, PL, PT, RO, SE, SI, SK, TR",
+				"description": "Ad Library region, a country code: AT, BE, BG, BR, CH, CY, CZ, DE, DK, EE, ES, FI, FR, GB, GR, HR, HU, IE, IS, IT, LI, LT, LU, LV, MT, NL, NO, PL, PT, RO, SE, SI, SK, TR. Defaults to FR.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "days",
+				"displayName": "Ads shown in the last 1 to 365 days",
+				"description": "Ads shown in the last 1 to 365 days. Defaults to 30.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "cursor",
+				"displayName": "The next_cursor from the previous page",
+				"description": "The next_cursor from the previous page. It contains + and /, so URL-encode it.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "tiktok",
+		"resourceName": "TikTok",
+		"value": "tiktokCollections",
+		"name": "TikTok Collections",
+		"action": "A public TikTok account's public collections (saved-video folders) with name, video count, cover and link, 20 a page",
+		"description": "A public TikTok account's public collections (saved-video folders) with name, video count, cover and link, 20 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A private account is a 502 UPSTREAM_ERROR and an unknown one a 404; neither is charged. Each page is one call, charged separately.",
+		"path": "/tiktok/collections",
+		"credits": 10,
+		"params": [
+			{
+				"name": "username",
+				"displayName": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link",
+				"description": "",
+				"required": true,
+				"example": "tiktok"
+			},
+			{
+				"name": "cursor",
+				"displayName": "The next_cursor from the previous page",
+				"description": "The next_cursor from the previous page. Defaults to 0 (the first page).",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "tiktok",
+		"resourceName": "TikTok",
+		"value": "tiktokCommentReplies",
+		"name": "TikTok Comment Replies",
+		"action": "Replies to one TikTok comment with text, time, likes and author, up to 50 a page",
+		"description": "Replies to one TikTok comment with text, time, likes and author, up to 50 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
+		"path": "/tiktok/comments/replies",
+		"credits": 10,
+		"params": [
+			{
+				"name": "video_id",
+				"displayName": "The numeric video id",
+				"description": "",
+				"required": true,
+				"example": "7716662698146073886"
+			},
+			{
+				"name": "comment_id",
+				"displayName": "The id of a comment from the comments endpoint",
+				"description": "",
+				"required": true,
+				"example": "7716761056069354254"
+			},
+			{
+				"name": "count",
+				"displayName": "Comments per page, 1 to 50",
+				"description": "Comments per page, 1 to 50. Defaults to 20.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "cursor",
+				"displayName": "The next_cursor from the previous page, 0 to 5000",
+				"description": "The next_cursor from the previous page, 0 to 5000. Defaults to 0.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "tiktok",
+		"resourceName": "TikTok",
+		"value": "tiktokComments",
+		"name": "TikTok Comments",
+		"action": "Comments on a TikTok video with text, time, likes, reply count, language and author, up to 50 a page",
+		"description": "Comments on a TikTok video with text, time, likes, reply count, language and author, up to 50 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or video_id. For a photo post send video_id: its /photo/ link is refused. An unknown video, or one with comments turned off, answers an empty list. Each page is one call, charged separately.",
+		"path": "/tiktok/comments",
+		"credits": 10,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "A TikTok video link (tiktok.com/@user/video/<id>) or a short link (vm.tiktok.com/<code>)",
+				"description": "A TikTok video link (tiktok.com/@user/video/<id>) or a short link (vm.tiktok.com/<code>).",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "video_id",
+				"displayName": "Instead of url: the numeric video id",
+				"description": "Instead of url: the numeric video id.",
+				"required": false,
+				"example": "7716662698146073886"
+			},
+			{
+				"name": "count",
+				"displayName": "Comments per page, 1 to 50",
+				"description": "Comments per page, 1 to 50. Defaults to 20.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "cursor",
+				"displayName": "The next_cursor from the previous page, 0 to 5000",
+				"description": "The next_cursor from the previous page, 0 to 5000. Defaults to 0.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
 		"resource": "tiktok",
 		"resourceName": "TikTok",
 		"value": "tiktokEngagementRateCalculator",
 		"name": "TikTok Engagement Rate",
 		"action": "See an account's engagement rate from its recent videos",
-		"description": "See an account's engagement rate from its recent videos. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The rate uses only the latest 10 videos, so a recent viral or flop video moves it a lot. Very large accounts often have a low rate by followers but a high rate by views, so read both numbers. Only public data is used.",
+		"description": "See an account's engagement rate from its recent videos. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The rate uses only the latest 10 videos, so a recent viral or flop video moves it a lot. Very large accounts often have a low rate by followers but a high rate by views, so read both numbers. Only public data is used.",
 		"path": "/tiktok/engagement",
-		"credits": 50,
+		"credits": 10,
 		"params": [
 			{
 				"name": "username",
@@ -2979,6 +3437,70 @@ export const operations: GeneratedOperation[] = [
 				"description": "Type a username with or without the @, or paste a profile link.",
 				"required": true,
 				"example": "zachking"
+			}
+		]
+	},
+	{
+		"resource": "tiktok",
+		"resourceName": "TikTok",
+		"value": "tiktokHashtag",
+		"name": "TikTok Hashtag",
+		"action": "A TikTok hashtag's video and view counts plus about 30 to 60 of its top videos, with stats, author and music",
+		"description": "A TikTok hashtag's video and view counts plus about 30 to 60 of its top videos, with stats, author and music. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Usually takes 15 to 30 seconds. An unknown hashtag is a 404. Runs a real browser on our side. When every browser is busy the answer is a 502 UPSTREAM_ERROR, which is not charged.",
+		"path": "/tiktok/hashtag",
+		"credits": 10,
+		"params": [
+			{
+				"name": "hashtag",
+				"displayName": "A TikTok hashtag of 1 to 100 letters, digits or underscores (with or without #), or a tiktok.com/tag/<name> link",
+				"description": "",
+				"required": true,
+				"example": "cooking"
+			}
+		]
+	},
+	{
+		"resource": "tiktok",
+		"resourceName": "TikTok",
+		"value": "tiktokLive",
+		"name": "TikTok LIVE",
+		"action": "Whether a TikTok account is live now, with its room id, title, start time and viewer counts",
+		"description": "Whether a TikTok account is live now, with its room id, title, start time and viewer counts. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Stream links are not included. An unknown account is a 404.",
+		"path": "/tiktok/live",
+		"credits": 10,
+		"params": [
+			{
+				"name": "username",
+				"displayName": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link",
+				"description": "",
+				"required": true,
+				"example": "khaby.lame"
+			}
+		]
+	},
+	{
+		"resource": "tiktok",
+		"resourceName": "TikTok",
+		"value": "tiktokPlaylists",
+		"name": "TikTok Playlists",
+		"action": "A public TikTok account's playlists with name, video count, cover and link, 20 a page",
+		"description": "A public TikTok account's playlists with name, video count, cover and link, 20 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A private account is a 502 UPSTREAM_ERROR and an unknown one a 404; neither is charged. Each page is one call, charged separately.",
+		"path": "/tiktok/playlists",
+		"credits": 10,
+		"params": [
+			{
+				"name": "username",
+				"displayName": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link",
+				"description": "",
+				"required": true,
+				"example": "tiktok"
+			},
+			{
+				"name": "cursor",
+				"displayName": "The next_cursor from the previous page",
+				"description": "The next_cursor from the previous page. Defaults to 0 (the first page).",
+				"required": false,
+				"example": ""
 			}
 		]
 	},
@@ -2988,9 +3510,9 @@ export const operations: GeneratedOperation[] = [
 		"value": "tiktokProfileViewer",
 		"name": "TikTok Profile",
 		"action": "View the public stats, bio and link of a TikTok profile",
-		"description": "View the public stats, bio and link of a TikTok profile. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Counts are a snapshot and can differ slightly from the app.",
+		"description": "View the public stats, bio and link of a TikTok profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Counts are a snapshot and can differ slightly from the app.",
 		"path": "/tiktok/profile",
-		"credits": 50,
+		"credits": 10,
 		"params": [
 			{
 				"name": "username",
@@ -3004,12 +3526,76 @@ export const operations: GeneratedOperation[] = [
 	{
 		"resource": "tiktok",
 		"resourceName": "TikTok",
+		"value": "tiktokProfileRegion",
+		"name": "TikTok Profile Region",
+		"action": "The country a TikTok account posts from, read from its newest posts",
+		"description": "The country a TikTok account posts from, read from its newest posts. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). TikTok publishes no account region: this is the country the newest post was created in (up to 3 posts are tried). region can be null. A private account is a 502 UPSTREAM_ERROR and an unknown one a 404; neither is charged.",
+		"path": "/tiktok/profile/region",
+		"credits": 10,
+		"params": [
+			{
+				"name": "username",
+				"displayName": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link",
+				"description": "",
+				"required": true,
+				"example": "khaby.lame"
+			}
+		]
+	},
+	{
+		"resource": "tiktok",
+		"resourceName": "TikTok",
+		"value": "tiktokProfileVideos",
+		"name": "TikTok Profile Videos",
+		"action": "A public TikTok account's videos, newest first, 15 a page, with stats, hashtags, music and video details",
+		"description": "A public TikTok account's videos, newest first, 15 a page, with stats, hashtags, music and video details. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A private account is a 502 UPSTREAM_ERROR and an unknown one a 404; neither is charged. Each page is one call, charged separately.",
+		"path": "/tiktok/profile/videos",
+		"credits": 10,
+		"params": [
+			{
+				"name": "username",
+				"displayName": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link",
+				"description": "",
+				"required": true,
+				"example": "nasa"
+			},
+			{
+				"name": "cursor",
+				"displayName": "The next_cursor from the previous page",
+				"description": "The next_cursor from the previous page.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "tiktok",
+		"resourceName": "TikTok",
+		"value": "tiktokSearchSuggestions",
+		"name": "TikTok Search Suggestions",
+		"action": "The search-box suggestions TikTok shows for a keyword",
+		"description": "The search-box suggestions TikTok shows for a keyword. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
+		"path": "/tiktok/search/suggestions",
+		"credits": 10,
+		"params": [
+			{
+				"name": "query",
+				"displayName": "Search words, up to 100 characters",
+				"description": "",
+				"required": true,
+				"example": "cooking"
+			}
+		]
+	},
+	{
+		"resource": "tiktok",
+		"resourceName": "TikTok",
 		"value": "tiktokTranscript",
 		"name": "TikTok Transcript",
 		"action": "Get the spoken words of any TikTok video as text",
-		"description": "Get the spoken words of any TikTok video as text. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when TikTok has captions for the video. Videos with no speech or no captions return nothing. Auto-generated captions can contain mistakes. Photo posts and private videos have no transcript.",
+		"description": "Get the spoken words of any TikTok video as text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when TikTok has captions for the video. Videos with no speech or no captions return nothing. Auto-generated captions can contain mistakes. Photo posts and private videos have no transcript.",
 		"path": "/tiktok/transcript",
-		"credits": 50,
+		"credits": 10,
 		"params": [
 			{
 				"name": "url",
@@ -3023,12 +3609,31 @@ export const operations: GeneratedOperation[] = [
 	{
 		"resource": "tiktok",
 		"resourceName": "TikTok",
+		"value": "tiktokSearchUsers",
+		"name": "TikTok User Search",
+		"action": "The first 10 TikTok accounts for a search, with followers, likes, bio and verified status",
+		"description": "The first 10 TikTok accounts for a search, with followers, likes, bio and verified status. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Logged-out TikTok shows only the first 10 accounts, so there is no next page. Runs a real browser on our side. When every browser is busy the answer is a 502 UPSTREAM_ERROR, which is not charged.",
+		"path": "/tiktok/search/users",
+		"credits": 10,
+		"params": [
+			{
+				"name": "query",
+				"displayName": "Search words, up to 100 characters",
+				"description": "",
+				"required": true,
+				"example": "nasa"
+			}
+		]
+	},
+	{
+		"resource": "tiktok",
+		"resourceName": "TikTok",
 		"value": "tiktokUsernameChecker",
 		"name": "TikTok Username Availability",
 		"action": "See if a TikTok username is free, or who has it",
-		"description": "See if a TikTok username is free, or who has it. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public TikTok data at the time of the search. A name shown as available can still be blocked by TikTok at sign-up.",
+		"description": "See if a TikTok username is free, or who has it. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public TikTok data at the time of the search. A name shown as available can still be blocked by TikTok at sign-up.",
 		"path": "/tiktok/username/check",
-		"credits": 50,
+		"credits": 10,
 		"params": [
 			{
 				"name": "username",
@@ -3045,7 +3650,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "twitchChannel",
 		"name": "Twitch Channel",
 		"action": "A Twitch channel: name, bio, avatar, banner, followers, partner and affiliate status, social links and, when live, the stream title, game and viewers",
-		"description": "A Twitch channel: name, bio, avatar, banner, followers, partner and affiliate status, social links and, when live, the stream title, game and viewers. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). socials can be null: Twitch's integrity check fails from a datacenter IP, and the rest of the profile still comes back. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "A Twitch channel: name, bio, avatar, banner, followers, partner and affiliate status, social links and, when live, the stream title, game and viewers. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). socials can be null: Twitch's integrity check fails from a datacenter IP, and the rest of the profile still comes back.",
 		"path": "/twitch/channel",
 		"credits": 10,
 		"params": [
@@ -3064,7 +3669,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "twitchClip",
 		"name": "Twitch Clip",
 		"action": "One Twitch clip: title, views, length, date, language, thumbnail, broadcaster, who clipped it, game and the video it came from",
-		"description": "One Twitch clip: title, views, length, date, language, thumbnail, broadcaster, who clipped it, game and the video it came from. No transcript. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "One Twitch clip: title, views, length, date, language, thumbnail, broadcaster, who clipped it, game and the video it came from. No transcript. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/twitch/clip",
 		"credits": 10,
 		"params": [
@@ -3083,7 +3688,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "twitchSchedule",
 		"name": "Twitch Schedule",
 		"action": "A channel's scheduled streams: title, start and end, categories and whether each is cancelled",
-		"description": "A channel's scheduled streams: title, start and end, categories and whether each is cancelled. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). has_schedule is false when the channel has no schedule. That answer is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "A channel's scheduled streams: title, start and end, categories and whether each is cancelled. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). has_schedule is false when the channel has no schedule. That answer is still charged 10 credits.",
 		"path": "/twitch/schedule",
 		"credits": 10,
 		"params": [
@@ -3102,7 +3707,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "twitchVideos",
 		"name": "Twitch Videos",
 		"action": "A channel's newest past broadcasts, highlights and uploads with title, date, length, views, game and thumbnail",
-		"description": "A channel's newest past broadcasts, highlights and uploads with title, date, length, views, game and thumbnail. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Twitch gives no further pages: one call returns up to 100 of the newest videos. has_more says whether older ones exist. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.",
+		"description": "A channel's newest past broadcasts, highlights and uploads with title, date, length, views, game and thumbnail. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Twitch gives no further pages: one call returns up to 100 of the newest videos. has_more says whether older ones exist. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
 		"path": "/twitch/videos",
 		"credits": 10,
 		"params": [
@@ -3117,6 +3722,168 @@ export const operations: GeneratedOperation[] = [
 				"name": "limit",
 				"displayName": "Videos to return, 1 to 100",
 				"description": "Videos to return, 1 to 100. Defaults to 30.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "vinted",
+		"resourceName": "Vinted",
+		"value": "vintedSearch",
+		"name": "Vinted Search",
+		"action": "Items for sale on Vinted for a search on one country site: title, link, price with and without the buyer fee, currency, brand, size, condition, favourites, images and seller, plus the total count and paging",
+		"description": "Items for sale on Vinted for a search on one country site: title, link, price with and without the buyer fee, currency, brand, size, condition, favourites, images and seller, plus the total count and paging. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send query, category_ids or brand_ids. Vinted shows at most 960 results per search; narrow it by price, brand or category to see others. Each page is one call, charged separately. Prices are in the country site's currency; total_price adds Vinted's buyer protection fee. No matches answers an empty list.",
+		"path": "/vinted/search",
+		"credits": 10,
+		"params": [
+			{
+				"name": "query",
+				"displayName": "What to search for, up to 200 characters",
+				"description": "What to search for, up to 200 characters.",
+				"required": false,
+				"example": "nike"
+			},
+			{
+				"name": "country",
+				"displayName": "The country site, like fr, de or gb (uk works too)",
+				"description": "The country site, like fr, de or gb (uk works too). Defaults to us.",
+				"required": false,
+				"example": "fr"
+			},
+			{
+				"name": "sort",
+				"displayName": "relevance, newest, price_low or price_high",
+				"description": "relevance, newest, price_low or price_high. Defaults to relevance.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "min_price",
+				"displayName": "Lowest price, like 10 or 12.50",
+				"description": "Lowest price, like 10 or 12.50.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "max_price",
+				"displayName": "Highest price, like 50",
+				"description": "Highest price, like 50.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "condition",
+				"displayName": "Only these conditions, comma separated: new_with_tags, new_without_tags, very_good, good, satisfactory, not_fully_functional",
+				"description": "Only these conditions, comma separated: new_with_tags, new_without_tags, very_good, good, satisfactory, not_fully_functional.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "category_ids",
+				"displayName": "Only these categories: Vinted's numeric ids, up to 20, comma separated",
+				"description": "Only these categories: Vinted's numeric ids, up to 20, comma separated.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "brand_ids",
+				"displayName": "Only these brands: Vinted's numeric ids, up to 20, comma separated",
+				"description": "Only these brands: Vinted's numeric ids, up to 20, comma separated.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "size_ids",
+				"displayName": "Only these sizes: Vinted's numeric ids, up to 20, comma separated",
+				"description": "Only these sizes: Vinted's numeric ids, up to 20, comma separated.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "color_ids",
+				"displayName": "Only these colors: Vinted's numeric ids, up to 20, comma separated",
+				"description": "Only these colors: Vinted's numeric ids, up to 20, comma separated.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "page",
+				"displayName": "Results page, 1 to 960",
+				"description": "Results page, 1 to 960. Defaults to 1.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "limit",
+				"displayName": "Items per page, 1 to 96",
+				"description": "Items per page, 1 to 96. Defaults to 48.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "vinted",
+		"resourceName": "Vinted",
+		"value": "vintedSeller",
+		"name": "Vinted Seller",
+		"action": "A Vinted member's profile: username, business flag, verification, rating and review counts, items for sale, sold and bought, followers, location, last activity, holiday mode, bundle discounts, about text and photo",
+		"description": "A Vinted member's profile: username, business flag, verification, rating and review counts, items for sale, sold and bought, followers, location, last activity, holiday mode, bundle discounts, about text and photo. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown member id is a 404, which is not charged.",
+		"path": "/vinted/seller",
+		"credits": 10,
+		"params": [
+			{
+				"name": "seller",
+				"displayName": "A Vinted member id like 149089468, or a profile link like https://www.vinted.fr/member/149089468-name",
+				"description": "",
+				"required": true,
+				"example": "149089468"
+			},
+			{
+				"name": "country",
+				"displayName": "The country site to read from",
+				"description": "The country site to read from. Defaults to the profile link's site, or us for an id.",
+				"required": false,
+				"example": "fr"
+			}
+		]
+	},
+	{
+		"resource": "vinted",
+		"resourceName": "Vinted",
+		"value": "vintedSellerItems",
+		"name": "Vinted Seller Items",
+		"action": "The items a Vinted member has for sale on one country site, with the same fields as search, plus the total count and paging",
+		"description": "The items a Vinted member has for sale on one country site, with the same fields as search, plus the total count and paging. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Items are listed per country site; a seller with no items on the asked site gets an empty list with a note naming their country. Each page is one call, charged separately. Prices are in the country site's currency; total_price adds Vinted's buyer protection fee. An unknown member id is a 404, which is not charged.",
+		"path": "/vinted/seller/items",
+		"credits": 10,
+		"params": [
+			{
+				"name": "seller",
+				"displayName": "A Vinted member id like 149089468, or a profile link like https://www.vinted.fr/member/149089468-name",
+				"description": "",
+				"required": true,
+				"example": "149089468"
+			},
+			{
+				"name": "country",
+				"displayName": "The country site to read from",
+				"description": "The country site to read from. Defaults to the profile link's site, or us for an id.",
+				"required": false,
+				"example": "fr"
+			},
+			{
+				"name": "page",
+				"displayName": "Results page, 1 to 1000",
+				"description": "Results page, 1 to 1000. Defaults to 1.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "limit",
+				"displayName": "Items per page, 1 to 96",
+				"description": "Items per page, 1 to 96. Defaults to 48.",
 				"required": false,
 				"example": ""
 			}
@@ -3147,7 +3914,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "walmartProduct",
 		"name": "Walmart Product",
 		"action": "A Walmart product's details: title, brand, price, stock, images, rating, review count, seller, UPC and description, plus its rating breakdown and top reviews",
-		"description": "A Walmart product's details: title, brand, price, stock, images, rating, review count, seller, UPC and description, plus its rating breakdown and top reviews. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"description": "A Walmart product's details: title, brand, price, stock, images, rating, review count, seller, UPC and description, plus its rating breakdown and top reviews. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/walmart/product",
 		"credits": 10,
 		"params": [
@@ -3185,7 +3952,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "walmartReviews",
 		"name": "Walmart Reviews",
 		"action": "Reviews of a Walmart product: overall rating, review count, rating breakdown, the top positive and negative review, and a page of reviews",
-		"description": "Reviews of a Walmart product: overall rating, review count, rating breakdown, the top positive and negative review, and a page of reviews. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"description": "Reviews of a Walmart product: overall rating, review count, rating breakdown, the top positive and negative review, and a page of reviews. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/walmart/reviews",
 		"credits": 10,
 		"params": [
@@ -3204,7 +3971,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "weiboComments",
 		"name": "Weibo Comments",
 		"action": "Comments on a Weibo post: text, author, time and like count, with a cursor for the next page",
-		"description": "Comments on a Weibo post: text, author, time and like count, with a cursor for the next page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"description": "Comments on a Weibo post: text, author, time and like count, with a cursor for the next page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
 		"path": "/weibo/comments",
 		"credits": 10,
 		"params": [
@@ -3230,7 +3997,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "weiboPost",
 		"name": "Weibo Post",
 		"action": "One Weibo post: text, author, time, repost, comment and like counts, images, posting app and region",
-		"description": "One Weibo post: text, author, time, repost, comment and like counts, images, posting app and region. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"description": "One Weibo post: text, author, time, repost, comment and like counts, images, posting app and region. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/weibo/post",
 		"credits": 10,
 		"params": [
@@ -3249,7 +4016,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "weiboProfile",
 		"name": "Weibo Profile",
 		"action": "A Weibo user's public profile: name, bio, location, gender, follower, following and post counts, verification, avatar and link",
-		"description": "A Weibo user's public profile: name, bio, location, gender, follower, following and post counts, verification, avatar and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send uid or screen_name; uid wins when both are sent. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"description": "A Weibo user's public profile: name, bio, location, gender, follower, following and post counts, verification, avatar and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send uid or screen_name; uid wins when both are sent.",
 		"path": "/weibo/profile",
 		"credits": 10,
 		"params": [
@@ -3275,7 +4042,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "weiboTrending",
 		"name": "Weibo Trending",
 		"action": "Weibo's hot search list right now: rank, topic, heat score, label and link",
-		"description": "Weibo's hot search list right now: rank, topic, heat score, label and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"description": "Weibo's hot search list right now: rank, topic, heat score, label and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/weibo/trending",
 		"credits": 10,
 		"params": []
@@ -3286,7 +4053,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "twitterTweet",
 		"name": "X (Twitter) Post",
 		"action": "One X post: text, time, language, author, likes, reply count, hashtags, mentions, links, photos and videos (with the MP4 link), and the quoted post",
-		"description": "One X post: text, time, language, author, likes, reply count, hashtags, mentions, links, photos and videos (with the MP4 link), and the quoted post. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or tweet_id. A deleted or private post is a 404. View and repost counts are not in this answer; the posts endpoint has them. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"description": "One X post: text, time, language, author, likes, reply count, hashtags, mentions, links, photos and videos (with the MP4 link), and the quoted post. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or tweet_id. A deleted or private post is a 404. View and repost counts are not in this answer; the posts endpoint has them.",
 		"path": "/twitter/tweet",
 		"credits": 10,
 		"params": [
@@ -3312,7 +4079,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "twitterTweets",
 		"name": "X (Twitter) Posts",
 		"action": "An X account's latest posts: text, date, likes, replies, reposts, views, reply/repost/quote flags, hashtags and links",
-		"description": "An X account's latest posts: text, date, likes, replies, reposts, views, reply/repost/quote flags, hashtags and links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send username or url. Reposts are included (isRetweet is true). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"description": "An X account's latest posts: text, date, likes, replies, reposts, views, reply/repost/quote flags, hashtags and links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send username or url. Reposts are included (isRetweet is true).",
 		"path": "/twitter/tweets",
 		"credits": 10,
 		"params": [
@@ -3345,7 +4112,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "twitterProfile",
 		"name": "X (Twitter) Profile",
 		"action": "A public X account: name, bio, location, website, avatar, banner, follower, following, post, like and media counts, verified and private flags, join date and pinned post ids",
-		"description": "A public X account: name, bio, location, website, avatar, banner, follower, following, post, like and media counts, verified and private flags, join date and pinned post ids. No X account needed. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send username or url. An unknown or suspended account is a 404. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"description": "A public X account: name, bio, location, website, avatar, banner, follower, following, post, like and media counts, verified and private flags, join date and pinned post ids. No X account needed. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send username or url. An unknown or suspended account is a 404.",
 		"path": "/twitter/profile",
 		"credits": 10,
 		"params": [
@@ -3371,9 +4138,9 @@ export const operations: GeneratedOperation[] = [
 		"value": "xVideoTranscript",
 		"name": "X Video Transcript",
 		"action": "Get the spoken words of any X video as text",
-		"description": "Get the spoken words of any X video as text. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when X has captions for the video. Many videos have none. Auto-generated captions can contain mistakes. Posts without a video, and private accounts, have no transcript.",
+		"description": "Get the spoken words of any X video as text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when X has captions for the video. Many videos have none. Auto-generated captions can contain mistakes. Posts without a video, and private accounts, have no transcript.",
 		"path": "/twitter/transcript",
-		"credits": 50,
+		"credits": 10,
 		"params": [
 			{
 				"name": "url",
@@ -3390,7 +4157,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "yahooFinanceChart",
 		"name": "Yahoo Finance Chart",
 		"action": "Price history for one ticker: open, high, low, close, adjusted close and volume per point, for a range and interval you choose, plus the name, currency, exchange and current price",
-		"description": "Price history for one ticker: open, high, low, close, adjusted close and volume per point, for a range and interval you choose, plus the name, currency, exchange and current price. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Yahoo keeps minute data only for recent days: interval 1m works with range 1d or 5d, and a longer range fails (502, not charged). For long ranges with a short interval Yahoo may return a coarser interval; the interval field in the answer says which. An unknown ticker is a 404. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"description": "Price history for one ticker: open, high, low, close, adjusted close and volume per point, for a range and interval you choose, plus the name, currency, exchange and current price. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Yahoo keeps minute data only for recent days: interval 1m works with range 1d or 5d, and a longer range fails (502, not charged). For long ranges with a short interval Yahoo may return a coarser interval; the interval field in the answer says which. An unknown ticker is a 404.",
 		"path": "/yahoo-finance/chart",
 		"credits": 10,
 		"params": [
@@ -3423,7 +4190,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "yahooFinanceQuote",
 		"name": "Yahoo Finance Quote",
 		"action": "Live quotes for up to 50 tickers (stocks, ETFs, indexes, currencies, crypto): price, change, day range, volume, pre- and after-market price, market cap, 52-week range, averages, P/E, EPS, dividend, analyst rating and earnings date",
-		"description": "Live quotes for up to 50 tickers (stocks, ETFs, indexes, currencies, crypto): price, change, day range, volume, pre- and after-market price, market cap, 52-week range, averages, P/E, EPS, dividend, analyst rating and earnings date. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Unknown tickers are listed in not_found. A call where every ticker is unknown still answers with an empty quotes list and is charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"description": "Live quotes for up to 50 tickers (stocks, ETFs, indexes, currencies, crypto): price, change, day range, volume, pre- and after-market price, market cap, 52-week range, averages, P/E, EPS, dividend, analyst rating and earnings date. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Unknown tickers are listed in not_found. A call where every ticker is unknown still answers with an empty quotes list and is charged 10 credits.",
 		"path": "/yahoo-finance/quote",
 		"credits": 10,
 		"params": [
@@ -3442,7 +4209,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "yahooFinanceSearch",
 		"name": "Yahoo Finance Search",
 		"action": "Tickers and news matching a company name or ticker: symbol, name, type, exchange, sector and industry, plus recent news with publisher, link, time and related tickers",
-		"description": "Tickers and news matching a company name or ticker: symbol, name, type, exchange, sector and industry, plus recent news with publisher, link, time and related tickers. Up to 10 of each. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.",
+		"description": "Tickers and news matching a company name or ticker: symbol, name, type, exchange, sector and industry, plus recent news with publisher, link, time and related tickers. Up to 10 of each. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/yahoo-finance/search",
 		"credits": 10,
 		"params": [
@@ -3452,6 +4219,98 @@ export const operations: GeneratedOperation[] = [
 				"description": "",
 				"required": true,
 				"example": "apple"
+			}
+		]
+	},
+	{
+		"resource": "yelp",
+		"resourceName": "Yelp",
+		"value": "yelpBusiness",
+		"name": "Yelp Business",
+		"action": "A Yelp business's details: rating, review count, price range, categories, address, phone, website, open now and opening hours",
+		"description": "A Yelp business's details: rating, review count, price range, categories, address, phone, website, open now and opening hours. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown business is a 404.",
+		"path": "/yelp/business",
+		"credits": 10,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "A Yelp business link like https://www.yelp.com/biz/joes-pizza-new-york-148, or just its alias (joes-pizza-new-york-148)",
+				"description": "",
+				"required": true,
+				"example": "https://www.yelp.com/biz/joes-pizza-new-york-148"
+			}
+		]
+	},
+	{
+		"resource": "yelp",
+		"resourceName": "Yelp",
+		"value": "yelpReviews",
+		"name": "Yelp Reviews",
+		"action": "Reviews of a Yelp business, 20 a page, with rating, text, date, language, reviewer stats and photos",
+		"description": "Reviews of a Yelp business, 20 a page, with rating, text, date, language, reviewer stats and photos. Sort them or filter by a keyword. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A business with no reviews answers an empty list. Each page is one call, charged separately.",
+		"path": "/yelp/reviews",
+		"credits": 10,
+		"params": [
+			{
+				"name": "url",
+				"displayName": "A Yelp business link like https://www.yelp.com/biz/joes-pizza-new-york-148, or just its alias (joes-pizza-new-york-148)",
+				"description": "",
+				"required": true,
+				"example": "https://www.yelp.com/biz/joes-pizza-new-york-148"
+			},
+			{
+				"name": "sort",
+				"displayName": "Order of the reviews",
+				"description": "Order of the reviews. Defaults to relevance.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "page",
+				"displayName": "Results page, 1 to 250",
+				"description": "Results page, 1 to 250. Defaults to 1.",
+				"required": false,
+				"example": ""
+			},
+			{
+				"name": "query",
+				"displayName": "Only reviews that mention these words, up to 100 characters",
+				"description": "Only reviews that mention these words, up to 100 characters.",
+				"required": false,
+				"example": ""
+			}
+		]
+	},
+	{
+		"resource": "yelp",
+		"resourceName": "Yelp",
+		"value": "yelpSearch",
+		"name": "Yelp Search",
+		"action": "Yelp businesses for a search and location: name, rating, review count, price range, categories, address, neighbourhoods and photo",
+		"description": "Yelp businesses for a search and location: name, rating, review count, price range, categories, address, neighbourhoods and photo. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of up to 25 businesses; there is no next page.",
+		"path": "/yelp/search",
+		"credits": 10,
+		"params": [
+			{
+				"name": "query",
+				"displayName": "Search words, up to 100 characters",
+				"description": "",
+				"required": true,
+				"example": "pizza"
+			},
+			{
+				"name": "location",
+				"displayName": "A city, address or postcode, up to 100 characters",
+				"description": "",
+				"required": true,
+				"example": "New York, NY"
+			},
+			{
+				"name": "limit",
+				"displayName": "How many businesses, 1 to 25",
+				"description": "How many businesses, 1 to 25. Defaults to 25.",
+				"required": false,
+				"example": ""
 			}
 		]
 	},
@@ -3853,7 +4712,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "youtubeSearchSuggestions",
 		"name": "YouTube Search Suggestions",
 		"action": "The searches YouTube suggests as someone types: up to 10 suggestions for the words given",
-		"description": "The searches YouTube suggests as someone types: up to 10 suggestions for the words given. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"description": "The searches YouTube suggests as someone types: up to 10 suggestions for the words given. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/youtube/search/suggestions",
 		"credits": 10,
 		"params": [
@@ -3924,7 +4783,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "youtubeTranscriptLanguages",
 		"name": "YouTube Transcript Languages",
 		"action": "The caption languages a YouTube video has, including auto-generated ones, to pick a language for the transcript endpoint",
-		"description": "The caption languages a YouTube video has, including auto-generated ones, to pick a language for the transcript endpoint. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"description": "The caption languages a YouTube video has, including auto-generated ones, to pick a language for the transcript endpoint. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/youtube/transcript/languages",
 		"credits": 10,
 		"params": [
@@ -3988,7 +4847,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "youtubeVideoSponsors",
 		"name": "YouTube Video Sponsors",
 		"action": "Whether a YouTube video is marked as paid promotion, the sponsors its description suggests, the products tagged in it, its merch shelf and its description links",
-		"description": "Whether a YouTube video is marked as paid promotion, the sponsors its description suggests, the products tagged in it, its merch shelf and its description links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+		"description": "Whether a YouTube video is marked as paid promotion, the sponsors its description suggests, the products tagged in it, its merch shelf and its description links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
 		"path": "/youtube/video/sponsors",
 		"credits": 10,
 		"params": [
@@ -4002,3 +4861,49 @@ export const operations: GeneratedOperation[] = [
 		]
 	}
 ];
+
+// From scripts/defaults.json.
+export const defaultResource = "account";
+
+export const defaultOperations: Record<string, string> = {
+	"account": "accountCredits",
+	"airbnb": "airbnbListing",
+	"amazon": "amazonKeywordTool",
+	"appleAppStore": "appleProduct",
+	"appleMusic": "appleMusicAlbum",
+	"autoscout24": "autoscout24Listing",
+	"bluesky": "blueskyPost",
+	"cosmos": "cosmosCollection",
+	"creatorEmails": "creatorEmails",
+	"forexFactory": "forexfactoryCalendar",
+	"github": "githubContributions",
+	"google": "googleAdsAd",
+	"homeDepot": "homeDepotProduct",
+	"idealista": "idealistaSearch",
+	"instagram": "instagramHighlightViewer",
+	"investingCom": "investingEconomicCalendar",
+	"kleinanzeigen": "kleinanzeigenSearch",
+	"kwai": "kwaiPost",
+	"linkInBio": "linkInBioPage",
+	"olx": "olxOffer",
+	"pinterest": "pinterestBoard",
+	"researchPapers": "scholarPapersPaper",
+	"rumble": "rumbleChannel",
+	"seo": "domainAgeChecker",
+	"shopify": "shopifyStore",
+	"similarweb": "similarwebSimilarSites",
+	"snapchat": "snapchatProfileViewer",
+	"soundcloud": "soundcloudArtist",
+	"spotify": "spotifyAlbum",
+	"telegram": "telegramChannel",
+	"threads": "threadsPost",
+	"tiktok": "tiktokEngagementRateCalculator",
+	"twitch": "twitchChannel",
+	"vinted": "vintedSearch",
+	"walmart": "walmartKeywordTool",
+	"weibo": "weiboComments",
+	"x": "twitterTweet",
+	"yahooFinance": "yahooFinanceChart",
+	"yelp": "yelpBusiness",
+	"youtube": "youtubeChannelViewer"
+};

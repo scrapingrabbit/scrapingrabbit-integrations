@@ -87,7 +87,7 @@ function definition(action) {
       helpText: action.typeField.help,
       required: true,
       choices: action.routes.map((r) => ({ value: r.value, label: r.label, sample: r.value })),
-      default: first.value,
+      default: action.typeField.default,
     });
   }
   inputFields.push({ key: action.input.key, label: action.input.label, helpText: action.input.help, required: true, type: 'string' });

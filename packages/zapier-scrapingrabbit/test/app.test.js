@@ -61,6 +61,13 @@ test('every route points at a GET path in the spec and sends a parameter that pa
   }
 });
 
+test('find social profiles states the price of all its calls together', () => {
+  const spec = JSON.parse(readFileSync(join(__dirname, '..', '..', '..', 'spec', 'openapi.json'), 'utf8'));
+  const action = generated.actions.find((a) => a.key === 'find_social_profiles');
+  const total = action.routes.reduce((sum, route) => sum + spec.paths[route.path].get['x-credits'], 0);
+  assert.match(App.searches.find_social_profiles.display.description, new RegExp(`Costs ${total} credits per successful call\\.`));
+});
+
 test('the action list is the task-based set', () => {
   assert.deepEqual(Object.keys(App.creates).sort(), [
     'get_domain_age', 'get_domain_authority', 'get_profile_details', 'get_reviews', 'get_video_details',
@@ -126,6 +133,10 @@ test('profile details route by host; a snapchat link is reduced to the username'
     assert.deepEqual(await run('creates', 'get_profile_details', { profile_url: link }), { name: 'ok' });
     assert.ok(scope.isDone(), link);
   }
+});
+
+test('the result type starts at news, whatever the order of the choices', () => {
+  assert.equal(App.searches.find_search_results.operation.inputFields.find((f) => f.key === 'result_type').default, 'news');
 });
 
 test('search results route by the generic type and return the first result plus the list', async () => {

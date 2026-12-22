@@ -48,6 +48,18 @@ test("tool sends the key in the header, params in the query, and returns the dat
   assert.ok(!call.url.includes(KEY), "key must never be in the URL");
 });
 
+// "from" is a reserved word in some languages (it broke the Python SDK), so call the endpoints that take it.
+test("the calendar tools take a parameter named from and send it", async () => {
+  for (const [endpoint, path] of [["forexfactory_calendar", "/v1/forexfactory/calendar"], ["investing_economic_calendar", "/v1/investing/economic-calendar"]]) {
+    const fetch = fakeFetch(() => ({ body: { success: true, data: { events: [] } } }));
+    const tool = new ScrapingRabbitTool({ endpoint, apiKey: KEY, fetch });
+    assert.deepEqual(JSON.parse(await tool.invoke({ from: "2026-12-01", to: "2026-12-02" })), { events: [] });
+    const url = new URL(fetch.calls[0].url);
+    assert.equal(url.pathname, path);
+    assert.deepEqual(Object.fromEntries(url.searchParams), { from: "2026-12-01", to: "2026-12-02" });
+  }
+});
+
 test("tool schema rejects a missing required parameter", async () => {
   const tool = new ScrapingRabbitTool({ endpoint: "youtube_transcript", apiKey: KEY, fetch: fakeFetch(() => ({ body: {} })) });
   await assert.rejects(() => tool.invoke({}));

@@ -21,15 +21,32 @@ Pick a **Resource** (YouTube, TikTok, Instagram, X (Twitter), Amazon, Walmart, G
 
 Errors from the API (bad key, out of credits, rate limit, nothing found) stop the node with the API's code and message, or pass through as an error item when **Continue On Fail** is on. Failed calls are not charged.
 
+## Upgrading from 0.2.4 or older
+
+Check your Google, X (Twitter), Apple App Store and SEO nodes once after the update. n8n does not save an operation that was the default, and some defaults changed before 0.3.0, so a node you never changed can open on a different operation:
+
+| Resource | You had | It may now show |
+|---|---|---|
+| Google | Google Ads Transparency Ads, or Google Maps Search (0.1.x) | Google Ads Transparency Ad |
+| X (Twitter) | X Video Transcript | X (Twitter) Post |
+| Apple App Store | app reviews (0.2.0 or older) | App Store App |
+| SEO | Google Autocomplete | it moved to the Google resource |
+
+Pick the operation again and save. Defaults are fixed from 0.3.0 on.
+
 ## Keeping the operation list current
 
 The resources, operations and fields are generated from the API's OpenAPI file, not written by hand:
+
+Use Node 24: with npm 10 (Node 22) `npm ci` stops with a lock file error.
 
 ```sh
 npm run generate   # reads ../../spec/openapi.json, or SCRAPINGRABBIT_SPEC=<path or URL>, or the live spec
 npm test           # builds, then checks every spec path is one operation with the right fields
 npm run lint
 ```
+
+The generator stops when a new resource has no default operation: add it to `scripts/defaults.json`. Never change a default that was published, because n8n leaves default values out of saved workflows.
 
 Optional live check (free, uses the balance endpoint only): `SCRAPINGRABBIT_API_KEY=... npm run smoke`.
 

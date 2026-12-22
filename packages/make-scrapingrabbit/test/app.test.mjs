@@ -92,6 +92,7 @@ test('search results route on the generic type dropdown, one request per value',
 	const params = read('app/modules/findSearchResults/mappable-parameters.json');
 	const type = params.find((p) => p.name === 'result_type');
 	assert.equal(type.type, 'select');
+	assert.equal(type.default, 'news');
 	const reqs = requestsOf('findSearchResults');
 	assert.deepEqual(reqs.map((r) => r.condition), type.options.map((o) => `{{parameters.result_type === '${o.value}'}}`));
 });
@@ -149,6 +150,11 @@ test('check a username calls every network and outputs all answers', () => {
 	assert.deepEqual(reqs.map((r) => r.url), ['/tiktok/username/check', '/instagram/username/check']);
 	assert.deepEqual(reqs[0].response.temp, { answer0: '{{body.data}}' });
 	assert.deepEqual(reqs[1].response.output.profiles, [{ network: 'tiktok', result: '{{temp.answer0}}' }, { network: 'instagram', result: '{{body.data}}' }]);
+});
+
+test('check a username states the price of all its calls together', () => {
+	const total = requestsOf('findSocialProfiles').reduce((sum, req) => sum + spec.paths[req.url].get['x-credits'], 0);
+	assert.match(read('app/modules/findSocialProfiles/metadata.json').description, new RegExp(`Costs ${total} credits per successful call\\.`));
 });
 
 test('interface fields match the keys of the saved sample', () => {

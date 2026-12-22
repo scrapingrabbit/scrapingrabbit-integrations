@@ -1,13 +1,18 @@
 // Checks the built node against the OpenAPI snapshot: every API operation is reachable from the pickers, routes to its
 // own path, and sends each query parameter. Run after `n8n-node build` (npm test does both).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const { ScrapingRabbit } = require('../dist/nodes/ScrapingRabbit/ScrapingRabbit.node.js');
 const { ScrapingRabbitApi } = require('../dist/credentials/ScrapingRabbitApi.credentials.js');
+const { NodeHelpers } = require('n8n-workflow');
 const spec = JSON.parse(readFileSync(new URL('../../../spec/openapi.json', import.meta.url), 'utf8'));
 
 const { description } = new ScrapingRabbit();
@@ -55,6 +60,17 @@ test('every query parameter is a field shown only for its operation and sent as 
 	}
 });
 
+// "from" is a reserved word in some languages (it broke the Python SDK), so check the operations that take it.
+test('the calendar operations have a field named from that is sent as from', () => {
+	for (const path of ['/forexfactory/calendar', '/investing/economic-calendar']) {
+		const op = allOps.find((o) => o.routing.request.url === path);
+		assert.ok(op, `${path} is not an operation`);
+		const field = fieldFor(op, 'from');
+		assert.equal(field?.name, 'from');
+		assert.deepEqual(field.routing.send, { type: 'query', property: 'from', value: '={{ $value || undefined }}' });
+	}
+});
+
 // Labels are the first sentence of the spec text. A dot inside a domain or an ID ("amazon.com", "PL...") is not a
 // sentence end, so the label must be followed in the spec by a dot and then a space or the end of the text.
 const endsAtSentence = (label, specText) => {
@@ -75,6 +91,56 @@ test('field labels and operation actions stop at a sentence end, not at a dot in
 			assert.ok(endsAtSentence(field.displayName, param.description), `${path}.${param.name} label cut mid-word: "${field.displayName}"`);
 		}
 	}
+});
+
+// n8n does not save a value that equals the default, so a changed default silently sends saved workflows to another
+// endpoint. published-defaults.json was read from the package on npm. Its values must never change.
+const published = JSON.parse(readFileSync(new URL('./published-defaults.json', import.meta.url), 'utf8'));
+const load = (saved) => NodeHelpers.getNodeParameters(props, saved, true, false, { typeVersion: 1 }, description);
+
+test('defaults are the ones in the last published version', () => {
+	assert.equal(props.find((p) => p.name === 'resource').default, published.resource);
+	const current = Object.fromEntries(pickers.map((p) => [p.displayOptions.show.resource[0], p.default]));
+	const kept = Object.fromEntries(Object.keys(published.operations).map((resource) => [resource, current[resource]]));
+	assert.deepEqual(kept, published.operations);
+});
+
+test('a workflow saved without an operation still runs the operation it was built with', () => {
+	assert.deepEqual(load({ resource: 'instagram', username: 'nasa' }), { resource: 'instagram', operation: 'instagramHighlightViewer', username: 'nasa' });
+	assert.equal(load({ resource: 'tiktok', username: 'nasa' }).operation, 'tiktokEngagementRateCalculator');
+	for (const [resource, operation] of Object.entries(published.operations)) assert.equal(load({ resource }).operation, operation, resource);
+	// The resource is left out too when it is the default one.
+	assert.deepEqual(load({}), { resource: 'account', operation: 'accountCredits' });
+});
+
+function generate(edit) {
+	const dir = mkdtempSync(join(tmpdir(), 'sr-n8n-'));
+	const copy = structuredClone(spec);
+	edit(copy.paths);
+	writeFileSync(join(dir, 'spec.json'), JSON.stringify(copy));
+	const env = { ...process.env, SCRAPINGRABBIT_SPEC: join(dir, 'spec.json'), SCRAPINGRABBIT_OUT: join(dir, 'out.ts') };
+	const run = spawnSync(process.execPath, [fileURLToPath(new URL('../scripts/generate.mjs', import.meta.url))], { env, encoding: 'utf8' });
+	const written = existsSync(env.SCRAPINGRABBIT_OUT) ? readFileSync(env.SCRAPINGRABBIT_OUT, 'utf8') : null;
+	rmSync(dir, { recursive: true, force: true });
+	return { ...run, written };
+}
+const endpoint = (tag, operationId) => ({ get: { operationId, tags: [tag], summary: 'AAA First by Name API', description: 'First by name.', parameters: [] } });
+
+test('the generator fails, and writes nothing, when a resource has no default or a default is gone', () => {
+	const added = generate((paths) => { paths['/aaa/new'] = endpoint('AAA New', 'aaaNew'); });
+	assert.notEqual(added.status, 0);
+	assert.match(added.stderr, /"aaaNew" has no default operation/);
+	assert.equal(added.written, null);
+	const removed = generate((paths) => { delete paths['/instagram/highlights']; });
+	assert.notEqual(removed.status, 0);
+	assert.match(removed.stderr, /instagramHighlightViewer/);
+});
+
+test('a new operation that sorts first does not become the default', () => {
+	const { status, stderr, written } = generate((paths) => { paths['/instagram/aaa'] = endpoint('Instagram', 'instagramAaa'); });
+	assert.equal(status, 0, stderr);
+	assert.match(written, /"instagramAaa"/);
+	assert.match(written, /"instagram": "instagramHighlightViewer"/);
 });
 
 test('node talks to the production API and uses the credential', () => {
