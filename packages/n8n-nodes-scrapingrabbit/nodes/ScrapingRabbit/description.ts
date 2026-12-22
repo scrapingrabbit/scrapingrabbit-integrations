@@ -41,7 +41,7 @@ export function buildProperties(list: GeneratedOperation[] = operations): INodeP
 				name: op.name,
 				value: op.value,
 				action: op.action,
-				description: `${op.action}. Costs ${op.credits} ${op.credits === 1 ? 'credit' : 'credits'} per successful call.`,
+				description: `${op.summary}. Costs ${op.credits} ${op.credits === 1 ? 'credit' : 'credits'} per successful call.`,
 				routing: {
 					// n8n would replace a 429's message with its own; throwOnApiError keeps the API's code and message instead.
 					request: { method: 'GET' as const, url: op.path, ignoreHttpStatusErrors: true },

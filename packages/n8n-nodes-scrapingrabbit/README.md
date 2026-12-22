@@ -27,7 +27,7 @@ Copy a block, click the empty n8n canvas and paste. Then open the ScrapingRabbit
 
 ### YouTube transcript to plain text
 
-Gets the transcript of one video and joins its lines into one `text` field. Change **YouTube video link** to your own video.
+Gets the transcript of one video and joins its lines into one `text` field. Put the link of your own video in **URL**.
 
 ```json
 {
@@ -121,7 +121,7 @@ Gets the transcript of one video and joins its lines into one `text` field. Chan
 
 ### Google suggestions for a search
 
-Takes a search from an earlier step and returns one row per suggestion (`value`, `relevance`, `type`). Replace **Search** with your own source, such as a sheet: the node makes one call per incoming item.
+Takes a search from an earlier step and returns one row per suggestion (`value`, `relevance`, `type`). Replace the **Search** node with your own source, such as a sheet: the node makes one call per incoming item.
 
 ```json
 {

@@ -1,0 +1,962 @@
+{
+	"version": "0.4.0",
+	"resource": "account",
+	"operations": {
+		"account": "accountCredits",
+		"airbnb": "airbnbListing",
+		"amazon": "amazonKeywordTool",
+		"appleAppStore": "appleProduct",
+		"appleMusic": "appleMusicAlbum",
+		"autoscout24": "autoscout24Listing",
+		"bluesky": "blueskyPost",
+		"cosmos": "cosmosCollection",
+		"creatorEmails": "creatorEmails",
+		"forexFactory": "forexfactoryCalendar",
+		"github": "githubContributions",
+		"google": "googleAdsAd",
+		"homeDepot": "homeDepotProduct",
+		"idealista": "idealistaSearch",
+		"instagram": "instagramHighlightViewer",
+		"investingCom": "investingEconomicCalendar",
+		"kleinanzeigen": "kleinanzeigenSearch",
+		"kwai": "kwaiPost",
+		"linkInBio": "linkInBioPage",
+		"olx": "olxOffer",
+		"pinterest": "pinterestBoard",
+		"researchPapers": "scholarPapersPaper",
+		"rumble": "rumbleChannel",
+		"seo": "domainAgeChecker",
+		"shopify": "shopifyStore",
+		"similarweb": "similarwebSimilarSites",
+		"snapchat": "snapchatProfileViewer",
+		"soundcloud": "soundcloudArtist",
+		"spotify": "spotifyAlbum",
+		"telegram": "telegramChannel",
+		"threads": "threadsPost",
+		"tiktok": "tiktokEngagementRateCalculator",
+		"twitch": "twitchChannel",
+		"vinted": "vintedSearch",
+		"walmart": "walmartKeywordTool",
+		"weibo": "weiboComments",
+		"x": "twitterTweet",
+		"yahooFinance": "yahooFinanceChart",
+		"yelp": "yelpBusiness",
+		"youtube": "youtubeChannelViewer"
+	},
+	"paths": {
+		"accountCredits": "/account/credits",
+		"airbnbListing": "/airbnb/listing",
+		"airbnbReviews": "/airbnb/reviews",
+		"airbnbSearch": "/airbnb/search",
+		"amazonKeywordTool": "/amazon/autocomplete",
+		"amazonBestSellersViewer": "/amazon/bestsellers",
+		"amazonOffers": "/amazon/offers",
+		"amazonProduct": "/amazon/products",
+		"amazonProductSearch": "/amazon/search",
+		"appleProduct": "/apple/product",
+		"appStoreReviewsViewer": "/apple/reviews",
+		"appStoreSearch": "/apple/search",
+		"appleMusicAlbum": "/apple-music/album",
+		"appleMusicArtist": "/apple-music/artist",
+		"appleMusicSearch": "/apple-music/search",
+		"appleMusicTrack": "/apple-music/track",
+		"autoscout24Listing": "/autoscout24/listing",
+		"autoscout24Search": "/autoscout24/search",
+		"blueskyPost": "/bluesky/post",
+		"blueskyPosts": "/bluesky/posts",
+		"blueskyProfile": "/bluesky/profile",
+		"cosmosCollection": "/cosmos/collection",
+		"cosmosCollectionPosts": "/cosmos/collection-posts",
+		"cosmosPost": "/cosmos/post",
+		"cosmosProfile": "/cosmos/profile",
+		"cosmosSearch": "/cosmos/search",
+		"cosmosUserCollections": "/cosmos/user-collections",
+		"cosmosUserPosts": "/cosmos/user-posts",
+		"creatorEmails": "/social-profiles/emails",
+		"forexfactoryCalendar": "/forexfactory/calendar",
+		"githubContributions": "/github/contributions",
+		"githubTrendingDevelopers": "/github/trending/developers",
+		"githubTrending": "/github/trending",
+		"googleAdsAd": "/google/ads-transparency/ad",
+		"googleAdsAds": "/google/ads-transparency/ads",
+		"googleAdsAdvertisers": "/google/ads-transparency/advertisers",
+		"googleAutocomplete": "/google/autocomplete",
+		"googleFinance": "/google/finance",
+		"googleFlights": "/google/flights",
+		"googleHotels": "/google/hotels",
+		"googleGoto": "/google/goto",
+		"googleMapsPhotos": "/google/maps/photos",
+		"googleMapsPlace": "/google/maps/place",
+		"googleMapsReviews": "/google/maps/reviews",
+		"googleMapsBusinessSearch": "/google/maps",
+		"googleNewsSearch": "/google/news",
+		"googlePatentDetails": "/google/patents/details",
+		"googlePatents": "/google/patents",
+		"googlePlayApp": "/google/play/app",
+		"googlePlayReviews": "/google/play/reviews",
+		"googlePlaySearch": "/google/play/search",
+		"googleScholarAuthor": "/google/scholar/author",
+		"googleSearchLight": "/google/search/light",
+		"googleTrendsExplorer": "/google/trends",
+		"googleTrendsAutocomplete": "/google/trends/autocomplete",
+		"homeDepotProduct": "/homedepot/product",
+		"homeDepotSearch": "/homedepot/search",
+		"idealistaSearch": "/idealista/search",
+		"instagramExplore": "/instagram/explore",
+		"instagramHighlightViewer": "/instagram/highlights",
+		"instagramProfileViewer": "/instagram/profile",
+		"instagramUsernameChecker": "/instagram/username/check",
+		"investingEconomicCalendar": "/investing/economic-calendar",
+		"kleinanzeigenSearch": "/kleinanzeigen/search",
+		"kwaiPost": "/kwai/post",
+		"kwaiPosts": "/kwai/posts",
+		"kwaiProfile": "/kwai/profile",
+		"linkInBioPage": "/linkinbio",
+		"olxOffer": "/olx/offer",
+		"olxSearch": "/olx/search",
+		"pinterestBoard": "/pinterest/board",
+		"pinterestBoards": "/pinterest/boards",
+		"pinterestPin": "/pinterest/pin",
+		"pinterestProfile": "/pinterest/profile",
+		"pinterestSearch": "/pinterest/search",
+		"pinterestTopic": "/pinterest/topic",
+		"pinterestUserPins": "/pinterest/user-pins",
+		"scholarPapersPaper": "/scholar/papers/paper",
+		"scholarPapersSearch": "/scholar/papers/search",
+		"scholarPapersAuthor": "/scholar/papers/author",
+		"scholarPapersAuthorSearch": "/scholar/papers/author/search",
+		"rumbleChannel": "/rumble/channel",
+		"rumbleVideo": "/rumble/video",
+		"domainAgeChecker": "/seo/domain-age",
+		"domainAuthorityChecker": "/seo/domain-authority",
+		"emailVerifier": "/email/verify",
+		"websiteTrafficChecker": "/seo/website-traffic",
+		"shopifyStore": "/shopify/store",
+		"shopifyStoreReport": "/shopify/store/report",
+		"similarwebSimilarSites": "/similarweb/similar-sites",
+		"similarwebWebsite": "/similarweb/website",
+		"snapchatProfileViewer": "/snapchat/profile",
+		"snapchatSpotlight": "/snapchat/spotlight",
+		"snapchatSpotlightComments": "/snapchat/spotlight/comments",
+		"soundcloudArtist": "/soundcloud/artist",
+		"soundcloudTrack": "/soundcloud/track",
+		"soundcloudTracks": "/soundcloud/tracks",
+		"spotifyAlbum": "/spotify/album",
+		"spotifyArtist": "/spotify/artist",
+		"spotifyEpisodes": "/spotify/episodes",
+		"spotifyPlaylist": "/spotify/playlist",
+		"spotifyPodcast": "/spotify/podcast",
+		"spotifySearch": "/spotify/search",
+		"spotifyTrack": "/spotify/track",
+		"telegramChannel": "/telegram/channel",
+		"telegramPost": "/telegram/post",
+		"telegramPosts": "/telegram/posts",
+		"threadsPost": "/threads/post",
+		"threadsPosts": "/threads/posts",
+		"threadsProfile": "/threads/profile",
+		"threadsSearch": "/threads/search",
+		"tiktokAdsAdvertisers": "/tiktok/ads/advertisers",
+		"tiktokAdsSearch": "/tiktok/ads/search",
+		"tiktokCollections": "/tiktok/collections",
+		"tiktokCommentReplies": "/tiktok/comments/replies",
+		"tiktokComments": "/tiktok/comments",
+		"tiktokEngagementRateCalculator": "/tiktok/engagement",
+		"tiktokHashtag": "/tiktok/hashtag",
+		"tiktokLive": "/tiktok/live",
+		"tiktokPlaylists": "/tiktok/playlists",
+		"tiktokProfileViewer": "/tiktok/profile",
+		"tiktokProfileRegion": "/tiktok/profile/region",
+		"tiktokProfileVideos": "/tiktok/profile/videos",
+		"tiktokSearchSuggestions": "/tiktok/search/suggestions",
+		"tiktokTranscript": "/tiktok/transcript",
+		"tiktokSearchUsers": "/tiktok/search/users",
+		"tiktokUsernameChecker": "/tiktok/username/check",
+		"twitchChannel": "/twitch/channel",
+		"twitchClip": "/twitch/clip",
+		"twitchSchedule": "/twitch/schedule",
+		"twitchVideos": "/twitch/videos",
+		"vintedSearch": "/vinted/search",
+		"vintedSeller": "/vinted/seller",
+		"vintedSellerItems": "/vinted/seller/items",
+		"walmartKeywordTool": "/walmart/autocomplete",
+		"walmartProduct": "/walmart/product",
+		"walmartProductSearch": "/walmart/search",
+		"walmartReviews": "/walmart/reviews",
+		"weiboComments": "/weibo/comments",
+		"weiboPost": "/weibo/post",
+		"weiboProfile": "/weibo/profile",
+		"weiboTrending": "/weibo/trending",
+		"twitterTweet": "/twitter/tweet",
+		"twitterTweets": "/twitter/tweets",
+		"twitterProfile": "/twitter/profile",
+		"xVideoTranscript": "/twitter/transcript",
+		"yahooFinanceChart": "/yahoo-finance/chart",
+		"yahooFinanceQuote": "/yahoo-finance/quote",
+		"yahooFinanceSearch": "/yahoo-finance/search",
+		"yelpBusiness": "/yelp/business",
+		"yelpReviews": "/yelp/reviews",
+		"yelpSearch": "/yelp/search",
+		"youtubeChannelViewer": "/youtube/channel",
+		"youtubeBannerDownloader": "/youtube/channel/banner",
+		"youtubeChannelIdFinder": "/youtube/resolve",
+		"youtubeChannelPlaylists": "/youtube/channel/playlists",
+		"youtubeChannelPosts": "/youtube/channel/posts",
+		"youtubeChannelSearch": "/youtube/channel/search",
+		"youtubeChannelVideos": "/youtube/channel/videos",
+		"youtubeCommentReplies": "/youtube/comments/replies",
+		"youtubeCommentExtractor": "/youtube/comments",
+		"youtubePost": "/youtube/post",
+		"youtubeVideoDislikes": "/youtube/video/dislikes",
+		"youtubeHashtag": "/youtube/hashtag",
+		"youtubePlaylist": "/youtube/playlist",
+		"youtubeSearch": "/youtube/search",
+		"youtubeSearchSuggestions": "/youtube/search/suggestions",
+		"youtubeTagExtractor": "/youtube/video",
+		"youtubeTranscript": "/youtube/transcript",
+		"youtubeTranscriptLanguages": "/youtube/transcript/languages",
+		"youtubeShortsTrending": "/youtube/shorts/trending",
+		"youtubeFrames": "/youtube/frames",
+		"youtubeVideoSponsors": "/youtube/video/sponsors"
+	},
+	"fields": {
+		"accountCredits": {},
+		"airbnbListing": {
+			"listing_id": "listing_id",
+			"url": "url"
+		},
+		"airbnbReviews": {
+			"listing_id": "listing_id",
+			"url": "url",
+			"page": "page",
+			"sort": "sort"
+		},
+		"airbnbSearch": {
+			"location": "location (required)",
+			"check_in": "check_in",
+			"check_out": "check_out",
+			"adults": "adults",
+			"children": "children",
+			"currency": "currency",
+			"cursor": "cursor"
+		},
+		"amazonKeywordTool": {
+			"query": "query (required)"
+		},
+		"amazonBestSellersViewer": {
+			"category_id": "category_id (required)"
+		},
+		"amazonOffers": {
+			"asin": "asin",
+			"url": "url",
+			"domain": "domain",
+			"page": "page"
+		},
+		"amazonProduct": {
+			"url": "url (required)",
+			"timeout": "timeout"
+		},
+		"amazonProductSearch": {
+			"query": "query (required)",
+			"page": "page"
+		},
+		"appleProduct": {
+			"product_id": "product_id (required)",
+			"country": "country"
+		},
+		"appStoreReviewsViewer": {
+			"product_id": "product_id (required)"
+		},
+		"appStoreSearch": {
+			"query": "query (required)"
+		},
+		"appleMusicAlbum": {
+			"url": "url (required)"
+		},
+		"appleMusicArtist": {
+			"url": "url (required)"
+		},
+		"appleMusicSearch": {
+			"query": "query (required)",
+			"type": "type",
+			"country": "country",
+			"limit": "limit"
+		},
+		"appleMusicTrack": {
+			"url": "url (required)"
+		},
+		"autoscout24Listing": {
+			"url": "url (required)"
+		},
+		"autoscout24Search": {
+			"make": "make (required)",
+			"model": "model",
+			"page": "page",
+			"sort": "sort",
+			"country": "country",
+			"fuel": "fuel",
+			"gear": "gear",
+			"min_price": "min_price",
+			"max_price": "max_price",
+			"min_year": "min_year",
+			"max_year": "max_year",
+			"max_mileage": "max_mileage"
+		},
+		"blueskyPost": {
+			"url": "url (required)"
+		},
+		"blueskyPosts": {
+			"handle": "handle (required)",
+			"cursor": "cursor"
+		},
+		"blueskyProfile": {
+			"handle": "handle (required)"
+		},
+		"cosmosCollection": {
+			"url": "url (required)"
+		},
+		"cosmosCollectionPosts": {
+			"url": "url (required)",
+			"cursor": "cursor"
+		},
+		"cosmosPost": {
+			"url": "url (required)"
+		},
+		"cosmosProfile": {
+			"handle": "handle (required)"
+		},
+		"cosmosSearch": {
+			"query": "query (required)",
+			"cursor": "cursor"
+		},
+		"cosmosUserCollections": {
+			"handle": "handle (required)",
+			"cursor": "cursor"
+		},
+		"cosmosUserPosts": {
+			"handle": "handle (required)",
+			"cursor": "cursor"
+		},
+		"creatorEmails": {
+			"platform": "platform (required)",
+			"handle": "handle (required)"
+		},
+		"forexfactoryCalendar": {
+			"from": "from",
+			"to": "to",
+			"currency": "currency",
+			"impact": "impact",
+			"query": "query",
+			"timezone": "timezone"
+		},
+		"githubContributions": {
+			"username": "username (required)"
+		},
+		"githubTrendingDevelopers": {
+			"language": "language",
+			"since": "since"
+		},
+		"githubTrending": {
+			"language": "language",
+			"since": "since"
+		},
+		"googleAdsAd": {
+			"advertiser_id": "advertiser_id (required)",
+			"creative_id": "creative_id (required)"
+		},
+		"googleAdsAds": {
+			"advertiser_id": "advertiser_id",
+			"domain": "domain",
+			"region": "region",
+			"format": "format",
+			"page_token": "page_token"
+		},
+		"googleAdsAdvertisers": {
+			"query": "query (required)"
+		},
+		"googleAutocomplete": {
+			"query": "query (required)"
+		},
+		"googleFinance": {
+			"ticker": "ticker (required)",
+			"language": "language"
+		},
+		"googleFlights": {
+			"departure_id": "departure_id (required)",
+			"arrival_id": "arrival_id (required)",
+			"outbound_date": "outbound_date (required)",
+			"return_date": "return_date",
+			"adults": "adults",
+			"children": "children",
+			"infants_in_seat": "infants_in_seat",
+			"infants_on_lap": "infants_on_lap",
+			"travel_class": "travel_class",
+			"stops": "stops",
+			"currency": "currency",
+			"country": "country",
+			"language": "language"
+		},
+		"googleHotels": {
+			"query": "query (required)",
+			"check_in_date": "check_in_date (required)",
+			"check_out_date": "check_out_date (required)",
+			"adults": "adults",
+			"children_ages": "children_ages",
+			"currency": "currency",
+			"sort": "sort",
+			"min_rating": "min_rating",
+			"hotel_class": "hotel_class",
+			"next_page_token": "next_page_token",
+			"country": "country",
+			"language": "language"
+		},
+		"googleGoto": {
+			"url": "url (required)"
+		},
+		"googleMapsPhotos": {
+			"data_id": "data_id",
+			"url": "url",
+			"next_page_token": "next_page_token",
+			"language": "language"
+		},
+		"googleMapsPlace": {
+			"query": "query",
+			"data_id": "data_id",
+			"url": "url",
+			"country": "country",
+			"language": "language"
+		},
+		"googleMapsReviews": {
+			"data_id": "data_id",
+			"url": "url",
+			"sort": "sort",
+			"next_page_token": "next_page_token",
+			"country": "country",
+			"language": "language"
+		},
+		"googleMapsBusinessSearch": {
+			"query": "query (required)"
+		},
+		"googleNewsSearch": {
+			"query": "query (required)"
+		},
+		"googlePatentDetails": {
+			"patent_id": "patent_id (required)",
+			"language": "language"
+		},
+		"googlePatents": {
+			"query": "query (required)",
+			"page": "page",
+			"num": "num",
+			"sort": "sort",
+			"before": "before",
+			"after": "after",
+			"inventor": "inventor",
+			"assignee": "assignee",
+			"country": "country",
+			"language": "language",
+			"status": "status",
+			"type": "type",
+			"litigation": "litigation",
+			"clustered": "clustered",
+			"dups": "dups",
+			"scholar": "scholar"
+		},
+		"googlePlayApp": {
+			"app_id": "app_id (required)",
+			"country": "country",
+			"language": "language"
+		},
+		"googlePlayReviews": {
+			"app_id": "app_id (required)",
+			"sort": "sort",
+			"num": "num",
+			"rating": "rating",
+			"page_token": "page_token",
+			"country": "country",
+			"language": "language"
+		},
+		"googlePlaySearch": {
+			"query": "query (required)",
+			"num": "num",
+			"price": "price",
+			"country": "country",
+			"language": "language"
+		},
+		"googleScholarAuthor": {
+			"author_id": "author_id (required)",
+			"results": "results",
+			"page": "page",
+			"sort": "sort",
+			"language": "language"
+		},
+		"googleSearchLight": {
+			"query": "query (required)",
+			"page": "page",
+			"country": "country",
+			"language": "language"
+		},
+		"googleTrendsExplorer": {
+			"query": "query (required)"
+		},
+		"googleTrendsAutocomplete": {
+			"query": "query (required)",
+			"language": "language"
+		},
+		"homeDepotProduct": {
+			"id": "id",
+			"url": "url"
+		},
+		"homeDepotSearch": {
+			"query": "query (required)",
+			"page": "page"
+		},
+		"idealistaSearch": {
+			"location": "location",
+			"operationParam": "operation",
+			"page": "page",
+			"url": "url"
+		},
+		"instagramExplore": {
+			"section": "section",
+			"cursor": "cursor"
+		},
+		"instagramHighlightViewer": {
+			"username": "username (required)"
+		},
+		"instagramProfileViewer": {
+			"username": "username (required)"
+		},
+		"instagramUsernameChecker": {
+			"username": "username (required)"
+		},
+		"investingEconomicCalendar": {
+			"from": "from",
+			"to": "to",
+			"country": "country",
+			"importance": "importance",
+			"limit": "limit",
+			"cursor": "cursor"
+		},
+		"kleinanzeigenSearch": {
+			"query": "query (required)",
+			"page": "page",
+			"sort": "sort",
+			"min_price": "min_price",
+			"max_price": "max_price",
+			"location_id": "location_id"
+		},
+		"kwaiPost": {
+			"url": "url (required)"
+		},
+		"kwaiPosts": {
+			"username": "username (required)",
+			"cursor": "cursor"
+		},
+		"kwaiProfile": {
+			"username": "username (required)"
+		},
+		"linkInBioPage": {
+			"url": "url (required)"
+		},
+		"olxOffer": {
+			"id": "id (required)",
+			"country": "country"
+		},
+		"olxSearch": {
+			"query": "query",
+			"country": "country",
+			"category_id": "category_id",
+			"sort": "sort",
+			"min_price": "min_price",
+			"max_price": "max_price",
+			"page": "page"
+		},
+		"pinterestBoard": {
+			"url": "url (required)",
+			"cursor": "cursor"
+		},
+		"pinterestBoards": {
+			"username": "username (required)",
+			"cursor": "cursor"
+		},
+		"pinterestPin": {
+			"url": "url (required)"
+		},
+		"pinterestProfile": {
+			"username": "username (required)"
+		},
+		"pinterestSearch": {
+			"query": "query (required)",
+			"cursor": "cursor"
+		},
+		"pinterestTopic": {
+			"url": "url (required)"
+		},
+		"pinterestUserPins": {
+			"username": "username (required)",
+			"cursor": "cursor"
+		},
+		"scholarPapersPaper": {
+			"id": "id (required)"
+		},
+		"scholarPapersSearch": {
+			"query": "query (required)",
+			"limit": "limit",
+			"offset": "offset",
+			"year": "year",
+			"fields": "fields"
+		},
+		"scholarPapersAuthor": {
+			"id": "id (required)",
+			"limit": "limit"
+		},
+		"scholarPapersAuthorSearch": {
+			"query": "query (required)",
+			"limit": "limit"
+		},
+		"rumbleChannel": {
+			"url": "url (required)",
+			"page": "page"
+		},
+		"rumbleVideo": {
+			"url": "url (required)"
+		},
+		"domainAgeChecker": {
+			"domain": "domain (required)"
+		},
+		"domainAuthorityChecker": {
+			"domain": "domain (required)"
+		},
+		"emailVerifier": {
+			"email": "email (required)"
+		},
+		"websiteTrafficChecker": {
+			"domain": "domain (required)"
+		},
+		"shopifyStore": {
+			"store": "store (required)"
+		},
+		"shopifyStoreReport": {
+			"store": "store (required)"
+		},
+		"similarwebSimilarSites": {
+			"domain": "domain (required)"
+		},
+		"similarwebWebsite": {
+			"domain": "domain (required)"
+		},
+		"snapchatProfileViewer": {
+			"username": "username (required)"
+		},
+		"snapchatSpotlight": {
+			"url": "url (required)"
+		},
+		"snapchatSpotlightComments": {
+			"url": "url (required)"
+		},
+		"soundcloudArtist": {
+			"url": "url (required)"
+		},
+		"soundcloudTrack": {
+			"url": "url (required)"
+		},
+		"soundcloudTracks": {
+			"url": "url (required)",
+			"cursor": "cursor"
+		},
+		"spotifyAlbum": {
+			"url": "url (required)"
+		},
+		"spotifyArtist": {
+			"url": "url (required)"
+		},
+		"spotifyEpisodes": {
+			"url": "url (required)",
+			"offset": "offset"
+		},
+		"spotifyPlaylist": {
+			"url": "url (required)",
+			"offset": "offset"
+		},
+		"spotifyPodcast": {
+			"url": "url (required)"
+		},
+		"spotifySearch": {
+			"query": "query (required)",
+			"type": "type",
+			"limit": "limit"
+		},
+		"spotifyTrack": {
+			"url": "url (required)"
+		},
+		"telegramChannel": {
+			"channel": "channel (required)"
+		},
+		"telegramPost": {
+			"url": "url (required)"
+		},
+		"telegramPosts": {
+			"channel": "channel (required)",
+			"before": "before"
+		},
+		"threadsPost": {
+			"url": "url (required)"
+		},
+		"threadsPosts": {
+			"username": "username (required)"
+		},
+		"threadsProfile": {
+			"username": "username (required)"
+		},
+		"threadsSearch": {
+			"query": "query (required)"
+		},
+		"tiktokAdsAdvertisers": {
+			"query": "query (required)",
+			"region": "region"
+		},
+		"tiktokAdsSearch": {
+			"query": "query",
+			"region": "region",
+			"days": "days",
+			"cursor": "cursor"
+		},
+		"tiktokCollections": {
+			"username": "username (required)",
+			"cursor": "cursor"
+		},
+		"tiktokCommentReplies": {
+			"video_id": "video_id (required)",
+			"comment_id": "comment_id (required)",
+			"count": "count",
+			"cursor": "cursor"
+		},
+		"tiktokComments": {
+			"url": "url",
+			"video_id": "video_id",
+			"count": "count",
+			"cursor": "cursor"
+		},
+		"tiktokEngagementRateCalculator": {
+			"username": "username (required)"
+		},
+		"tiktokHashtag": {
+			"hashtag": "hashtag (required)"
+		},
+		"tiktokLive": {
+			"username": "username (required)"
+		},
+		"tiktokPlaylists": {
+			"username": "username (required)",
+			"cursor": "cursor"
+		},
+		"tiktokProfileViewer": {
+			"username": "username (required)"
+		},
+		"tiktokProfileRegion": {
+			"username": "username (required)"
+		},
+		"tiktokProfileVideos": {
+			"username": "username (required)",
+			"cursor": "cursor"
+		},
+		"tiktokSearchSuggestions": {
+			"query": "query (required)"
+		},
+		"tiktokTranscript": {
+			"url": "url (required)"
+		},
+		"tiktokSearchUsers": {
+			"query": "query (required)"
+		},
+		"tiktokUsernameChecker": {
+			"username": "username (required)"
+		},
+		"twitchChannel": {
+			"username": "username (required)"
+		},
+		"twitchClip": {
+			"url": "url (required)"
+		},
+		"twitchSchedule": {
+			"username": "username (required)"
+		},
+		"twitchVideos": {
+			"username": "username (required)",
+			"limit": "limit"
+		},
+		"vintedSearch": {
+			"query": "query",
+			"country": "country",
+			"sort": "sort",
+			"min_price": "min_price",
+			"max_price": "max_price",
+			"condition": "condition",
+			"category_ids": "category_ids",
+			"brand_ids": "brand_ids",
+			"size_ids": "size_ids",
+			"color_ids": "color_ids",
+			"page": "page",
+			"limit": "limit"
+		},
+		"vintedSeller": {
+			"seller": "seller (required)",
+			"country": "country"
+		},
+		"vintedSellerItems": {
+			"seller": "seller (required)",
+			"country": "country",
+			"page": "page",
+			"limit": "limit"
+		},
+		"walmartKeywordTool": {
+			"query": "query (required)"
+		},
+		"walmartProduct": {
+			"url": "url (required)"
+		},
+		"walmartProductSearch": {
+			"query": "query (required)"
+		},
+		"walmartReviews": {
+			"url": "url (required)"
+		},
+		"weiboComments": {
+			"id": "id (required)",
+			"cursor": "cursor"
+		},
+		"weiboPost": {
+			"id": "id (required)"
+		},
+		"weiboProfile": {
+			"uid": "uid",
+			"screen_name": "screen_name"
+		},
+		"weiboTrending": {},
+		"twitterTweet": {
+			"url": "url",
+			"tweet_id": "tweet_id"
+		},
+		"twitterTweets": {
+			"username": "username",
+			"url": "url",
+			"limit": "limit"
+		},
+		"twitterProfile": {
+			"username": "username",
+			"url": "url"
+		},
+		"xVideoTranscript": {
+			"url": "url (required)"
+		},
+		"yahooFinanceChart": {
+			"symbol": "symbol (required)",
+			"range": "range",
+			"interval": "interval"
+		},
+		"yahooFinanceQuote": {
+			"symbols": "symbols (required)"
+		},
+		"yahooFinanceSearch": {
+			"query": "query (required)"
+		},
+		"yelpBusiness": {
+			"url": "url (required)"
+		},
+		"yelpReviews": {
+			"url": "url (required)",
+			"sort": "sort",
+			"page": "page",
+			"query": "query"
+		},
+		"yelpSearch": {
+			"query": "query (required)",
+			"location": "location (required)",
+			"limit": "limit"
+		},
+		"youtubeChannelViewer": {
+			"channel_id": "channel_id (required)"
+		},
+		"youtubeBannerDownloader": {
+			"channel_id": "channel_id (required)"
+		},
+		"youtubeChannelIdFinder": {
+			"handle": "handle (required)"
+		},
+		"youtubeChannelPlaylists": {
+			"channel_id": "channel_id",
+			"continuation": "continuation"
+		},
+		"youtubeChannelPosts": {
+			"channel_id": "channel_id",
+			"continuation": "continuation"
+		},
+		"youtubeChannelSearch": {
+			"channel_id": "channel_id",
+			"query": "query",
+			"continuation": "continuation"
+		},
+		"youtubeChannelVideos": {
+			"channel_id": "channel_id",
+			"continuation": "continuation",
+			"tab": "tab",
+			"sort": "sort"
+		},
+		"youtubeCommentReplies": {
+			"token": "token (required)"
+		},
+		"youtubeCommentExtractor": {
+			"url": "url (required)",
+			"next_page_token": "next_page_token"
+		},
+		"youtubePost": {
+			"url": "url",
+			"id": "id"
+		},
+		"youtubeVideoDislikes": {
+			"url": "url (required)"
+		},
+		"youtubeHashtag": {
+			"tag": "tag",
+			"continuation": "continuation",
+			"type": "type"
+		},
+		"youtubePlaylist": {
+			"playlist_id": "playlist_id",
+			"continuation": "continuation"
+		},
+		"youtubeSearch": {
+			"query": "query",
+			"continuation": "continuation",
+			"type": "type",
+			"limit": "limit",
+			"sp": "sp",
+			"country": "country",
+			"language": "language"
+		},
+		"youtubeSearchSuggestions": {
+			"query": "query (required)",
+			"country": "country",
+			"language": "language"
+		},
+		"youtubeTagExtractor": {
+			"url": "url (required)"
+		},
+		"youtubeTranscript": {
+			"url": "url (required)"
+		},
+		"youtubeTranscriptLanguages": {
+			"url": "url (required)"
+		},
+		"youtubeShortsTrending": {
+			"limit": "limit",
+			"continuation": "continuation"
+		},
+		"youtubeFrames": {
+			"url": "url (required)"
+		},
+		"youtubeVideoSponsors": {
+			"url": "url (required)"
+		}
+	}
+}

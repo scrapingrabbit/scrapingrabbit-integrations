@@ -9,6 +9,8 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
+import { actionFor, labelFor } from '../scripts/names.mjs';
+
 const require = createRequire(import.meta.url);
 const { ScrapingRabbit } = require('../dist/nodes/ScrapingRabbit/ScrapingRabbit.node.js');
 const { ScrapingRabbitApi } = require('../dist/credentials/ScrapingRabbitApi.credentials.js');
@@ -71,31 +73,42 @@ test('the calendar operations have a field named from that is sent as from', () 
 	}
 });
 
-// Labels are the first sentence of the spec text. A dot inside a domain or an ID ("amazon.com", "PL...") is not a
-// sentence end, so the label must be followed in the spec by a dot and then a space or the end of the text.
-const endsAtSentence = (label, specText) => {
-	if (!specText.startsWith(label)) return false;
-	// A label ending in a dot was cut inside an ellipsis ("UC... id" must not become "UC..").
-	if (label.endsWith('.')) return false;
-	const after = specText.slice(label.length);
-	return after === '' || /^\.(\s|$)/.test(after);
-};
-
-test('field labels and operation actions stop at a sentence end, not at a dot inside a word', () => {
+// n8n shows an action in a narrow panel and a label above a field, so both are short names from scripts/names.mjs.
+// The spec's own words must still be there in full, as the text under the name and the tooltip of the field.
+test('action names and field labels are short, and the full text is in the descriptions', () => {
 	for (const [path, item] of getPaths) {
 		const op = allOps.find((o) => o.routing.request.url === path);
-		assert.ok(endsAtSentence(op.action, item.get.description), `${path} action cut mid-word: "${op.action}"`);
+		assert.ok(op.action.length <= 60, `${path} action has ${op.action.length} characters: "${op.action}"`);
+		const summary = /^(.*?) Costs \d+ credits? per successful call\.$/s.exec(op.description)?.[1];
+		assert.ok(summary && item.get.description.startsWith(summary), `${path} description is not the spec's: "${op.description}"`);
+		// A dot inside "amazon.com" or "UC... id" is not a sentence end.
+		assert.match(item.get.description.slice(summary.length), /^(\s|$)/, `${path} description cut mid-word`);
 		for (const param of item.get.parameters ?? []) {
-			if (!param.description) continue;
 			const field = fieldFor(op, param.name);
-			assert.ok(endsAtSentence(field.displayName, param.description), `${path}.${param.name} label cut mid-word: "${field.displayName}"`);
+			assert.ok(field.displayName.length <= 40, `${path}.${param.name} label has ${field.displayName.length} characters`);
+			assert.equal(field.description, param.description ?? '', `${path}.${param.name}`);
 		}
 	}
 });
 
+test('no two operations have the same action, and no two fields of an operation the same label', () => {
+	assert.equal(new Set(allOps.map((o) => o.action)).size, allOps.length);
+	for (const op of allOps) {
+		const labels = props.filter((p) => p.displayOptions?.show?.operation?.includes(op.value)).map((p) => p.displayName);
+		assert.equal(new Set(labels).size, labels.length, op.value);
+	}
+});
+
+test('names follow one rule', () => {
+	const names = { 'Airbnb Listing': ['Airbnb', 'Get Airbnb listing'], 'TikTok User Search': ['TikTok', 'Search TikTok users'], 'Google Maps Search': ['Google', 'Search Google Maps'], 'YouTube Channel ID': ['YouTube', 'Get YouTube channel ID'], 'X (Twitter) Post': ['X (Twitter)', 'Get X (Twitter) post'], 'Research Paper Search': ['Research papers', 'Search research papers'], 'YouTube Channel Search': ['YouTube', 'Search YouTube channel videos'] };
+	for (const [name, [group, action]] of Object.entries(names)) assert.equal(actionFor(name, group), action);
+	const labels = { url: 'URL', listing_id: 'Listing ID', check_in_date: 'Check In Date', infants_in_seat: 'Infants in Seat', num: 'Number of Results' };
+	for (const [name, label] of Object.entries(labels)) assert.equal(labelFor(name), label);
+});
+
 // n8n does not save a value that equals the default, so a changed default silently sends saved workflows to another
-// endpoint. published-defaults.json was read from the package on npm. Its values must never change.
-const published = JSON.parse(readFileSync(new URL('./published-defaults.json', import.meta.url), 'utf8'));
+// endpoint. published.json was read from the package on npm. Only a newer release may add to it.
+const published = JSON.parse(readFileSync(new URL('./published.json', import.meta.url), 'utf8'));
 const load = (saved) => NodeHelpers.getNodeParameters(props, saved, true, false, { typeVersion: 1 }, description);
 
 test('defaults are the ones in the last published version', () => {
@@ -111,6 +124,29 @@ test('a workflow saved without an operation still runs the operation it was buil
 	for (const [resource, operation] of Object.entries(published.operations)) assert.equal(load({ resource }).operation, operation, resource);
 	// The resource is left out too when it is the default one.
 	assert.deepEqual(load({}), { resource: 'account', operation: 'accountCredits' });
+});
+
+test('every published operation and field is still there and sends the same request', () => {
+	for (const [operation, path] of Object.entries(published.paths)) {
+		const op = allOps.find((o) => o.value === operation);
+		assert.equal(op?.routing.request.url, path, operation);
+		const now = props.filter((p) => p.displayOptions?.show?.operation?.includes(operation));
+		for (const [name, sends] of Object.entries(published.fields[operation])) {
+			const field = now.find((p) => p.name === name);
+			assert.equal(`${field?.routing.send.property}${field?.required ? ' (required)' : ''}`, sends, `${operation}.${name}`);
+			assert.deepEqual([field.type, field.default], ['string', ''], `${operation}.${name}`);
+		}
+		// A field that is new may not be required: saved workflows do not have it.
+		for (const field of now) assert.ok(Object.hasOwn(published.fields[operation], field.name) || !field.required, `${operation}.${field.name}`);
+	}
+});
+
+test('a workflow saved with the published version loads with every value it had', () => {
+	for (const op of allOps.filter((o) => Object.hasOwn(published.paths, o.value))) {
+		const values = Object.fromEntries(Object.keys(published.fields[op.value]).map((name) => [name, `saved ${name}`]));
+		const loaded = load({ resource: op.resource, operation: op.value, ...values });
+		for (const [name, value] of Object.entries({ operation: op.value, ...values })) assert.equal(loaded[name], value, `${op.value}.${name}`);
+	}
 });
 
 function generate(edit) {
@@ -141,6 +177,20 @@ test('a new operation that sorts first does not become the default', () => {
 	assert.equal(status, 0, stderr);
 	assert.match(written, /"instagramAaa"/);
 	assert.match(written, /"instagram": "instagramHighlightViewer"/);
+});
+
+test('a new endpoint with long texts gets short names, and one the rule cannot shorten stops the generator', () => {
+	const long = `Everything about one thing: ${'a field, '.repeat(40)}and more. Costs 10 credits.`;
+	const added = endpoint('Instagram', 'instagramNew');
+	Object.assign(added.get, { summary: 'Instagram New Thing API', description: long, parameters: [{ name: 'thing_id', in: 'query', description: long }] });
+	const { status, stderr, written } = generate((paths) => { paths['/instagram/new'] = added; });
+	assert.equal(status, 0, stderr);
+	assert.match(written, /"action": "Get Instagram new thing"/);
+	assert.match(written, /"displayName": "Thing ID"/);
+	added.get.summary = `Instagram ${'Very '.repeat(12)}Long API`;
+	const refused = generate((paths) => { paths['/instagram/new'] = added; });
+	assert.match(refused.stderr, /Names too long for n8n: Get Instagram very/);
+	assert.equal(refused.written, null);
 });
 
 test('node talks to the production API and uses the credential', () => {
