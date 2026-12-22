@@ -198,3 +198,31 @@ test('other refusals and non-JSON errors still throw; successes pass through', a
 	const items = [{ json: { success: true, data: { credits: 5 } } }];
 	assert.equal(await throwOnApiError.call(context, items, { statusCode: 200, headers: {}, body: items[0].json }), items);
 });
+
+// The README is the only place the example workflows live, so read them from there, the way a user would copy them.
+const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
+const examples = [...readme.matchAll(/```json\n([\s\S]*?)\n```/g)].map(([, block]) => JSON.parse(block));
+
+test('the README has two example workflows, wired from one step to the next', () => {
+	assert.equal(examples.length, 2);
+	for (const { name, nodes, connections } of examples) {
+		const names = nodes.map((n) => n.name);
+		assert.equal(new Set(names).size, names.length, `${name}: node names`);
+		assert.equal(new Set(nodes.map((n) => n.id)).size, nodes.length, `${name}: node ids`);
+		const wired = Object.entries(connections).map(([from, { main }]) => [from, main[0][0].node]);
+		assert.deepEqual(wired, names.slice(1).map((to, i) => [names[i], to]), `${name}: connections`);
+	}
+});
+
+test('each example uses an operation and fields this node has', () => {
+	for (const { name, nodes } of examples) {
+		const own = nodes.filter((n) => n.type === node.type);
+		assert.equal(own.length, 1, name);
+		const [{ parameters, typeVersion }] = own;
+		assert.equal(typeVersion, description.version);
+		// n8n drops a parameter the node does not have and fills in a missing one, so the loaded node must equal the saved one.
+		assert.deepEqual(load(parameters), parameters, name);
+		assert.ok(allOps.some((o) => o.value === parameters.operation && o.resource === parameters.resource), `${name}: ${parameters.operation}`);
+		assert.equal(NodeHelpers.getNodeParametersIssues(props, { ...node, parameters }, description), null, name);
+	}
+});

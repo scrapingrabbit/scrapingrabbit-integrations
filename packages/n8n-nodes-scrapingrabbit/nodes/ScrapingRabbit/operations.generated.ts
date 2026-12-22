@@ -27,7 +27,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "accountCredits",
 		"name": "Credit balance",
 		"action": "Your current balance",
-		"description": "Your current balance. Free: it does not cost a credit, but it counts toward the rate limit.",
+		"description": "Your current balance. It includes creditsReserved, the credits your calls that are still running or were just interrupted have set aside. Free: it does not cost a credit, but it counts toward the rate limit.",
 		"path": "/account/credits",
 		"credits": 0,
 		"params": []
@@ -38,7 +38,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "airbnbListing",
 		"name": "Airbnb Listing",
 		"action": "One Airbnb listing in full: title, type, guests, rooms, description, location, rating with its categories, host (name, superhost, stats, response rate), highlights, amenities, house rules, safety notes and all photos",
-		"description": "One Airbnb listing in full: title, type, guests, rooms, description, location, rating with its categories, host (name, superhost, stats, response rate), highlights, amenities, house rules, safety notes and all photos. No price: search with dates for that. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send listing_id or url. A removed or private listing is a 404. Airbnb answers only through proxy exits on our side, which is why this costs the proxied tier.",
+		"description": "One Airbnb listing in full: title, type, guests, rooms, description, location, rating with its categories, host (name, superhost, stats, response rate), highlights, amenities, house rules, safety notes and all photos. No price: search with dates for that. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send listing_id or url. A removed or private listing is a 404. Airbnb answers only through proxy exits on our side.",
 		"path": "/airbnb/listing",
 		"credits": 10,
 		"params": [
@@ -104,7 +104,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "airbnbSearch",
 		"name": "Airbnb Search",
 		"action": "Airbnb stays for a place: listing id, title, type, rating, review count, price for the dates, badges, map position, photos and link, with cursors for the next pages",
-		"description": "Airbnb stays for a place: listing id, title, type, rating, review count, price for the dates, badges, map position, photos and link, with cursors for the next pages. About 18 stays a page. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Airbnb answers only through proxy exits on our side, which is why this costs the proxied tier.",
+		"description": "Airbnb stays for a place: listing id, title, type, rating, review count, price for the dates, badges, map position, photos and link, with cursors for the next pages. About 18 stays a page. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Airbnb answers only through proxy exits on our side.",
 		"path": "/airbnb/search",
 		"credits": 10,
 		"params": [
@@ -243,7 +243,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "amazonProduct",
 		"name": "Amazon Product",
 		"action": "One Amazon product page as JSON: title, price, availability, seller, images, description, feature bullets, technical details and specifications, plus the star rating, rating breakdown and number of ratings, and the review topics and \"Customers say\" summary when the page shows them",
-		"description": "One Amazon product page as JSON: title, price, availability, seller, images, description, feature bullets, technical details and specifications, plus the star rating, rating breakdown and number of ratings, and the review topics and \"Customers say\" summary when the page shows them. Costs 20 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The page is fetched from the Amazon site in the link, by ASIN. Amazon sometimes answers with a variant's page. The answer carries asin (the page's ASIN) and requested_asin (the one in your link): if they differ, the price and details belong to the variant, so compare them before saving a price. amazon.com hides review texts from signed-out visitors, so reviews.top_reviews is often empty (reviews.top_reviews_need_sign_in is then true); the rating and breakdown are still filled. reviews.review_summary is the \"Customers say\" text and reviews.review_highlights lists topics, each with its sentiment, Amazon's mention counts and short quotes. Both are left out when the page has no highlights.",
+		"description": "One Amazon product page as JSON: title, price, availability, seller, images, description, feature bullets, technical details and specifications, plus the star rating, rating breakdown and number of ratings, and the review topics and \"Customers say\" summary when the page shows them. Costs 20 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The page is fetched from the Amazon site in the link, by ASIN. Amazon shows prices and availability for the place a visitor comes from. amazon.co.uk is asked from the United Kingdom, amazon.de from Germany and every other site from the United States. When Amazon refuses that first try, the .co.uk or .de page is asked from the United States too, and some products then show another price or are not available. Amazon sometimes answers with a variant's page. The answer carries asin (the page's ASIN) and requested_asin (the one in your link): if they differ, the price and details belong to the variant, so compare them before saving a price. amazon.com hides review texts from signed-out visitors, so reviews.top_reviews is often empty (reviews.top_reviews_need_sign_in is then true); the rating and breakdown are still filled. reviews.review_summary is the \"Customers say\" text and reviews.review_highlights lists topics, each with its sentiment, Amazon's mention counts and short quotes. Both are left out when the page has no highlights.",
 		"path": "/amazon/products",
 		"credits": 20,
 		"params": [
@@ -465,7 +465,7 @@ export const operations: GeneratedOperation[] = [
 				"displayName": "An autoscout24 listing link (…/offers/<name>-<id>, any AutoScout24 country site) or the listing id",
 				"description": "",
 				"required": true,
-				"example": "https://www.autoscout24.com/offers/bmw-320-3-serie-320d-efficientdynamics-leder-cruise-diesel-grey-cat_ma13mo1641-00e2e3c5-c461-4a3e-afad-1c354b41f44f"
+				"example": "https://www.autoscout24.com/offers/porsche-959-gasoline-silver-cat_ma57mo15743-4c9de605-d418-4f9b-9ca2-e30a916d62b6"
 			}
 		]
 	},
@@ -812,7 +812,7 @@ export const operations: GeneratedOperation[] = [
 				"displayName": "The creator's handle (a leading @ is fine), or a link to their profile",
 				"description": "For YouTube, a channel id, @handle or channel link.",
 				"required": true,
-				"example": "natgeo"
+				"example": "mozilla"
 			}
 		]
 	},
@@ -1058,16 +1058,16 @@ export const operations: GeneratedOperation[] = [
 		"value": "googleFinance",
 		"name": "Google Finance",
 		"action": "A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs",
-		"description": "A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs. Costs 20 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
+		"description": "A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs. Costs 20 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). about is null when Google has no company profile, or when its parts do not belong to the same company. Check about for null before reading its fields. In other languages, title and about.name are in English. title and about are null when the English names could not be read. price_history holds about a month of daily closes. price_history is empty when Google lists no closes for the last month. If Google gives an average volume but no closes, its answer is incomplete: you get a 502 (UPSTREAM_ERROR), not charged.",
 		"path": "/google/finance",
 		"credits": 20,
 		"params": [
 			{
 				"name": "ticker",
-				"displayName": "The ticker with its exchange, like AAPL:NASDAQ, an index like .DJI:INDEXDJX, or a pair like BTC-USD",
+				"displayName": "The ticker with its exchange, like MSFT:NASDAQ, an index like .DJI:INDEXDJX, or a pair like BTC-USD",
 				"description": "",
 				"required": true,
-				"example": "AAPL:NASDAQ"
+				"example": "MSFT:NASDAQ"
 			},
 			{
 				"name": "language",
@@ -1283,7 +1283,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "googleGoto",
 		"name": "Google Link Resolver",
 		"action": "The address a Google result link points to",
-		"description": "The address a Google result link points to. Send a google.com /goto or /url link and get the destination, the last HTTP status and the number of hops. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The destination page itself is never requested, only Google's redirect. A /url?q= link is decoded without a request. The whole chain has a 25 second limit.",
+		"description": "The address a Google result link points to. Send a google.com /goto or /url link and get the destination, the last HTTP status and the number of hops. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The destination page itself is never requested, only Google's redirect. A /url?q= link is decoded without a request. The whole chain has a 25 second limit. After a link or two, Google may ask callers to wait before it opens the next one. We wait when it fits the limit; otherwise the call fails and is not charged.",
 		"path": "/google/goto",
 		"credits": 10,
 		"params": [
@@ -1818,8 +1818,8 @@ export const operations: GeneratedOperation[] = [
 		"resourceName": "Google",
 		"value": "googleSearchLight",
 		"name": "Google Search Light",
-		"action": "Google's organic web results only, from its lighter results page: position, title, link, domain and snippet",
-		"description": "Google's organic web results only, from its lighter results page: position, title, link, domain and snippet. No ads, answer boxes or related searches. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Read through a paid unblocker, so a call can take about 20 seconds.",
+		"action": "Google's organic web results only, from its lighter results page: position, title, link, resolved_url (the real address, when Google opens the link), domain (null when Google shows only the site's name), source (that name) and snippet",
+		"description": "Google's organic web results only, from its lighter results page: position, title, link, resolved_url (the real address, when Google opens the link), domain (null when Google shows only the site's name), source (that name) and snippet. No ads, answer boxes or related searches. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). resolved_url is the page's real address, or null when Google did not open its link within 2 seconds. Expect it on about a third of the results: Google opens only some links of each page, from almost none to nearly all. link is always Google's own /goto link and opens the page in a browser, so use resolved_url when it is there and link when it is not. /google/goto can resolve a link later, one per call; Google slows down many in a row. The srsltid tracking parameter Google adds to shop links is removed from resolved_url. domain comes from the real address when that is known, else from the results page. It is null when Google shows only a name that several addresses share, like Quora or LinkedIn (source then has the name). Each page is one call, charged separately. Read through a paid unblocker, so a call can take about 20 seconds.",
 		"path": "/google/search/light",
 		"credits": 25,
 		"params": [
@@ -1930,7 +1930,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "homeDepotSearch",
 		"name": "Home Depot Search",
 		"action": "Products on homedepot.com for a search: title, brand, model, price and original price, rating, review count, department, badges, image and link",
-		"description": "Products on homedepot.com for a search: title, brand, model, price and original price, rating, review count, department, badges, image and link. 24 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Some searches open a Home Depot category page instead of a results page (type is category in the answer). Category pages have 12 products a page (page_size in the answer); a department page that lists its own products has page 1 only, and page 2 or later is a 502 UPSTREAM_ERROR, which is not charged. Home Depot answers only on US residential exits, which is why this costs the proxied tier.",
+		"description": "Products on homedepot.com for a search: title, brand, model, price and original price, rating, review count, department, badges, image and link. 24 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Some searches open a Home Depot category page instead of a results page (type is category in the answer). Category pages have 12 products a page (page_size in the answer); a department page that lists its own products has page 1 only, and page 2 or later is a 502 UPSTREAM_ERROR, which is not charged. Home Depot answers only on US residential exits.",
 		"path": "/homedepot/search",
 		"credits": 10,
 		"params": [
@@ -1956,7 +1956,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "idealistaSearch",
 		"name": "Idealista Search",
 		"action": "Homes for sale or rent in Spain from Idealista: price, price per m², rooms, size, details, description, agency, link and photos",
-		"description": "Homes for sale or rent in Spain from Idealista: price, price per m², rooms, size, details, description, agency, link and photos. 30 homes a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send location or url, not both. Each page is one call, charged separately. Idealista answers only on Spanish residential exits, which is why this costs the proxied tier.",
+		"description": "Homes for sale or rent in Spain from Idealista: price, price per m², rooms, size, details, description, agency, link and photos. 30 homes a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send location or url, not both. Each page is one call, charged separately. Idealista answers only on Spanish residential exits.",
 		"path": "/idealista/search",
 		"credits": 10,
 		"params": [
@@ -2021,8 +2021,8 @@ export const operations: GeneratedOperation[] = [
 		"resourceName": "Instagram",
 		"value": "instagramHighlightViewer",
 		"name": "Instagram Highlights",
-		"action": "Browse a profile's Instagram highlights and the stories inside them",
-		"description": "Browse a profile's Instagram highlights and the stories inside them. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Photo and video links come from Instagram's own servers and may stop working after a while, so open them while you need them. A private account may show no highlights.",
+		"action": "Browse the story highlights of a public Instagram profile",
+		"description": "Browse the story highlights of a public Instagram profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Photo and video links come from Instagram's own servers and may stop working after a while, so open them while you need them. A private account may show no highlights.",
 		"path": "/instagram/highlights",
 		"credits": 10,
 		"params": [
@@ -2059,8 +2059,8 @@ export const operations: GeneratedOperation[] = [
 		"resourceName": "Instagram",
 		"value": "instagramUsernameChecker",
 		"name": "Instagram Username Availability",
-		"action": "See if an Instagram username is free, or who has it",
-		"description": "See if an Instagram username is free, or who has it. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public Instagram data at the time of the search. A name shown as available can still be blocked by Instagram at sign-up.",
+		"action": "See if a visible Instagram account uses a name and who it is",
+		"description": "See if a visible Instagram account uses a name and who it is. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public Instagram data at the time of the search. taken is true when a visible account was found. If none is visible, available is null, never true. The name may be free, reserved, deactivated, or used by an account that Instagram hides from logged-out visitors, such as an age-restricted one.",
 		"path": "/instagram/username/check",
 		"credits": 10,
 		"params": [
@@ -2728,7 +2728,7 @@ export const operations: GeneratedOperation[] = [
 				"displayName": "Email address",
 				"description": "Enter one email address.",
 				"required": true,
-				"example": "hello@example.com"
+				"example": "hello@scrapingrabbit.com"
 			}
 		]
 	},
@@ -2738,7 +2738,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "websiteTrafficChecker",
 		"name": "Website Traffic",
 		"action": "Estimate a site's organic search traffic and ranking keywords",
-		"description": "Estimate a site's organic search traffic and ranking keywords. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). These are estimates built from the keywords a site ranks for. They are not the site's own analytics. Brand-new sites and very small sites often show no data.",
+		"description": "Estimate a site's organic search traffic and ranking keywords. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). These are estimates built from the keywords a site ranks for. They are not the site's own analytics. The estimate is for searches in the United States. A site whose visitors are mostly elsewhere can look smaller than it is. \"No data\" means the data has no ranking keywords for the domain, not that the site has no visitors. New sites, small sites and domains that do not exist all get the same answer.",
 		"path": "/seo/website-traffic",
 		"credits": 10,
 		"params": [
@@ -2832,17 +2832,24 @@ export const operations: GeneratedOperation[] = [
 		"resourceName": "Snapchat",
 		"value": "snapchatProfileViewer",
 		"name": "Snapchat Profile",
-		"action": "See a public Snapchat profile without an account",
-		"description": "See a public Snapchat profile without an account. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles can be read. Private accounts show no data. Subscriber counts shown are the ones Snapchat publishes on the profile.",
+		"action": "See a public Snapchat account's bio, subscribers and Spotlight videos",
+		"description": "See a public Snapchat account's bio, subscribers and Spotlight videos. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles have details. For an account without one, Snapchat shows the name and nothing else. This page lists saved highlights by title and cover, and does not show the current story. The API returns the story too. Private snaps, friends lists and Snap scores are not included in either. In the API, story and highlights are an empty list when Snapchat shows none, and null when they could not be read, so check for null first. If include names only story, highlights or both, and none of them could be read, you get a 502 that is not charged. In the API, only the newest snap of a story has postedAt, and a story can hold fewer snaps than Snapchat counts. A highlight's snapCount is null when Snapchat lists it without any snaps, or when not all of them could be read. The Spotlight list is the first batch on the profile page (up to about 30 videos). Snapchat leaves out the view count on some of them. In the API, hasMoreHighlights and hasMoreSpotlight say whether the account has any that the answer does not hold. true: it has some and the answer holds none of them. false: Snapchat says it has none. null: Snapchat does not say, which is usual when the answer holds some. We have not seen Snapchat send more than 32 highlights. A free lookup is kept for 6 hours, so its counts can be that old.",
 		"path": "/snapchat/profile",
 		"credits": 10,
 		"params": [
 			{
 				"name": "username",
-				"displayName": "Snapchat username",
-				"description": "Enter a username, with or without the @.",
+				"displayName": "Snapchat username or profile link",
+				"description": "Enter a username, with or without the @, or paste a snapchat.com/@name or snapchat.com/add/name link.",
 				"required": true,
-				"example": "kyliejenner"
+				"example": "nba"
+			},
+			{
+				"name": "include",
+				"displayName": "The sections to return, as a comma list without spaces: story, highlights, spotlight",
+				"description": "The sections to return, as a comma list without spaces: story, highlights, spotlight. Left out, you get all three, with a title, cover and snapCount for each highlight. Name highlights to also get the snaps inside them (a big account can have over 1,000, about 300 KB). A section you do not name is an empty list.",
+				"required": false,
+				"example": ""
 			}
 		]
 	},
@@ -3510,7 +3517,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "tiktokProfileViewer",
 		"name": "TikTok Profile",
 		"action": "View the public stats, bio and link of a TikTok profile",
-		"description": "View the public stats, bio and link of a TikTok profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Counts are a snapshot and can differ slightly from the app.",
+		"description": "View the public stats, bio and link of a TikTok profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. A private account shows its counts and bio, but not its videos. Follower and like totals are exact. TikTok rounds the larger counts on single videos (4.2M), so averages are approximate. Counts are a snapshot and can differ slightly from the app.",
 		"path": "/tiktok/profile",
 		"credits": 10,
 		"params": [
@@ -3630,8 +3637,8 @@ export const operations: GeneratedOperation[] = [
 		"resourceName": "TikTok",
 		"value": "tiktokUsernameChecker",
 		"name": "TikTok Username Availability",
-		"action": "See if a TikTok username is free, or who has it",
-		"description": "See if a TikTok username is free, or who has it. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public TikTok data at the time of the search. A name shown as available can still be blocked by TikTok at sign-up.",
+		"action": "See if a visible TikTok account uses a name and who it is",
+		"description": "See if a visible TikTok account uses a name and who it is. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public TikTok data at the time of the search. taken is true when a visible account was found. If none is visible, available is null, never true. The name may be free, reserved, banned, or used by an account that TikTok does not show to logged-out visitors. When TikTok shows no account and does not say why, the answer is a 404 with the code UPSTREAM_NOT_FOUND, not charged. It does not mean that the name is free.",
 		"path": "/tiktok/username/check",
 		"credits": 10,
 		"params": [
@@ -4052,8 +4059,8 @@ export const operations: GeneratedOperation[] = [
 		"resourceName": "X (Twitter)",
 		"value": "twitterTweet",
 		"name": "X (Twitter) Post",
-		"action": "One X post: text, time, language, author, likes, reply count, hashtags, mentions, links, photos and videos (with the MP4 link), and the quoted post",
-		"description": "One X post: text, time, language, author, likes, reply count, hashtags, mentions, links, photos and videos (with the MP4 link), and the quoted post. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or tweet_id. A deleted or private post is a 404. View and repost counts are not in this answer; the posts endpoint has them.",
+		"action": "One X post: text, time, language, author, likes, reply count, hashtags, mentions, links, photos and videos (with the MP4 link), and the quoted or reposted post",
+		"description": "One X post: text, time, language, author, likes, reply count, hashtags, mentions, links, photos and videos (with the MP4 link), and the quoted or reposted post. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or tweet_id. A deleted or private post is a 404. View and repost counts are not in this answer; the posts endpoint has them. For a repost, reposted holds the original post with its own text, author, media and counts. The repost's own text starts with RT and its own counts are 0. For any other post reposted is null.",
 		"path": "/twitter/tweet",
 		"credits": 10,
 		"params": [
@@ -4078,8 +4085,8 @@ export const operations: GeneratedOperation[] = [
 		"resourceName": "X (Twitter)",
 		"value": "twitterTweets",
 		"name": "X (Twitter) Posts",
-		"action": "An X account's latest posts: text, date, likes, replies, reposts, views, reply/repost/quote flags, hashtags and links",
-		"description": "An X account's latest posts: text, date, likes, replies, reposts, views, reply/repost/quote flags, hashtags and links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send username or url. Reposts are included (isRetweet is true).",
+		"action": "Posts by an X account: text, date, likes, replies, reposts, views, reply/repost/quote flags, hashtags and links",
+		"description": "Posts by an X account: text, date, likes, replies, reposts, views, reply/repost/quote flags, hashtags and links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send username or url. Reposts are included (isRetweet is true). For many accounts X gives logged-out visitors older, well-known posts instead of the newest ones. Check each post's date.",
 		"path": "/twitter/tweets",
 		"credits": 10,
 		"params": [
@@ -4138,7 +4145,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "xVideoTranscript",
 		"name": "X Video Transcript",
 		"action": "Get the spoken words of any X video as text",
-		"description": "Get the spoken words of any X video as text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when X has captions for the video. Many videos have none. Auto-generated captions can contain mistakes. Posts without a video, and private accounts, have no transcript.",
+		"description": "Get the spoken words of any X video as text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when X has captions for the video. Many videos have none. For a repost, the transcript is of the original post's video, and reposted names that post (tweetId, url, author, description). For any other post reposted is null. Auto-generated captions can contain mistakes. Posts without a video, and private accounts, have no transcript.",
 		"path": "/twitter/transcript",
 		"credits": 10,
 		"params": [
@@ -4190,7 +4197,7 @@ export const operations: GeneratedOperation[] = [
 		"value": "yahooFinanceQuote",
 		"name": "Yahoo Finance Quote",
 		"action": "Live quotes for up to 50 tickers (stocks, ETFs, indexes, currencies, crypto): price, change, day range, volume, pre- and after-market price, market cap, 52-week range, averages, P/E, EPS, dividend, analyst rating and earnings date",
-		"description": "Live quotes for up to 50 tickers (stocks, ETFs, indexes, currencies, crypto): price, change, day range, volume, pre- and after-market price, market cap, 52-week range, averages, P/E, EPS, dividend, analyst rating and earnings date. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Unknown tickers are listed in not_found. A call where every ticker is unknown still answers with an empty quotes list and is charged 10 credits.",
+		"description": "Live quotes for up to 50 tickers (stocks, ETFs, indexes, currencies, crypto): price, change, day range, volume, pre- and after-market price, market cap, 52-week range, averages, P/E, EPS, dividend, analyst rating and earnings date. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Unknown tickers are listed in not_found. A call where every ticker is unknown is a 404 and is not charged.",
 		"path": "/yahoo-finance/quote",
 		"credits": 10,
 		"params": [

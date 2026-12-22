@@ -21,6 +21,217 @@ Pick a **Resource** (YouTube, TikTok, Instagram, X (Twitter), Amazon, Walmart, G
 
 Errors from the API (bad key, out of credits, rate limit, nothing found) stop the node with the API's code and message, or pass through as an error item when **Continue On Fail** is on. Failed calls are not charged.
 
+## Example workflows
+
+Copy a block, click the empty n8n canvas and paste. Then open the ScrapingRabbit node and pick your credential. Each run makes one call; the node shows what it costs.
+
+### YouTube transcript to plain text
+
+Gets the transcript of one video and joins its lines into one `text` field. Change **YouTube video link** to your own video.
+
+```json
+{
+  "name": "YouTube transcript to plain text",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "5c1a7b1e-0001-4000-8000-000000000001",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "youtube",
+        "operation": "youtubeTranscript",
+        "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+      },
+      "id": "5c1a7b1e-0001-4000-8000-000000000002",
+      "name": "Get transcript",
+      "type": "n8n-nodes-scrapingrabbit.scrapingRabbit",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5c1a7b1e-0001-4000-8000-000000000014",
+              "name": "video_id",
+              "value": "={{ $json.videoId }}",
+              "type": "string"
+            },
+            {
+              "id": "5c1a7b1e-0001-4000-8000-000000000015",
+              "name": "text",
+              "value": "={{ $json.transcript.map((line) => line.text).join(' ') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5c1a7b1e-0001-4000-8000-000000000003",
+      "name": "Join the lines",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Get transcript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get transcript": {
+      "main": [
+        [
+          {
+            "node": "Join the lines",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
+```
+
+### Google suggestions for a search
+
+Takes a search from an earlier step and returns one row per suggestion (`value`, `relevance`, `type`). Replace **Search** with your own source, such as a sheet: the node makes one call per incoming item.
+
+```json
+{
+  "name": "Google suggestions for a search",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "5c1a7b1e-0002-4000-8000-000000000001",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5c1a7b1e-0002-4000-8000-000000000025",
+              "name": "query",
+              "value": "youtube transcript",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5c1a7b1e-0002-4000-8000-000000000002",
+      "name": "Search",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "google",
+        "operation": "googleAutocomplete",
+        "query": "={{ $json.query }}"
+      },
+      "id": "5c1a7b1e-0002-4000-8000-000000000003",
+      "name": "Get suggestions",
+      "type": "n8n-nodes-scrapingrabbit.scrapingRabbit",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "suggestions",
+        "options": {}
+      },
+      "id": "5c1a7b1e-0002-4000-8000-000000000004",
+      "name": "One row per suggestion",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search": {
+      "main": [
+        [
+          {
+            "node": "Get suggestions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get suggestions": {
+      "main": [
+        [
+          {
+            "node": "One row per suggestion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
+```
+
 ## Upgrading from 0.2.4 or older
 
 Check your Google, X (Twitter), Apple App Store and SEO nodes once after the update. n8n does not save an operation that was the default, and some defaults changed before 0.3.0, so a node you never changed can open on a different operation:
