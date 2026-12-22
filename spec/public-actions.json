@@ -74,7 +74,7 @@
       "description": "Returns public search results for a query: news articles, local businesses, apps or search suggestions.",
       "input": { "key": "query", "label": "Query", "help": "What to search for, for example a topic, a company, or a business type and a place such as \"coffee in austin tx\"." },
       "routeBy": "type",
-      "typeField": { "key": "result_type", "label": "Result Type", "help": "The kind of results to return." },
+      "typeField": { "key": "result_type", "label": "Result Type", "help": "The kind of results to return.", "default": "news" },
       "routes": [
         { "value": "news", "label": "News articles", "operationId": "googleNewsSearch", "param": "query" },
         { "value": "local_businesses", "label": "Local businesses", "operationId": "googleMapsBusinessSearch", "param": "query" },

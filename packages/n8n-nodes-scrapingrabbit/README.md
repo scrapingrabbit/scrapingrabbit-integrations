@@ -25,11 +25,15 @@ Errors from the API (bad key, out of credits, rate limit, nothing found) stop th
 
 The resources, operations and fields are generated from the API's OpenAPI file, not written by hand:
 
+Use Node 24: with npm 10 (Node 22) `npm ci` stops with a lock file error.
+
 ```sh
 npm run generate   # reads ../../spec/openapi.json, or SCRAPINGRABBIT_SPEC=<path or URL>, or the live spec
 npm test           # builds, then checks every spec path is one operation with the right fields
 npm run lint
 ```
+
+The generator stops when a new resource has no default operation: add it to `scripts/defaults.json`. Never change a default that was published, because n8n leaves default values out of saved workflows.
 
 Optional live check (free, uses the balance endpoint only): `SCRAPINGRABBIT_API_KEY=... npm run smoke`.
 

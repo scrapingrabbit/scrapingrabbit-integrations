@@ -135,6 +135,10 @@ test('profile details route by host; a snapchat link is reduced to the username'
   }
 });
 
+test('the result type starts at news, whatever the order of the choices', () => {
+  assert.equal(App.searches.find_search_results.operation.inputFields.find((f) => f.key === 'result_type').default, 'news');
+});
+
 test('search results route by the generic type and return the first result plus the list', async () => {
   const news = [{ title: 'A' }, { title: 'B' }];
   nock(API).get('/v1/google/news').query({ query: 'ai' }).reply(200, { success: true, data: { feed_title: 'x', news_results: news } });

@@ -142,7 +142,7 @@ const modules = actions.map((action) => {
 	write(join(dir, 'static-parameters.json'), []);
 	write(join(dir, 'mappable-parameters.json'), [
 		...(action.typeField
-			? [{ name: action.typeField.key, type: 'select', label: action.typeField.label, help: action.typeField.help, required: true, default: action.routes[0].value, options: action.routes.map((r) => ({ label: r.label, value: r.value })) }]
+			? [{ name: action.typeField.key, type: 'select', label: action.typeField.label, help: action.typeField.help, required: true, default: action.typeField.default, options: action.routes.map((r) => ({ label: r.label, value: r.value })) }]
 			: []),
 		{ name: action.input.key, type: 'text', label: action.input.label, help: action.input.help, required: true },
 		// Make requires a limit on search modules; the API returns one page, so the limit only trims it.

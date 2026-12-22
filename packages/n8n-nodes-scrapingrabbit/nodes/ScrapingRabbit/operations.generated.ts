@@ -4861,3 +4861,49 @@ export const operations: GeneratedOperation[] = [
 		]
 	}
 ];
+
+// From scripts/defaults.json.
+export const defaultResource = "account";
+
+export const defaultOperations: Record<string, string> = {
+	"account": "accountCredits",
+	"airbnb": "airbnbListing",
+	"amazon": "amazonKeywordTool",
+	"appleAppStore": "appleProduct",
+	"appleMusic": "appleMusicAlbum",
+	"autoscout24": "autoscout24Listing",
+	"bluesky": "blueskyPost",
+	"cosmos": "cosmosCollection",
+	"creatorEmails": "creatorEmails",
+	"forexFactory": "forexfactoryCalendar",
+	"github": "githubContributions",
+	"google": "googleAdsAd",
+	"homeDepot": "homeDepotProduct",
+	"idealista": "idealistaSearch",
+	"instagram": "instagramHighlightViewer",
+	"investingCom": "investingEconomicCalendar",
+	"kleinanzeigen": "kleinanzeigenSearch",
+	"kwai": "kwaiPost",
+	"linkInBio": "linkInBioPage",
+	"olx": "olxOffer",
+	"pinterest": "pinterestBoard",
+	"researchPapers": "scholarPapersPaper",
+	"rumble": "rumbleChannel",
+	"seo": "domainAgeChecker",
+	"shopify": "shopifyStore",
+	"similarweb": "similarwebSimilarSites",
+	"snapchat": "snapchatProfileViewer",
+	"soundcloud": "soundcloudArtist",
+	"spotify": "spotifyAlbum",
+	"telegram": "telegramChannel",
+	"threads": "threadsPost",
+	"tiktok": "tiktokEngagementRateCalculator",
+	"twitch": "twitchChannel",
+	"vinted": "vintedSearch",
+	"walmart": "walmartKeywordTool",
+	"weibo": "weiboComments",
+	"x": "twitterTweet",
+	"yahooFinance": "yahooFinanceChart",
+	"yelp": "yelpBusiness",
+	"youtube": "youtubeChannelViewer"
+};

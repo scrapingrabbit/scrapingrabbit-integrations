@@ -92,6 +92,7 @@ test('search results route on the generic type dropdown, one request per value',
 	const params = read('app/modules/findSearchResults/mappable-parameters.json');
 	const type = params.find((p) => p.name === 'result_type');
 	assert.equal(type.type, 'select');
+	assert.equal(type.default, 'news');
 	const reqs = requestsOf('findSearchResults');
 	assert.deepEqual(reqs.map((r) => r.condition), type.options.map((o) => `{{parameters.result_type === '${o.value}'}}`));
 });

@@ -578,7 +578,8 @@
       "typeField": {
         "key": "result_type",
         "label": "Result Type",
-        "help": "The kind of results to return."
+        "help": "The kind of results to return.",
+        "default": "news"
       },
       "routes": [
         {
