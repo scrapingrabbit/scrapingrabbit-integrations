@@ -4,7 +4,7 @@
     "title": "ScrapingRabbit API",
     "version": "1.0.0",
     "summary": "Web scraping API with ready-made endpoints for social media, shopping, search and SEO data.",
-    "description": "One GET request returns clean JSON. Send your API key in the `x-api-key` header (or as a Bearer token).\n\nNew accounts get 1,000 free credits. A call is charged only when it succeeds; failed calls and calls where the source has nothing cost nothing. Each operation lists its cost in `x-credits`.\n\nRate limits per API key, per minute: free 10, Starter 60, Pro 120, Scale 300.\n\nCreate a key and see plans at https://scrapingrabbit.com/dashboard/keys and https://scrapingrabbit.com/pricing.",
+    "description": "One GET request returns clean JSON. Send your API key in the `x-api-key` header (or as a Bearer token).\n\nNew accounts get 1,000 free credits. You pay only for successful calls. Failed calls are free, and so is a 404 (not found). A successful call with an empty result, such as a profile without posts, is charged like any other. Each operation lists its cost in `x-credits`.\n\nRate limits per API key, per minute: free 10, Starter 60, Pro 120, Scale 300.\n\nCreate a key and see plans at https://scrapingrabbit.com/dashboard/keys and https://scrapingrabbit.com/pricing.",
     "termsOfService": "https://scrapingrabbit.com/legal/terms",
     "contact": {
       "name": "ScrapingRabbit",
@@ -901,7 +901,7 @@
       "get": {
         "operationId": "tiktokUsernameChecker",
         "summary": "TikTok Username Availability API",
-        "description": "See if a TikTok username is free, or who has it. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public TikTok data at the time of the search. A name shown as available can still be blocked by TikTok at sign-up.",
+        "description": "See if a visible TikTok account uses a name and who it is. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public TikTok data at the time of the search. taken is true when a visible account was found. If none is visible, available is null, never true. The name may be free, reserved, banned, or used by an account that TikTok does not show to logged-out visitors. When TikTok shows no account and does not say why, the answer is a 404 with the code UPSTREAM_NOT_FOUND, not charged. It does not mean that the name is free.",
         "tags": [
           "TikTok"
         ],
@@ -1000,7 +1000,7 @@
       "get": {
         "operationId": "tiktokProfileViewer",
         "summary": "TikTok Profile API",
-        "description": "View the public stats, bio and link of a TikTok profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Counts are a snapshot and can differ slightly from the app.",
+        "description": "View the public stats, bio and link of a TikTok profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. A private account shows its counts and bio, but not its videos. Follower and like totals are exact. TikTok rounds the larger counts on single videos (4.2M), so averages are approximate. Counts are a snapshot and can differ slightly from the app.",
         "tags": [
           "TikTok"
         ],
@@ -1268,7 +1268,7 @@
       "get": {
         "operationId": "instagramUsernameChecker",
         "summary": "Instagram Username Availability API",
-        "description": "See if an Instagram username is free, or who has it. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public Instagram data at the time of the search. A name shown as available can still be blocked by Instagram at sign-up.",
+        "description": "See if a visible Instagram account uses a name and who it is. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public Instagram data at the time of the search. taken is true when a visible account was found. If none is visible, available is null, never true. The name may be free, reserved, deactivated, or used by an account that Instagram hides from logged-out visitors, such as an age-restricted one.",
         "tags": [
           "Instagram"
         ],
@@ -1481,7 +1481,7 @@
       "get": {
         "operationId": "instagramHighlightViewer",
         "summary": "Instagram Highlights API",
-        "description": "Browse a profile's Instagram highlights and the stories inside them. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Photo and video links come from Instagram's own servers and may stop working after a while, so open them while you need them. A private account may show no highlights.",
+        "description": "Browse the story highlights of a public Instagram profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Photo and video links come from Instagram's own servers and may stop working after a while, so open them while you need them. A private account may show no highlights.",
         "tags": [
           "Instagram"
         ],
@@ -1892,7 +1892,7 @@
       "get": {
         "operationId": "websiteTrafficChecker",
         "summary": "Website Traffic API",
-        "description": "Estimate a site's organic search traffic and ranking keywords. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). These are estimates built from the keywords a site ranks for. They are not the site's own analytics. Brand-new sites and very small sites often show no data.",
+        "description": "Estimate a site's organic search traffic and ranking keywords. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). These are estimates built from the keywords a site ranks for. They are not the site's own analytics. The estimate is for searches in the United States. A site whose visitors are mostly elsewhere can look smaller than it is. \"No data\" means the data has no ranking keywords for the domain, not that the site has no visitors. New sites, small sites and domains that do not exist all get the same answer.",
         "tags": [
           "SEO"
         ],
@@ -2000,7 +2000,7 @@
               "type": "string",
               "maxLength": 300
             },
-            "example": "hello@example.com"
+            "example": "hello@scrapingrabbit.com"
           }
         ],
         "responses": {
@@ -2030,35 +2030,32 @@
                   "message": "Email checked",
                   "data": {
                     "success": true,
-                    "email": "hello@example.com",
+                    "email": "hello@scrapingrabbit.com",
                     "isValid": true,
                     "validSyntax": true,
                     "hasMxRecords": true,
                     "isDisposable": false,
-                    "isRoleAccount": false,
+                    "isRoleAccount": true,
                     "isFreeProvider": false,
                     "reachability": "unknown",
                     "username": "hello",
-                    "domain": "example.com",
-                    "normalizedEmail": "hello@example.com",
+                    "domain": "scrapingrabbit.com",
+                    "normalizedEmail": "hello@scrapingrabbit.com",
                     "mxRecords": [
-                      "."
+                      "route1.mx.cloudflare.net.",
+                      "route3.mx.cloudflare.net.",
+                      "route2.mx.cloudflare.net."
                     ],
-                    "smtpCanConnect": false,
-                    "smtpIsDeliverable": false,
-                    "smtpIsCatchAll": false,
-                    "smtpHasFullInbox": false,
-                    "smtpIsDisabled": false,
                     "gravatarUrl": null,
                     "hasGravatar": false,
                     "haveIBeenPwned": null,
                     "apiSource": "hybrid",
                     "api1Success": true,
                     "api2Success": true,
-                    "validationDurationMs": 49
+                    "validationDurationMs": 1233
                   },
                   "meta": {
-                    "timestamp": "2026-11-28T08:06:00.673Z",
+                    "timestamp": "2026-12-22T07:08:31.375Z",
                     "apiVersion": "1.0",
                     "engine": "email_verify"
                   }
@@ -2224,7 +2221,7 @@
       "get": {
         "operationId": "snapchatProfileViewer",
         "summary": "Snapchat Profile API",
-        "description": "See a public Snapchat profile without an account. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles can be read. Private accounts show no data. Subscriber counts shown are the ones Snapchat publishes on the profile.",
+        "description": "See a public Snapchat account's bio, subscribers and Spotlight videos. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles have details. For an account without one, Snapchat shows the name and nothing else. This page lists saved highlights by title and cover, and does not show the current story. The API returns the story too. Private snaps, friends lists and Snap scores are not included in either. In the API, story and highlights are an empty list when Snapchat shows none, and null when they could not be read, so check for null first. If include names only story, highlights or both, and none of them could be read, you get a 502 that is not charged. In the API, only the newest snap of a story has postedAt, and a story can hold fewer snaps than Snapchat counts. A highlight's snapCount is null when Snapchat lists it without any snaps, or when not all of them could be read. The Spotlight list is the first batch on the profile page (up to about 30 videos). Snapchat leaves out the view count on some of them. In the API, hasMoreHighlights and hasMoreSpotlight say whether the account has any that the answer does not hold. true: it has some and the answer holds none of them. false: Snapchat says it has none. null: Snapchat does not say, which is usual when the answer holds some. We have not seen Snapchat send more than 32 highlights. A free lookup is kept for 6 hours, so its counts can be that old.",
         "tags": [
           "Snapchat"
         ],
@@ -2235,12 +2232,23 @@
             "name": "username",
             "in": "query",
             "required": true,
-            "description": "Snapchat username. Enter a username, with or without the @.",
+            "description": "Snapchat username or profile link. Enter a username, with or without the @, or paste a snapchat.com/@name or snapchat.com/add/name link.",
             "schema": {
               "type": "string",
               "maxLength": 300
             },
-            "example": "kyliejenner"
+            "example": "nba"
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "required": false,
+            "description": "The sections to return, as a comma list without spaces: story, highlights, spotlight. Left out, you get all three, with a title, cover and snapCount for each highlight. Name highlights to also get the snaps inside them (a big account can have over 1,000, about 300 KB). A section you do not name is an empty list.",
+            "schema": {
+              "type": "string",
+              "maxLength": 26,
+              "pattern": "^(story|highlights|spotlight)(,(story|highlights|spotlight)){0,2}$"
+            }
           }
         ],
         "responses": {
@@ -2270,46 +2278,87 @@
                   "message": "OK",
                   "data": {
                     "profile": {
-                      "username": "kyliejenner",
-                      "displayName": "King Kylie 👑",
-                      "bio": "",
-                      "website": "kyliecosmetics.com",
-                      "avatarUrl": "https://cf-st.sc-cdn.net/aps/bolt/aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvaEJwN3Z0ZFl5NFVOeFpnWk04dXBYP2JvPUVna3lBUVJJQWxBWllBRSUzRCZ1Yz0yNQ._RS0,90_FMjpeg",
-                      "heroImageUrl": "https://cf-st.sc-cdn.net/aps/bolt/aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvakRGcnNVaW1ta2ZsamFPa1ZUTWVwP2JvPUVna3lBUVJJQWxBWllBRSUzRCZ1Yz0yNQ._RS0,1080_FMjpeg",
-                      "subscribers": 28471500,
+                      "username": "nba",
+                      "displayName": "NBA",
+                      "bio": "30 teams, 1 goal.",
+                      "website": "NBA.com",
+                      "avatarUrl": "https://cf-st.sc-cdn.net/aps/bolt/aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvQ1dyd2o4SjBGQ0ZESzZzdkk5WUJiP2JvPUVna3lBUVJJQWxBWllBRSUzRCZ1Yz0yNQ._RS0,90_FMjpeg",
+                      "heroImageUrl": "https://cf-st.sc-cdn.net/aps/bolt/aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvRE5BQXJzZ0JFUWhSazlndVA5d1FmP2JvPUVna3lBUVJJQWxBWllBRSUzRCZ1Yz0yNQ._RS0,1080_FMjpeg",
+                      "subscribers": 3545800,
                       "badge": "star",
-                      "createdAt": "2019-05-22T18:01:50.393Z",
+                      "createdAt": "2018-05-17T22:48:15.058Z",
                       "public": true
                     },
-                    "story": [],
-                    "highlights": [],
-                    "spotlight": [
+                    "story": [
                       {
-                        "id": "W7_EDlXWTBiXAEEniNoMPwAAYcWVmcHNqb2p5AaEEYCyMAaEEX5T1AAAAAQ",
-                        "videoUrl": "https://cf-st.sc-cdn.net/d/fP2DrQyUjHVZgWhE7sNy8.27.IRZXSOY?mo=GmAaCTIBBEgCUC5gAVCiAVoQU3BvdGxpZ2h0U2hhcmluZ6IBOAgbEicKJQjQvucBIAEwnAQ4wAdAAUoOCgl-KiMgHx4jLSoQ9ANQ3tECaAIiCxIAKgdJUlpYU09ZkAPe0QI%3D&uc=46",
-                        "thumbnailUrl": "https://cf-st.sc-cdn.net/a/lBE4oMN8tLXU6nrzydPz5.256.IRZXSOY?mo=GkYaCTIBAUgCUC5gAVCgAVoQRGZMYXJnZVRodW1ibmFpbKIBEAiAAiILEgAqB0lSWlhTT1miARAImgoiCxIAKgdJUlpYU09Z&uc=46",
-                        "description": "In a cozy bedroom setting, a woman playfully uses a megaphone to wake someone up from sleep. She then sits up in bed, continuing her cheerful morning greeting before getting out of bed. The scene transitions to show her interacting with another person under the covers, culminating in a warm hug. Throughout the clip, she sings a cheerful 'Good morning' song, creating a lighthearted and affectionate start to the day.",
-                        "postedAt": "2026-10-04T00:45:35.349Z",
-                        "views": 93109,
-                        "shares": 66,
-                        "comments": 327
+                        "id": "2wzhbo4SSiWIG-fd9lWR2wAAgZGVnamN3aGprAaKZeLzzAaKZeLptAAAAAA",
+                        "type": "video",
+                        "mediaUrl": "https://cf-st.sc-cdn.net/d/5V90aryDtbqoeYvCWahrJ.1034.IRZXSOY",
+                        "previewUrl": "https://cf-st.sc-cdn.net/d/jZWv5z9oACgvVbrQMRg92.256.IRZXSOY"
                       },
                       {
-                        "id": "W7_EDlXWTBiXAEEniNoMPwAAYZWlsa25xZHJpAaDReu8GAaDReozIAAAAAQ",
-                        "videoUrl": "https://cf-st.sc-cdn.net/d/kZfX0TMVEFNAuPlye1Fst.27.IRZXSOY?mo=GmEaCTIBBEgCUC5gAVCiAVoQU3BvdGxpZ2h0U2hhcmluZ6IBOQgbEigKJgj1xrQDIAEwnAQ4wAdAAUoPCgrNAVtbV2tCNDA0EPQDUJD6AmgCIgsSACoHSVJaWFNPWZADkPoC&uc=46",
-                        "thumbnailUrl": "https://cf-st.sc-cdn.net/d/kZfX0TMVEFNAuPlye1Fst.1400.IRZXSOY?mo=GkYaCTIBBEgEUC5gAVClAloQRGZMYXJnZVRodW1ibmFpbKIBEAj4CiILEgAqB0lSWlhTT1miARAIlgsiCxIAKgdJUlpYU09Z&uc=46",
-                        "description": "Join Kylie Jenner and her daughter as they share their intimate 'get ready for bed' routine. From skincare and hair care to cuddling with a pet, this heartwarming vlog-style clip captures a candid moment of mother-daughter bonding before sleep.",
-                        "postedAt": "2026-09-24T03:34:24.712Z",
-                        "views": 225284,
-                        "shares": 280,
-                        "comments": 402
+                        "id": "2wzhbo4SSiWIG-fd9lWR2wAAgenhyemRoaHlkAaKZeL-kAaKZeLp3AAAAAA",
+                        "type": "video",
+                        "mediaUrl": "https://cf-st.sc-cdn.net/d/HOxM8cCh8MAPqQmtfFhvL.1034.IRZXSOY"
+                      },
+                      {
+                        "id": "2wzhbo4SSiWIG-fd9lWR2wAAgZmRycnhiaGJuAaKZeMA1AaKZeLqBAAAAAA",
+                        "type": "video",
+                        "mediaUrl": "https://cf-st.sc-cdn.net/d/BN5QE9TciQltDZ0DsV7cG.1034.IRZXSOY"
                       }
                     ],
-                    "hasMoreHighlights": false,
-                    "hasMoreSpotlight": false
+                    "highlights": [
+                      {
+                        "id": "029f2cc3-c0df-46c2-b610-485c137f9a0a",
+                        "title": "2025-26 NBA Finals 🏆",
+                        "thumbnailUrl": "https://cf-st.sc-cdn.net/d/ZXSSacNIpSYqxAm21SSGc.410",
+                        "snapCount": 4
+                      },
+                      {
+                        "id": "2941c1a3-96ba-45aa-bdf4-30b344e63e42",
+                        "title": "Your 2025-26 Kia NBA MVP 🏆",
+                        "thumbnailUrl": "https://cf-st.sc-cdn.net/d/iqFfVpTceYNBTtMJvlQns.410.IRZXSOY",
+                        "snapCount": 16
+                      },
+                      {
+                        "id": "918b1b3e-d60a-43e9-b5cd-651335d4687e",
+                        "title": "2026 All-Star Rosters ⭐️",
+                        "thumbnailUrl": "https://cf-st.sc-cdn.net/d/OVtsXn5gkLRCgYX1bsKWn.410",
+                        "snapCount": 5
+                      }
+                    ],
+                    "spotlight": [
+                      {
+                        "id": "W7_EDlXWTBiXAEEniNoMPwAAYZml0YWtraWlyAaKcbaoXAaKcbaYZAAAAAA",
+                        "videoUrl": "https://cf-st.sc-cdn.net/d/Gbt9mEym0tyfWEbUF8G2A.27.IRZXSOY",
+                        "thumbnailUrl": "https://cf-st.sc-cdn.net/d/R7Ey8AzYsrKjge5QyLUjM.256.IRZXSOY",
+                        "description": "This clip captures a moment from an NBA game where Luka Doncic, visibly fatigued, sits on the bench with his teammates. A fan in the crowd e...",
+                        "postedAt": "2026-12-22T06:26:01.369Z",
+                        "shares": 1,
+                        "comments": 2
+                      },
+                      {
+                        "id": "W7_EDlXWTBiXAEEniNoMPwAAYcWhtd2VtY29xAaKcbFC7AaKcZwavAAAAAA",
+                        "videoUrl": "https://cf-st.sc-cdn.net/d/msNoxNCE9TWBpw4FJ8ZqJ.27.IRZXSOY",
+                        "thumbnailUrl": "https://cf-st.sc-cdn.net/d/tLFTXzQ8K8SXvV0cnWFj4.256.IRZXSOY",
+                        "description": "In a heartwarming moment captured during a Denver Nuggets game, star player Nikola Jokic is seen carrying his young daughter in the stands. ...",
+                        "postedAt": "2026-12-22T06:18:47.343Z",
+                        "shares": 3
+                      },
+                      {
+                        "id": "W7_EDlXWTBiXAEEniNoMPwAAYbGVtaXhmZ2NxAaKcZYv7AaKcZAFgAAAAAA",
+                        "videoUrl": "https://cf-st.sc-cdn.net/d/5ZSWeOzRf05JDH49eP9u2.27.IRZXSOY",
+                        "thumbnailUrl": "https://cf-st.sc-cdn.net/d/Bju8hxzXLiCtNtxjmHaXu.256.IRZXSOY",
+                        "description": "Watch Aaron Gordon reunite with his former Denver Nuggets teammates in a heartfelt series of embraces. The emotional moment captures the str...",
+                        "postedAt": "2026-12-22T06:15:29.376Z",
+                        "shares": 1
+                      }
+                    ],
+                    "hasMoreHighlights": null,
+                    "hasMoreSpotlight": null
                   },
                   "meta": {
-                    "timestamp": "2026-12-07T02:49:29.549Z",
+                    "timestamp": "2026-12-22T09:51:48.611Z",
                     "apiVersion": "1.0",
                     "engine": "snapchat_profile"
                   }
@@ -4137,7 +4186,7 @@
       "get": {
         "operationId": "xVideoTranscript",
         "summary": "X Video Transcript API",
-        "description": "Get the spoken words of any X video as text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when X has captions for the video. Many videos have none. Auto-generated captions can contain mistakes. Posts without a video, and private accounts, have no transcript.",
+        "description": "Get the spoken words of any X video as text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when X has captions for the video. Many videos have none. For a repost, the transcript is of the original post's video, and reposted names that post (tweetId, url, author, description). For any other post reposted is null. Auto-generated captions can contain mistakes. Posts without a video, and private accounts, have no transcript.",
         "tags": [
           "X (Twitter)"
         ],
@@ -4186,6 +4235,7 @@
                     "url": "https://x.com/NASA/status/2119833829389041896",
                     "author": "NASA",
                     "description": "The weekend ends. The mission keeps going.\n\nThis is what American ambition looks like. 🇺🇸🚀 https://t.co/C5d5Z0imPm",
+                    "reposted": null,
                     "mediaId": "2119833138889158657",
                     "duration": 86.708,
                     "language": "en",
@@ -4259,7 +4309,7 @@
       "get": {
         "operationId": "googleSearchLight",
         "summary": "Google Search Light API",
-        "description": "Google's organic web results only, from its lighter results page: position, title, link, domain and snippet. No ads, answer boxes or related searches. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Read through a paid unblocker, so a call can take about 20 seconds.",
+        "description": "Google's organic web results only, from its lighter results page: position, title, link, resolved_url (the real address, when Google opens the link), domain (null when Google shows only the site's name), source (that name) and snippet. No ads, answer boxes or related searches. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). resolved_url is the page's real address, or null when Google did not open its link within 2 seconds. Expect it on about a third of the results: Google opens only some links of each page, from almost none to nearly all. link is always Google's own /goto link and opens the page in a browser, so use resolved_url when it is there and link when it is not. /google/goto can resolve a link later, one per call; Google slows down many in a row. The srsltid tracking parameter Google adds to shop links is removed from resolved_url. domain comes from the real address when that is known, else from the results page. It is null when Google shows only a name that several addresses share, like Quora or LinkedIn (source then has the name). Each page is one call, charged separately. Read through a paid unblocker, so a call can take about 20 seconds.",
         "tags": [
           "Google"
         ],
@@ -4345,21 +4395,27 @@
                         "title": "Running Shoes. Nike.com",
                         "link": "https://www.google.com/goto",
                         "domain": "www.nike.com",
-                        "snippet": "Shop the best selection of Nike running shoes at Nike.com."
+                        "source": "Nike",
+                        "snippet": "Shop the best selection of Nike running shoes at Nike.com.",
+                        "resolved_url": null
                       },
                       {
                         "position": 2,
                         "title": "Shop Men's Running Shoes",
                         "link": "https://www.google.com/goto",
                         "domain": "www.roadrunnersports.com",
-                        "snippet": "Buy men's running shoes from all the best brands at Road Runner Sports. Save with free shipping, 90-day returns, and cash rewards as a VIP m..."
+                        "source": "Road Runner Sports",
+                        "snippet": "Buy men's running shoes from all the best brands at Road Runner Sports. Save with free shipping, 90-day returns, and cash rewards as a VIP m...",
+                        "resolved_url": null
                       },
                       {
                         "position": 3,
                         "title": "Men's Running Shoes | adidas US",
                         "link": "https://www.google.com/goto",
                         "domain": "www.adidas.com",
-                        "snippet": "Lace up with men's running shoes at adidas. Shop lightweight, durable sneakers designed for jogging, training or race day comfort and perfor..."
+                        "source": "Adidas",
+                        "snippet": "Lace up with men's running shoes at adidas. Shop lightweight, durable sneakers designed for jogging, training or race day comfort and perfor...",
+                        "resolved_url": "https://www.adidas.com/us/men-running-shoes"
                       }
                     ],
                     "total_time_taken": 3.06
@@ -4407,7 +4463,7 @@
       "get": {
         "operationId": "googleGoto",
         "summary": "Google Link Resolver API",
-        "description": "The address a Google result link points to. Send a google.com /goto or /url link and get the destination, the last HTTP status and the number of hops. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The destination page itself is never requested, only Google's redirect. A /url?q= link is decoded without a request. The whole chain has a 25 second limit.",
+        "description": "The address a Google result link points to. Send a google.com /goto or /url link and get the destination, the last HTTP status and the number of hops. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The destination page itself is never requested, only Google's redirect. A /url?q= link is decoded without a request. The whole chain has a 25 second limit. After a link or two, Google may ask callers to wait before it opens the next one. We wait when it fits the limit; otherwise the call fails and is not charged.",
         "tags": [
           "Google"
         ],
@@ -4547,7 +4603,7 @@
             "schema": {
               "type": "string",
               "maxLength": 2000,
-              "pattern": "^https:\\/\\/(www\\.|maps\\.)?google\\.[a-z.]{2,10}\\/maps\\/([^\\s%]|%[0-9A-Fa-f]{2})*0x[0-9a-fA-F]{1,20}(:|%3A|%3a)0x[0-9a-fA-F]{1,20}([^\\s%]|%[0-9A-Fa-f]{2})*$"
+              "pattern": "^https:\\/\\/(www\\.|maps\\.)?google\\.((com|[a-z]{2}|co\\.[a-z]{2}|com\\.[a-z]{2})|cat)\\/maps\\/([^\\s%]|%[0-9A-Fa-f]{2})*0x[0-9a-fA-F]{1,20}(:|%3A|%3a)0x[0-9a-fA-F]{1,20}([^\\s%]|%[0-9A-Fa-f]{2})*$"
             }
           },
           {
@@ -4718,7 +4774,7 @@
             "schema": {
               "type": "string",
               "maxLength": 2000,
-              "pattern": "^https:\\/\\/(www\\.|maps\\.)?google\\.[a-z.]{2,10}\\/maps\\/([^\\s%]|%[0-9A-Fa-f]{2})*0x[0-9a-fA-F]{1,20}(:|%3A|%3a)0x[0-9a-fA-F]{1,20}([^\\s%]|%[0-9A-Fa-f]{2})*$"
+              "pattern": "^https:\\/\\/(www\\.|maps\\.)?google\\.((com|[a-z]{2}|co\\.[a-z]{2}|com\\.[a-z]{2})|cat)\\/maps\\/([^\\s%]|%[0-9A-Fa-f]{2})*0x[0-9a-fA-F]{1,20}(:|%3A|%3a)0x[0-9a-fA-F]{1,20}([^\\s%]|%[0-9A-Fa-f]{2})*$"
             }
           },
           {
@@ -4864,7 +4920,7 @@
             "schema": {
               "type": "string",
               "maxLength": 2000,
-              "pattern": "^https:\\/\\/(www\\.|maps\\.)?google\\.[a-z.]{2,10}\\/maps\\/([^\\s%]|%[0-9A-Fa-f]{2})*0x[0-9a-fA-F]{1,20}(:|%3A|%3a)0x[0-9a-fA-F]{1,20}([^\\s%]|%[0-9A-Fa-f]{2})*$"
+              "pattern": "^https:\\/\\/(www\\.|maps\\.)?google\\.((com|[a-z]{2}|co\\.[a-z]{2}|com\\.[a-z]{2})|cat)\\/maps\\/([^\\s%]|%[0-9A-Fa-f]{2})*0x[0-9a-fA-F]{1,20}(:|%3A|%3a)0x[0-9a-fA-F]{1,20}([^\\s%]|%[0-9A-Fa-f]{2})*$"
             }
           },
           {
@@ -6098,7 +6154,7 @@
       "get": {
         "operationId": "googleFinance",
         "summary": "Google Finance API",
-        "description": "A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs. Costs 20 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
+        "description": "A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs. Costs 20 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). about is null when Google has no company profile, or when its parts do not belong to the same company. Check about for null before reading its fields. In other languages, title and about.name are in English. title and about are null when the English names could not be read. price_history holds about a month of daily closes. price_history is empty when Google lists no closes for the last month. If Google gives an average volume but no closes, its answer is incomplete: you get a 502 (UPSTREAM_ERROR), not charged.",
         "tags": [
           "Google"
         ],
@@ -6109,13 +6165,13 @@
             "name": "ticker",
             "in": "query",
             "required": true,
-            "description": "The ticker with its exchange, like AAPL:NASDAQ, an index like .DJI:INDEXDJX, or a pair like BTC-USD.",
+            "description": "The ticker with its exchange, like MSFT:NASDAQ, an index like .DJI:INDEXDJX, or a pair like BTC-USD.",
             "schema": {
               "type": "string",
               "maxLength": 34,
               "pattern": "^\\.?[A-Za-z0-9]{1,12}([.-][A-Za-z0-9]{1,6})?(:[A-Za-z0-9]{2,12})?$"
             },
-            "example": "AAPL:NASDAQ"
+            "example": "MSFT:NASDAQ"
           },
           {
             "name": "language",
@@ -8929,7 +8985,7 @@
                         "published_date": "7 years ago",
                         "text": "Nice 👌",
                         "likes": "15K",
-                        "replies": 0
+                        "replies": 1
                       },
                       {
                         "comment_id": "UgyaEE4RK3LmE06FeJp4AaABAg.91bmow5-ynA91yze6BNmYW",
@@ -8943,7 +8999,7 @@
                         "published_date": "7 years ago",
                         "text": "Nice",
                         "likes": "11K",
-                        "replies": 0
+                        "replies": 10
                       },
                       {
                         "comment_id": "UgyaEE4RK3LmE06FeJp4AaABAg.91bmow5-ynA929G-qC6oWd",
@@ -8957,7 +9013,7 @@
                         "published_date": "7 years ago",
                         "text": "Oof",
                         "likes": "8.3K",
-                        "replies": 0
+                        "replies": 6
                       }
                     ],
                     "next_page_token": "EXAMPLE_NEXT_PAGE_TOKEN"
@@ -9205,7 +9261,7 @@
       "get": {
         "operationId": "amazonProduct",
         "summary": "Amazon Product API",
-        "description": "One Amazon product page as JSON: title, price, availability, seller, images, description, feature bullets, technical details and specifications, plus the star rating, rating breakdown and number of ratings, and the review topics and \"Customers say\" summary when the page shows them. Costs 20 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The page is fetched from the Amazon site in the link, by ASIN. Amazon sometimes answers with a variant's page. The answer carries asin (the page's ASIN) and requested_asin (the one in your link): if they differ, the price and details belong to the variant, so compare them before saving a price. amazon.com hides review texts from signed-out visitors, so reviews.top_reviews is often empty (reviews.top_reviews_need_sign_in is then true); the rating and breakdown are still filled. reviews.review_summary is the \"Customers say\" text and reviews.review_highlights lists topics, each with its sentiment, Amazon's mention counts and short quotes. Both are left out when the page has no highlights.",
+        "description": "One Amazon product page as JSON: title, price, availability, seller, images, description, feature bullets, technical details and specifications, plus the star rating, rating breakdown and number of ratings, and the review topics and \"Customers say\" summary when the page shows them. Costs 20 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The page is fetched from the Amazon site in the link, by ASIN. Amazon shows prices and availability for the place a visitor comes from. amazon.co.uk is asked from the United Kingdom, amazon.de from Germany and every other site from the United States. When Amazon refuses that first try, the .co.uk or .de page is asked from the United States too, and some products then show another price or are not available. Amazon sometimes answers with a variant's page. The answer carries asin (the page's ASIN) and requested_asin (the one in your link): if they differ, the price and details belong to the variant, so compare them before saving a price. amazon.com hides review texts from signed-out visitors, so reviews.top_reviews is often empty (reviews.top_reviews_need_sign_in is then true); the rating and breakdown are still filled. reviews.review_summary is the \"Customers say\" text and reviews.review_highlights lists topics, each with its sentiment, Amazon's mention counts and short quotes. Both are left out when the page has no highlights.",
         "tags": [
           "Amazon"
         ],
@@ -9542,66 +9598,66 @@
                     "asin": "0735211299",
                     "link": "https://www.amazon.com/dp/0735211299",
                     "page": 1,
-                    "title": "Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones Atomic Habits: An Easy & Proven Way to Build Good Habits & Break B...",
+                    "title": "Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones",
                     "image": "https://m.media-amazon.com/images/I/417nMGle9rL.jpg",
-                    "rating": null,
-                    "reviews_count": 150884,
+                    "rating": 4.8,
+                    "reviews_count": 150913,
                     "featured_offer": null,
-                    "total_offers": 174,
+                    "total_offers": 181,
                     "has_next_page": true,
                     "offers": [
                       {
                         "position": 1,
-                        "condition": "Used - Good",
-                        "price": 9.98,
-                        "price_text": "$9.98",
+                        "condition": "Used - Acceptable",
+                        "price": 7.07,
+                        "price_text": "$7.07",
                         "currency_symbol": "$",
-                        "delivery_price": 0,
-                        "delivery": "FREE delivery January 5 - 16 on orders shipped by Amazon over $35 Or fastest delivery January 4 - 14 Arrives after Christmas. Need a gift so...",
-                        "ships_from": "Amazon.com",
-                        "sold_by": "LuxuryMerchandise (Veteran Owned)",
-                        "seller_id": "A1SYE57IZFNXCN",
-                        "fulfilled_by_amazon": true,
+                        "delivery_price": 3.99,
+                        "delivery": "$3.99 delivery Saturday, January 2",
+                        "ships_from": "GoodwillBooks",
+                        "sold_by": "GoodwillBooks",
+                        "seller_id": "A30C5UTL788WQU",
+                        "fulfilled_by_amazon": false,
                         "seller_rating": 5,
-                        "seller_ratings_count": 6431,
-                        "seller_positive_percent": 98
+                        "seller_ratings_count": 346952,
+                        "seller_positive_percent": 97
                       },
                       {
                         "position": 2,
                         "condition": "Used - Acceptable",
-                        "price": 5.99,
-                        "price_text": "$5.99",
+                        "price": 8.16,
+                        "price_text": "$8.16",
                         "currency_symbol": "$",
                         "delivery_price": 3.99,
-                        "delivery": "$3.99 delivery Tuesday, December 29",
+                        "delivery": "$3.99 delivery Thursday, December 31",
+                        "ships_from": "Missouri_Goodwill_Industries",
+                        "sold_by": "Missouri_Goodwill_Industries",
+                        "seller_id": "A34BMBVKYMFPWL",
+                        "fulfilled_by_amazon": false,
+                        "seller_rating": 5,
+                        "seller_ratings_count": 55579,
+                        "seller_positive_percent": 94
+                      },
+                      {
+                        "position": 3,
+                        "condition": "Used - Acceptable",
+                        "price": 8.16,
+                        "price_text": "$8.16",
+                        "currency_symbol": "$",
+                        "delivery_price": 3.99,
+                        "delivery": "$3.99 delivery Thursday, December 31",
                         "ships_from": "Clickgoodwill",
                         "sold_by": "Clickgoodwill",
                         "seller_id": "A3AM3URTMSBDCO",
                         "fulfilled_by_amazon": false,
                         "seller_rating": 5,
-                        "seller_ratings_count": 232643,
+                        "seller_ratings_count": 232649,
                         "seller_positive_percent": 96
-                      },
-                      {
-                        "position": 3,
-                        "condition": "Used - Acceptable",
-                        "price": 6.68,
-                        "price_text": "$6.68",
-                        "currency_symbol": "$",
-                        "delivery_price": 3.99,
-                        "delivery": "$3.99 delivery Wednesday, December 30",
-                        "ships_from": "Goodwill of Colorado",
-                        "sold_by": "Goodwill of Colorado",
-                        "seller_id": "A2XF5HY28Z1YOG",
-                        "fulfilled_by_amazon": false,
-                        "seller_rating": 5,
-                        "seller_ratings_count": 92759,
-                        "seller_positive_percent": 94
                       }
                     ]
                   },
                   "meta": {
-                    "timestamp": "2026-12-20T10:36:57.913Z",
+                    "timestamp": "2026-12-22T10:43:37.173Z",
                     "apiVersion": "1.0",
                     "engine": "amazon_offers"
                   }
@@ -17793,7 +17849,7 @@
               "maxLength": 300,
               "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f\\s]+$"
             },
-            "example": "natgeo"
+            "example": "mozilla"
           }
         ],
         "responses": {
@@ -17822,18 +17878,18 @@
                   "success": true,
                   "message": "OK",
                   "data": {
-                    "handle": "mkbhd",
-                    "platform": "youtube",
+                    "handle": "mozilla",
+                    "platform": "instagram",
                     "emails": [
                       {
-                        "email": "business@example.com",
-                        "source": "bio"
+                        "email": "opensource@mozilla.org",
+                        "source": "website:https://stateofopensource.ai/"
                       }
                     ],
-                    "pages_checked": 1
+                    "pages_checked": 2
                   },
                   "meta": {
-                    "timestamp": "2026-12-20T10:40:45.992Z",
+                    "timestamp": "2026-12-22T10:45:59.487Z",
                     "apiVersion": "1.0",
                     "engine": "creator_emails"
                   }
@@ -18969,9 +19025,9 @@
             "schema": {
               "type": "string",
               "maxLength": 400,
-              "pattern": "^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|https?:\\/\\/([a-z0-9-]+\\.)*autoscout24\\.[a-z.]+\\/([a-z]{2}\\/)?(offers|angebote|annunci|ofertas|aanbod|offres)\\/[A-Za-z0-9_-]*[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\/?([?#]\\S*)?)$"
+              "pattern": "^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|https?:\\/\\/([a-z0-9-]+\\.)*autoscout24\\.(com|[a-z]{2}|co\\.[a-z]{2}|com\\.[a-z]{2})\\/([a-z]{2}\\/)?(offers|angebote|annunci|ofertas|aanbod|offres)\\/[A-Za-z0-9_-]*[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\/?([?#]\\S*)?)$"
             },
-            "example": "https://www.autoscout24.com/offers/bmw-320-3-serie-320d-efficientdynamics-leder-cruise-diesel-grey-cat_ma13mo1641-00e2e3c5-c461-4a3e-afad-1c354b41f44f"
+            "example": "https://www.autoscout24.com/offers/porsche-959-gasoline-silver-cat_ma57mo15743-4c9de605-d418-4f9b-9ca2-e30a916d62b6"
           }
         ],
         "responses": {
@@ -19000,55 +19056,55 @@
                   "success": true,
                   "message": "OK",
                   "data": {
-                    "url": "https://www.autoscout24.com/offers/bmw-320-3-serie-320d-efficientdynamics-leder-cruise-diesel-grey-cat_ma13mo1641-00e2e3c5-c461-4a3e-afad-1c354b41f44f",
-                    "id": "00e2e3c5-c461-4a3e-afad-1c354b41f44f",
-                    "title": "BMW 320 3-serie 320d EfficientDynamics | Leder | Cruise |",
-                    "price": 6745,
-                    "price_formatted": "€ 6,745",
+                    "url": "https://www.autoscout24.com/offers/porsche-959-gasoline-silver-cat_ma57mo15743-4c9de605-d418-4f9b-9ca2-e30a916d62b6",
+                    "id": "4c9de605-d418-4f9b-9ca2-e30a916d62b6",
+                    "title": "Porsche 959",
+                    "price": 2400000,
+                    "price_formatted": "€ 2,400,000",
                     "negotiable": false,
-                    "description": "BMW 3-serie 320d EfficientDynamics Edition High Executive Automaat uit 2013 met 297.xxx km op de teller. Een comfortabele en representatieve...",
-                    "make": "BMW",
-                    "model": "320",
-                    "model_group": "3 Series",
-                    "variant": "Sedan",
+                    "description": "(DE)<br /><br />Amian Collection Cars bietet Ihnen einen <strong>Porsche 959</strong> zum Kauf an.<br /><br />Dieses Fahrzeug darf gerne nac...",
+                    "make": "Porsche",
+                    "model": "959",
+                    "model_group": "959",
+                    "variant": null,
                     "condition": "U",
-                    "first_registration": "03/2013",
+                    "first_registration": "11/1990",
                     "production_year": null,
-                    "mileage_km": 297891,
-                    "fuel": "Diesel",
-                    "transmission": "Automatic",
-                    "power_kw": 120,
-                    "power_hp": 163,
-                    "engine_cc": 1995,
-                    "body_type": "Sedan",
-                    "color": "Grey",
-                    "doors": 4,
-                    "seats": 5,
-                    "previous_owners": null,
+                    "mileage_km": 55996,
+                    "fuel": "Regular/Gasoline 91",
+                    "transmission": "Manual",
+                    "power_kw": 330,
+                    "power_hp": 449,
+                    "engine_cc": 2849,
+                    "body_type": "Coupe",
+                    "color": "Silver",
+                    "doors": 2,
+                    "seats": null,
+                    "previous_owners": 3,
                     "had_accident": false,
                     "full_service_history": false,
                     "equipment": [
                       "Air conditioning",
-                      "Armrest",
-                      "Automatic climate control"
+                      "Leather seats",
+                      "Leather steering wheel"
                     ],
                     "location": {
-                      "country": "NL",
-                      "zip": "7711 EJ",
-                      "city": "NIEUWLEUSEN"
+                      "country": "DE",
+                      "zip": "50171",
+                      "city": "Kerpen"
                     },
                     "seller": {
                       "type": "Dealer",
-                      "dealer": "van der Kolk auto's"
+                      "dealer": "Amian Collection Cars"
                     },
                     "images": [
-                      "https://prod.pictures.autoscout24.net/listing-images/00e2e3c5-c461-4a3e-afad-1c354b41f44f_869908da-1d85-4e87-83d3-9c56ee271386.jpg/1280x960.webp",
-                      "https://prod.pictures.autoscout24.net/listing-images/00e2e3c5-c461-4a3e-afad-1c354b41f44f_60b5ce42-8f13-469c-ae90-b63e87d9c5b9.jpg/1280x960.webp",
-                      "https://prod.pictures.autoscout24.net/listing-images/00e2e3c5-c461-4a3e-afad-1c354b41f44f_ba9b33bb-0306-4f03-b6f0-0a68138c443d.jpg/1280x960.webp"
+                      "https://prod.pictures.autoscout24.net/listing-images/4c9de605-d418-4f9b-9ca2-e30a916d62b6_2a92e3bb-6e03-47f3-9e50-2dc02431ed15.jpg/1280x960.webp",
+                      "https://prod.pictures.autoscout24.net/listing-images/4c9de605-d418-4f9b-9ca2-e30a916d62b6_e2fc8bf2-40c3-45d1-ae25-52b0d9699c00.jpg/1280x960.webp",
+                      "https://prod.pictures.autoscout24.net/listing-images/4c9de605-d418-4f9b-9ca2-e30a916d62b6_a7e18efa-0c6c-4f39-9a35-4af24a006220.jpg/1280x960.webp"
                     ]
                   },
                   "meta": {
-                    "timestamp": "2026-12-12T15:26:05.994Z",
+                    "timestamp": "2026-12-22T11:09:21.114Z",
                     "apiVersion": "1.0",
                     "engine": "autoscout24_listing"
                   }
@@ -19090,7 +19146,7 @@
       "get": {
         "operationId": "idealistaSearch",
         "summary": "Idealista Search API",
-        "description": "Homes for sale or rent in Spain from Idealista: price, price per m², rooms, size, details, description, agency, link and photos. 30 homes a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send location or url, not both. Each page is one call, charged separately. Idealista answers only on Spanish residential exits, which is why this costs the proxied tier.",
+        "description": "Homes for sale or rent in Spain from Idealista: price, price per m², rooms, size, details, description, agency, link and photos. 30 homes a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send location or url, not both. Each page is one call, charged separately. Idealista answers only on Spanish residential exits.",
         "tags": [
           "Idealista"
         ],
@@ -19972,7 +20028,7 @@
       "get": {
         "operationId": "homeDepotSearch",
         "summary": "Home Depot Search API",
-        "description": "Products on homedepot.com for a search: title, brand, model, price and original price, rating, review count, department, badges, image and link. 24 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Some searches open a Home Depot category page instead of a results page (type is category in the answer). Category pages have 12 products a page (page_size in the answer); a department page that lists its own products has page 1 only, and page 2 or later is a 502 UPSTREAM_ERROR, which is not charged. Home Depot answers only on US residential exits, which is why this costs the proxied tier.",
+        "description": "Products on homedepot.com for a search: title, brand, model, price and original price, rating, review count, department, badges, image and link. 24 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Some searches open a Home Depot category page instead of a results page (type is category in the answer). Category pages have 12 products a page (page_size in the answer); a department page that lists its own products has page 1 only, and page 2 or later is a 502 UPSTREAM_ERROR, which is not charged. Home Depot answers only on US residential exits.",
         "tags": [
           "Home Depot"
         ],
@@ -20919,7 +20975,7 @@
       "get": {
         "operationId": "twitterTweets",
         "summary": "X (Twitter) Posts API",
-        "description": "An X account's latest posts: text, date, likes, replies, reposts, views, reply/repost/quote flags, hashtags and links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send username or url. Reposts are included (isRetweet is true).",
+        "description": "Posts by an X account: text, date, likes, replies, reposts, views, reply/repost/quote flags, hashtags and links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send username or url. Reposts are included (isRetweet is true). For many accounts X gives logged-out visitors older, well-known posts instead of the newest ones. Check each post's date.",
         "tags": [
           "X (Twitter)"
         ],
@@ -21100,7 +21156,7 @@
       "get": {
         "operationId": "twitterTweet",
         "summary": "X (Twitter) Post API",
-        "description": "One X post: text, time, language, author, likes, reply count, hashtags, mentions, links, photos and videos (with the MP4 link), and the quoted post. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or tweet_id. A deleted or private post is a 404. View and repost counts are not in this answer; the posts endpoint has them.",
+        "description": "One X post: text, time, language, author, likes, reply count, hashtags, mentions, links, photos and videos (with the MP4 link), and the quoted or reposted post. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or tweet_id. A deleted or private post is a 404. View and repost counts are not in this answer; the posts endpoint has them. For a repost, reposted holds the original post with its own text, author, media and counts. The repost's own text starts with RT and its own counts are 0. For any other post reposted is null.",
         "tags": [
           "X (Twitter)"
         ],
@@ -21206,7 +21262,8 @@
                     "possibly_sensitive": false,
                     "edited": false,
                     "in_reply_to": null,
-                    "quoted": null
+                    "quoted": null,
+                    "reposted": null
                   },
                   "meta": {
                     "timestamp": "2026-12-13T03:11:59.596Z",
@@ -21251,7 +21308,7 @@
       "get": {
         "operationId": "airbnbSearch",
         "summary": "Airbnb Search API",
-        "description": "Airbnb stays for a place: listing id, title, type, rating, review count, price for the dates, badges, map position, photos and link, with cursors for the next pages. About 18 stays a page. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Airbnb answers only through proxy exits on our side, which is why this costs the proxied tier.",
+        "description": "Airbnb stays for a place: listing id, title, type, rating, review count, price for the dates, badges, map position, photos and link, with cursors for the next pages. About 18 stays a page. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Airbnb answers only through proxy exits on our side.",
         "tags": [
           "Airbnb"
         ],
@@ -21493,7 +21550,7 @@
       "get": {
         "operationId": "airbnbListing",
         "summary": "Airbnb Listing API",
-        "description": "One Airbnb listing in full: title, type, guests, rooms, description, location, rating with its categories, host (name, superhost, stats, response rate), highlights, amenities, house rules, safety notes and all photos. No price: search with dates for that. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send listing_id or url. A removed or private listing is a 404. Airbnb answers only through proxy exits on our side, which is why this costs the proxied tier.",
+        "description": "One Airbnb listing in full: title, type, guests, rooms, description, location, rating with its categories, host (name, superhost, stats, response rate), highlights, amenities, house rules, safety notes and all photos. No price: search with dates for that. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send listing_id or url. A removed or private listing is a 404. Airbnb answers only through proxy exits on our side.",
         "tags": [
           "Airbnb"
         ],
@@ -21962,7 +22019,7 @@
       "get": {
         "operationId": "yahooFinanceQuote",
         "summary": "Yahoo Finance Quote API",
-        "description": "Live quotes for up to 50 tickers (stocks, ETFs, indexes, currencies, crypto): price, change, day range, volume, pre- and after-market price, market cap, 52-week range, averages, P/E, EPS, dividend, analyst rating and earnings date. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Unknown tickers are listed in not_found. A call where every ticker is unknown still answers with an empty quotes list and is charged 10 credits.",
+        "description": "Live quotes for up to 50 tickers (stocks, ETFs, indexes, currencies, crypto): price, change, day range, volume, pre- and after-market price, market cap, 52-week range, averages, P/E, EPS, dividend, analyst rating and earnings date. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Unknown tickers are listed in not_found. A call where every ticker is unknown is a 404 and is not charged.",
         "tags": [
           "Yahoo Finance"
         ],
@@ -27673,7 +27730,7 @@
       "get": {
         "operationId": "accountCredits",
         "summary": "Credit balance",
-        "description": "Your current balance. Free: it does not cost a credit, but it counts toward the rate limit.",
+        "description": "Your current balance. It includes creditsReserved, the credits your calls that are still running or were just interrupted have set aside. Free: it does not cost a credit, but it counts toward the rate limit.",
         "tags": [
           "Account"
         ],
@@ -27701,7 +27758,12 @@
                       ],
                       "properties": {
                         "credits": {
-                          "type": "integer"
+                          "type": "integer",
+                          "description": "Credits not spent yet, including creditsReserved."
+                        },
+                        "creditsReserved": {
+                          "type": "integer",
+                          "description": "Credits set aside for your calls that are still running or were just interrupted, to be used or given back within 3 minutes. New calls cannot use them."
                         }
                       }
                     },
@@ -27713,7 +27775,8 @@
                 "example": {
                   "success": true,
                   "data": {
-                    "credits": 940
+                    "credits": 940,
+                    "creditsReserved": 0
                   },
                   "meta": {
                     "apiVersion": "1.0"
@@ -28700,6 +28763,15 @@
             "type": "integer",
             "description": "Only with PAYMENT_REQUIRED."
           },
+          "creditsReserved": {
+            "type": "integer",
+            "description": "Credits set aside for your calls that are still running or were just interrupted. Only when they are the reason for the refusal: try again after Retry-After."
+          },
+          "billingUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "Only with PAYMENT_REQUIRED: the page where the account owner can add credits."
+          },
           "dailyLimit": {
             "type": "integer",
             "description": "Only with DAILY_LIMIT_REACHED: the limit you set."
@@ -28733,7 +28805,15 @@
         }
       },
       "PaymentRequired": {
-        "description": "PAYMENT_REQUIRED: Not enough credits for this call. Nothing was charged.",
+        "description": "PAYMENT_REQUIRED: Not enough credits for this call. Nothing was charged. With creditsReserved in the answer, your calls that are still running or were just interrupted have set the credits aside, to be used or given back within 3 minutes: try again after Retry-After.",
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before the next call. Only with creditsReserved: otherwise waiting does not help.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        },
         "content": {
           "application/json": {
             "schema": {
@@ -28763,7 +28843,7 @@
         }
       },
       "RateLimited": {
-        "description": "RATE_LIMITED: Too many requests for your plan this minute. Wait for the number of seconds in Retry-After. DAILY_LIMIT_REACHED: Your daily credit limit is reached. Calls resume at 00:00 UTC (see Retry-After), or raise the limit in the dashboard. Nothing was charged.",
+        "description": "RATE_LIMITED: Too many requests for your plan this minute. Wait for the number of seconds in Retry-After. DAILY_LIMIT_REACHED: Your daily credit limit is reached. Calls resume at 00:00 UTC (see Retry-After), or raise the limit in the dashboard. Nothing was charged. With creditsReserved in the answer, your calls that are still running or were just interrupted have set aside the rest of the limit, and Retry-After is short.",
         "headers": {
           "Retry-After": {
             "description": "Seconds to wait before the next call.",
