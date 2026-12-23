@@ -45,13 +45,14 @@ export function findEndpoint(name: string): Endpoint {
  * and is never included in an error message.
  */
 export class ScrapingRabbitClient {
-  private readonly apiKey: string | undefined;
+  // Private at run time too, not only for TypeScript.
+  readonly #apiKey: string | undefined;
   private readonly baseUrl: string;
   private readonly timeoutMs: number;
   private readonly fetchImpl: typeof fetch;
 
   constructor(options: ScrapingRabbitClientOptions = {}) {
-    this.apiKey = options.apiKey ?? process.env.SCRAPINGRABBIT_API_KEY;
+    this.#apiKey = (options.apiKey ?? process.env.SCRAPINGRABBIT_API_KEY)?.trim();
     this.baseUrl = (options.baseUrl ?? DEFAULT_BASE_URL).replace(/\/$/, "");
     this.timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
     this.fetchImpl = options.fetch ?? globalThis.fetch;
@@ -60,9 +61,14 @@ export class ScrapingRabbitClient {
   /** Calls one endpoint (by name like "youtube_transcript" or path like "/youtube/transcript") and returns its `data`. */
   async call(endpointName: string, params: Record<string, unknown> = {}): Promise<unknown> {
     const endpoint = findEndpoint(endpointName);
-    if (!this.apiKey) {
+    if (!this.#apiKey) {
       throw new ScrapingRabbitError("No API key. Pass apiKey or set SCRAPINGRABBIT_API_KEY (free key at https://scrapingrabbit.com/dashboard/keys).", null, "MISSING_API_KEY");
     }
+    const apiKey = this.#apiKey;
+    if (/[^\x21-\x7e]/.test(apiKey)) {
+      throw new ScrapingRabbitError("The API key has a line break, a space or another character that no key has. Copy the key again (it starts with sr_live_). Nothing was sent.", null, "INVALID_API_KEY");
+    }
+    const withoutKey = (text: string) => text.split(apiKey).join("[key]");
     const url = new URL(this.baseUrl + endpoint.path);
     for (const param of endpoint.params) {
       const value = params[param.name];
@@ -74,12 +80,17 @@ export class ScrapingRabbitClient {
     }
 
     let response: Response;
+    let raw: string;
     try {
-      response = await this.fetchImpl(url, { headers: { "x-api-key": this.apiKey, accept: "application/json" }, signal: AbortSignal.timeout(this.timeoutMs) });
+      response = await this.fetchImpl(url, { headers: { "x-api-key": apiKey, accept: "application/json" }, redirect: "manual", signal: AbortSignal.timeout(this.timeoutMs) });
+      raw = await response.text();
     } catch (error) {
-      throw new ScrapingRabbitError(`Could not reach the ScrapingRabbit API: ${error instanceof Error ? error.message : "network error"}`, null, null);
+      throw new ScrapingRabbitError(`Could not reach the ScrapingRabbit API: ${error instanceof Error ? withoutKey(error.message) : "network error"}`, null, null);
     }
-    const raw = await response.text();
+    // The API never redirects. Some runtimes give a redirect that is not followed as an "opaqueredirect" with status 0.
+    if ((response.status >= 300 && response.status < 400) || response.type === "opaqueredirect") {
+      throw new ScrapingRabbitError("The API address answered with a redirect, which is not followed. Check baseUrl if you have set it.", response.status, "REDIRECT");
+    }
     let body: { success?: boolean; code?: string; message?: string; data?: unknown } | null = null;
     try {
       body = JSON.parse(raw);
@@ -87,7 +98,7 @@ export class ScrapingRabbitClient {
       // Not JSON; handled below.
     }
     if (!response.ok || !body || body.success === false) {
-      throw new ScrapingRabbitError(errorMessage(response.status, body, response.headers.get("retry-after")), response.status, body?.code ?? null);
+      throw new ScrapingRabbitError(withoutKey(errorMessage(response.status, body, response.headers.get("retry-after"))), response.status, body?.code ? withoutKey(String(body.code)) : null);
     }
     return body.data;
   }

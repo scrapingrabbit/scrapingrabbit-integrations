@@ -53,4 +53,6 @@ npm test           # structural checks against the spec (Make's IML runtime is n
 SCRAPINGRABBIT_API_KEY=... npm run smoke   # optional, free: sends the connection's test request
 ```
 
+The connection sends the key as it was pasted: it is not trimmed and not checked for other characters than a key has.
+
 Not verified offline: that Make's IML evaluates these templates exactly as intended (request `condition`s, `replace()` with a `/regex/flags` string and `$1`, `temp` across requests, `valid: false` with a custom message, status-specific error types). Step 5 is the real test: run every module once, including an unsupported link and a bad key.

@@ -1,4 +1,4 @@
-const { API_BASE } = require('./api');
+const { API_BASE, keyOf } = require('./api');
 
 module.exports = {
   type: 'custom',
@@ -14,5 +14,5 @@ module.exports = {
   // The balance endpoint is free, so testing the connection costs no credits.
   test: { url: `${API_BASE}/account/credits` },
   // Only the last 4 characters, so several connections can be told apart without showing the key.
-  connectionLabel: (z, bundle) => `ScrapingRabbit key ending ${String(bundle.authData.apiKey || '').slice(-4)}`,
+  connectionLabel: (z, bundle) => `ScrapingRabbit key ending ${keyOf(bundle).slice(-4)}`,
 };
