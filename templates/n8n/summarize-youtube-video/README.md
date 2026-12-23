@@ -7,7 +7,7 @@ Paste a YouTube link into a form and get a short summary with up to 8 key points
 ## How it works
 
 1. A form asks for the video link and the language of the summary (English if left empty).
-2. The [ScrapingRabbit node](https://www.npmjs.com/package/n8n-nodes-scrapingrabbit) reads the captions of the video, with the start time of each line.
+2. n8n's HTTP Request node reads the captions of the video from the [ScrapingRabbit API](https://scrapingrabbit.com/docs), with the start time of each line.
 3. The transcript is split into up to 8 parts. Your chat model summarizes each part and gives a quote from the transcript for every key point.
 4. Code looks up each quote in the transcript and takes the time from that line. The model never writes a time. A point whose quote cannot be found is left out, and the page says so.
 5. The summary is saved to the data table "YouTube summaries with time links" and shown on the page.
@@ -16,20 +16,18 @@ If there is no summary, the page says why, for example because the video has no 
 
 ## What you need
 
-- A self-hosted n8n where you can install community nodes.
-- The community node `n8n-nodes-scrapingrabbit`, version 0.4.1: [how to install community nodes](https://docs.n8n.io/integrations/community-nodes/installation-and-management).
+- n8n 3, or n8n 2.50. All nodes come with n8n, so there is no community node to install.
 - A [ScrapingRabbit API key](https://scrapingrabbit.com/integrations/n8n).
 - A chat model. The template comes with an OpenAI Chat Model node. You can connect another chat model instead.
 
 ## How to import
 
-1. Install the community node.
-2. Download `summarize-youtube-video.json` from this folder.
-3. In n8n, create a new workflow, open the menu next to its name (three dots) and choose **Import from file**.
-4. Add your ScrapingRabbit key as the credential of **Get YouTube transcript**.
-5. Add a credential to **Chat model**, or connect another model.
-6. Choose an **Authentication** in **Ask for a video link**. Without it, anyone who has the address of the form can spend your credits.
-7. Publish the workflow and open the address of the form.
+1. Download `summarize-youtube-video.json` from this folder.
+2. In n8n, create a new workflow, open the menu next to its name (three dots) and choose **Import JSON** (n8n 2: **Import from file**).
+3. Open **Get YouTube transcript** and create a **Header Auth** credential: Name `x-api-key`, Value your ScrapingRabbit key.
+4. Add a credential to **Chat model**, or connect another model.
+5. Choose an **Authentication** in **Ask for a video link**. Without it, anyone who has the address of the form can spend your credits.
+6. Publish the workflow and open the address of the form.
 
 The data table is created on the first run and reused after that.
 
@@ -49,4 +47,4 @@ The data table is created on the first run and reused after that.
 
 ## Tested with
 
-n8n 2.50.18, `n8n-nodes-scrapingrabbit` 0.4.1 and a small local model (Qwen3 4B), with videos from 14 minutes to almost 2 hours. This small model quotes well, but it sometimes picks minor details as key points, and in one test a sentence said the opposite of its quote. The preset OpenAI model, n8n Cloud and n8n 3 were not tested.
+n8n 3.7.5 (default settings) and n8n 2.50.18, with a small local model (Qwen3 4B) and videos of 19 seconds and 14 minutes. An earlier version, which read the captions with our community node, also ran with a video of almost 2 hours. This small model quotes well, but it sometimes picks minor details as key points, and in one test a sentence said the opposite of its quote. The preset OpenAI model and n8n Cloud were not tested.
