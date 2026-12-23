@@ -5,7 +5,7 @@ Connectors for the ScrapingRabbit public API (`https://api.scrapingrabbit.com/v1
 | Package | Platform | Operations |
 |---|---|---|
 | `packages/n8n-nodes-scrapingrabbit` | n8n community node | 194 operations in version 0.4.1 (resource and operation pickers) |
-| `packages/langchain-scrapingrabbit-js` | LangChain.js tools and loader | 172 data endpoints as tools in version 0.4.0, plus a loader |
+| `packages/langchain-scrapingrabbit-js` | LangChain.js tools and loader | 193 data endpoints as tools in version 0.5.0, plus a loader |
 | `packages/zapier-scrapingrabbit` | Zapier CLI app | 9 task-based actions and 2 searches from `spec/public-actions.json` |
 | `packages/make-scrapingrabbit` | Make custom app (paste-ready JSON) | 10 task-based modules from `spec/public-actions.json`, plus the universal module |
 
