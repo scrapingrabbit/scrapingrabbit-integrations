@@ -20,7 +20,7 @@ If there is no summary, the page says why, for example because the video has no 
 - A [ScrapingRabbit API key](https://scrapingrabbit.com/dashboard/keys).
 - A chat model. The template comes with an OpenAI Chat Model node. You can connect another chat model instead.
 
-This template does not use our [community node](https://scrapingrabbit.com/integrations/n8n), which is a separate add-on for n8n 2.
+This template does not use our [community node](https://scrapingrabbit.com/integrations/n8n), which is a separate add-on for self-hosted n8n.
 
 ## How to import
 
