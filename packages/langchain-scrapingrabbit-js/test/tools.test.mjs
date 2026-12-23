@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { test } from "node:test";
-import { inspect } from "node:util";
+import { format, inspect } from "node:util";
 
 import { ENDPOINTS, ScrapingRabbitClient, ScrapingRabbitError, ScrapingRabbitLoader, ScrapingRabbitTool, getScrapingRabbitTools } from "../dist/index.js";
 
@@ -202,5 +202,34 @@ test("a redirect is not followed", async () => {
   } finally {
     api.close();
     other.close();
+  }
+});
+
+test("a client, a tool and a loader do not show the key when they are printed", () => {
+  const options = { apiKey: MADE_UP, endpoint: "youtube_transcript", params: { url: "u" } };
+  for (const made of [new ScrapingRabbitClient(options), new ScrapingRabbitTool(options), new ScrapingRabbitLoader(options), getScrapingRabbitTools({ apiKey: MADE_UP, groups: ["YouTube"] })]) {
+    for (const text of [inspect(made, { depth: Infinity, showHidden: true }), format("%o %O %s", made, made, made), JSON.stringify(made)]) {
+      assert.ok(!text.includes(MADE_UP), `${made.constructor.name} shows the key`);
+    }
+  }
+});
+
+test("a connection that breaks while the answer is read is a ScrapingRabbitError, and text from the tool", async () => {
+  const breaking = createServer((request, response) => {
+    response.writeHead(200, { "content-type": "application/json" });
+    response.write('{"success":true,');
+    setTimeout(() => (request.url.includes("slow") ? undefined : response.destroy()), 20);
+  });
+  await new Promise((resolve) => breaking.listen(0, "127.0.0.1", resolve));
+  const baseUrl = `http://127.0.0.1:${breaking.address().port}`;
+  try {
+    for (const options of [{ baseUrl }, { baseUrl: `${baseUrl}/slow`, timeoutMs: 150 }]) {
+      assert.match((await errorOf(new ScrapingRabbitClient({ apiKey: MADE_UP, ...options }))).message, /^Could not reach the ScrapingRabbit API: /);
+      const tool = new ScrapingRabbitTool({ endpoint: "domain_age_checker", apiKey: MADE_UP, ...options });
+      assert.match(await tool.invoke({ domain: "example.com" }), /^Error: Could not reach the ScrapingRabbit API: /);
+    }
+  } finally {
+    breaking.closeAllConnections();
+    breaking.close();
   }
 });
