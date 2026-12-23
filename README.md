@@ -13,6 +13,12 @@ Connectors for the ScrapingRabbit public API (`https://api.scrapingrabbit.com/v1
 
 LangChain for Python lives in its own repo, [scrapingrabbit/langchain-scrapingrabbit](https://github.com/scrapingrabbit/langchain-scrapingrabbit) (`pip install langchain-scrapingrabbit`), next to the CrewAI and LlamaIndex integrations. It builds its tools from the Python SDK's endpoint list.
 
+## Templates
+
+Ready-made workflows to import:
+
+- [Summarize a YouTube video with checked time links](templates/n8n/summarize-youtube-video) (n8n): paste a link into a form and get a summary with key points, each linked to its moment in the video.
+
 ## License
 
 MIT, see `LICENSE`.
