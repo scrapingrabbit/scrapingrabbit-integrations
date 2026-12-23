@@ -6,7 +6,9 @@ The node is also marked `usableAsTool`, so AI Agent nodes can call it.
 
 ## Install
 
-In n8n: **Settings > Community Nodes > Install**, enter `n8n-nodes-scrapingrabbit`, and accept the risk prompt. See n8n's [community nodes guide](https://docs.n8n.io/integrations/community-nodes/installation/).
+n8n turns unverified community nodes off by default. On your self-hosted n8n, set `N8N_UNVERIFIED_PACKAGES_ENABLED=true` ([n8n's list of settings](https://docs.n8n.io/hosting/configuration/environment-variables/nodes/)) and restart it.
+
+Then, in n8n: **Settings > Community Nodes > Install**, enter `n8n-nodes-scrapingrabbit`, and accept the risk prompt. See n8n's [community nodes guide](https://docs.n8n.io/integrations/community-nodes/installation/).
 
 ## Credentials
 
