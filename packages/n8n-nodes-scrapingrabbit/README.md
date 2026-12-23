@@ -48,7 +48,8 @@ Gets the transcript of one video and joins its lines into one `text` field. Chan
       "parameters": {
         "resource": "youtube",
         "operation": "youtubeTranscript",
-        "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+        "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        "language": ""
       },
       "id": "5c1a7b1e-0001-4000-8000-000000000002",
       "name": "Get transcript",
