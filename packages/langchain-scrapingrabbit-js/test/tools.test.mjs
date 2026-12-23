@@ -1,7 +1,9 @@
 // Mocked-HTTP tests: a fake fetch records each request and answers like the real API.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { createServer } from "node:http";
 import { test } from "node:test";
+import { inspect } from "node:util";
 
 import { ENDPOINTS, ScrapingRabbitClient, ScrapingRabbitError, ScrapingRabbitLoader, ScrapingRabbitTool, getScrapingRabbitTools } from "../dist/index.js";
 
@@ -130,4 +132,75 @@ test("loader prefers a ready text field and falls back to JSON for other endpoin
 test("the default timeout outlasts the slowest gateway route (70 s), so the API's own 504 (not charged) arrives first", async () => {
   const { DEFAULT_TIMEOUT_MS } = await import("../dist/client.js");
   assert.ok(DEFAULT_TIMEOUT_MS > 70_000, `DEFAULT_TIMEOUT_MS is ${DEFAULT_TIMEOUT_MS}`);
+});
+
+// Which keys the client takes, that no error text repeats one, and that a redirect is not followed.
+const MADE_UP = "sr_live_not-a-real-key-0123456789";
+async function errorOf(client) {
+  let caught;
+  await assert.rejects(client.call("account_credits"), (error) => {
+    caught = error;
+    assert.ok(error instanceof ScrapingRabbitError, String(error?.name));
+    const texts = [error.message, error.code, error.stack, inspect(error, { depth: 10, showHidden: true })].join("\n");
+    assert.ok(!texts.includes(MADE_UP) && !texts.includes("second-half"), "the error repeats the key");
+    return true;
+  });
+  return caught;
+}
+
+test("white space around the key is ignored", async () => {
+  const fetch = fakeFetch(() => ({ body: { success: true, data: { credits: 1 } } }));
+  for (const apiKey of [`${MADE_UP}\n`, `  ${MADE_UP}\r\n`, `\t${MADE_UP} `]) {
+    assert.deepEqual(await new ScrapingRabbitClient({ apiKey, fetch }).call("account_credits"), { credits: 1 });
+    assert.equal(fetch.calls.at(-1).headers["x-api-key"], MADE_UP);
+  }
+  assert.equal((await errorOf(new ScrapingRabbitClient({ apiKey: " \n ", fetch }))).code, "MISSING_API_KEY");
+});
+
+test("a key with a character no key has fails before any request, also in the text of a tool", async () => {
+  const fetch = fakeFetch(() => ({ body: { success: true, data: {} } }));
+  for (const broken of ["\n", "\r\n", "\0", "\u007f", " ", "\u201d", "\u200b", "\u00e9"]) {
+    const apiKey = `${MADE_UP}${broken}second-half`;
+    assert.equal((await errorOf(new ScrapingRabbitClient({ apiKey, fetch }))).code, "INVALID_API_KEY");
+    const out = await new ScrapingRabbitTool({ endpoint: "domain_age_checker", apiKey, fetch }).invoke({ domain: "example.com" });
+    assert.match(out, /^Error: The API key has /);
+    assert.ok(!out.includes(MADE_UP) && !out.includes("second-half"), "the tool's text repeats the key");
+  }
+  assert.equal(fetch.calls.length, 0);
+});
+
+test("no error text holds the key", async () => {
+  const echo = fakeFetch(() => ({ status: 400, body: { success: false, code: `BAD ${MADE_UP}`, message: `No such key: ${MADE_UP}` } }));
+  const echoed = await errorOf(new ScrapingRabbitClient({ apiKey: MADE_UP, fetch: echo }));
+  assert.deepEqual([echoed.message, echoed.code], ["BAD [key]: No such key: [key]", "BAD [key]"]);
+  const failing = async (_url, { headers }) => {
+    throw new TypeError(`"${headers["x-api-key"]}" is an invalid header value.`);
+  };
+  assert.equal((await errorOf(new ScrapingRabbitClient({ apiKey: MADE_UP, fetch: failing }))).message, 'Could not reach the ScrapingRabbit API: "[key]" is an invalid header value.');
+});
+
+test("a redirect is not followed", async () => {
+  const listen = async (server) => {
+    await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+    return `http://127.0.0.1:${server.address().port}`;
+  };
+  const elsewhere = [];
+  const other = createServer((request, response) => {
+    elsewhere.push(request.headers);
+    response.end(JSON.stringify({ success: true, data: {} }));
+  });
+  const otherUrl = await listen(other);
+  const api = createServer((request, response) => response.writeHead(Number(request.url.split("/")[1]), { location: `${otherUrl}/v1` }).end());
+  const apiUrl = await listen(api);
+  try {
+    for (const status of [301, 302, 303, 307, 308]) {
+      const error = await errorOf(new ScrapingRabbitClient({ apiKey: MADE_UP, baseUrl: `${apiUrl}/${status}` }));
+      assert.deepEqual([error.code, error.status], ["REDIRECT", status]);
+      assert.match(error.message, /answered with a redirect, which is not followed/);
+    }
+    assert.equal(elsewhere.length, 0);
+  } finally {
+    api.close();
+    other.close();
+  }
 });
