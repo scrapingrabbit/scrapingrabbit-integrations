@@ -1291,11 +1291,7 @@
             "smtpHost": null,
             "gravatarUrl": null,
             "hasGravatar": null,
-            "haveIBeenPwned": null,
-            "apiSource": "hybrid",
-            "api1Success": true,
-            "api2Success": true,
-            "validationDurationMs": 1233
+            "haveIBeenPwned": null
           }
         }
       ]

@@ -2357,7 +2357,7 @@ export const operations: GeneratedOperation[] = [
 			{
 				"name": "url",
 				"displayName": "URL",
-				"description": "An Instagram post or reel link: https://www.instagram.com/p/<code>/ (/reel/ and /tv/ work too).",
+				"description": "An Instagram post or reel link: https://www.instagram.com/p/<code>/ (/reel/ and /tv/ work too). For an instagram.com/share/ link, open it in a browser and send the address it leads to.",
 				"required": false,
 				"example": "https://www.instagram.com/p/Df147tCiAyB/"
 			},
@@ -2911,7 +2911,7 @@ export const operations: GeneratedOperation[] = [
 		"name": "LinkedIn Jobs Search",
 		"action": "Search LinkedIn jobs",
 		"summary": "LinkedIn job listings for a search, 10 a page, with title, company, location, posting date and link",
-		"description": "LinkedIn job listings for a search, 10 a page, with title, company, location, posting date and link. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send at least one of keywords, location, geo_id and company_id. When nothing fits the keywords, LinkedIn sends other jobs instead of an empty list, so check the titles. companyLogoUrl is null when the company has no logo. Fetched through residential proxies on our side. Each page is one call, charged separately.",
+		"description": "LinkedIn job listings for a search, 10 a page, with title, company, location, posting date and link. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send at least one of keywords, location, geo_id and company_id. LinkedIn currently ignores workplace, job_type, experience and sort for searches without a login (checked 2026-12-23). Keywords, location, company and posting date work. When nothing fits the keywords, LinkedIn sends other jobs instead of an empty list, so check the titles. companyLogoUrl is null when the company has no logo. Fetched through residential proxies on our side. Each page is one call, charged separately.",
 		"path": "/linkedin/jobs",
 		"credits": 10,
 		"params": [
@@ -2953,28 +2953,28 @@ export const operations: GeneratedOperation[] = [
 			{
 				"name": "job_type",
 				"displayName": "Job Type",
-				"description": "Comma-separated: full_time, part_time, contract, temporary, internship, volunteer, other.",
+				"description": "Currently ignored by LinkedIn. Comma-separated: full_time, part_time, contract, temporary, internship, volunteer, other.",
 				"required": false,
 				"example": ""
 			},
 			{
 				"name": "experience",
 				"displayName": "Experience",
-				"description": "Comma-separated: internship, entry, associate, mid_senior, director, executive.",
+				"description": "Currently ignored by LinkedIn. Comma-separated: internship, entry, associate, mid_senior, director, executive.",
 				"required": false,
 				"example": ""
 			},
 			{
 				"name": "workplace",
 				"displayName": "Workplace",
-				"description": "Comma-separated: onsite, remote, hybrid.",
+				"description": "Currently ignored by LinkedIn. Comma-separated: onsite, remote, hybrid.",
 				"required": false,
 				"example": ""
 			},
 			{
 				"name": "sort",
 				"displayName": "Sort",
-				"description": "Most relevant or most recent first. Defaults to LinkedIn's order.",
+				"description": "Currently ignored by LinkedIn. Most relevant or most recent first.",
 				"required": false,
 				"example": ""
 			},
@@ -5047,7 +5047,7 @@ export const operations: GeneratedOperation[] = [
 		"name": "Yahoo Finance Chart",
 		"action": "Get Yahoo Finance chart",
 		"summary": "Price history for one ticker: open, high, low, close, adjusted close and volume per point, for a range and interval you choose, plus the name, currency, exchange and current price",
-		"description": "Price history for one ticker: open, high, low, close, adjusted close and volume per point, for a range and interval you choose, plus the name, currency, exchange and current price. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Yahoo keeps minute data only for recent days: interval 1m works with range 1d or 5d, and a longer range fails (502, not charged). For long ranges with a short interval Yahoo may return a coarser interval; the interval field in the answer says which. An unknown ticker is a 404.",
+		"description": "Price history for one ticker: open, high, low, close, adjusted close and volume per point, for a range and interval you choose, plus the name, currency, exchange and current price. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Yahoo keeps short intervals for recent days only, for example 1m for 8 days and 1h for 730. A longer range fails, is not charged, and the message names the ranges that work. With range max Yahoo may answer with a coarser interval than you asked for; the interval field says which. An unknown ticker is a 404.",
 		"path": "/yahoo-finance/chart",
 		"credits": 10,
 		"params": [

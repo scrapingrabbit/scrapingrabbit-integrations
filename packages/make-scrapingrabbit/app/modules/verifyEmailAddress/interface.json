@@ -111,25 +111,5 @@
 		"name": "haveIBeenPwned",
 		"label": "Have IBeen Pwned",
 		"type": "text"
-	},
-	{
-		"name": "apiSource",
-		"label": "Api Source",
-		"type": "text"
-	},
-	{
-		"name": "api1Success",
-		"label": "Api1 Success",
-		"type": "boolean"
-	},
-	{
-		"name": "api2Success",
-		"label": "Api2 Success",
-		"type": "boolean"
-	},
-	{
-		"name": "validationDurationMs",
-		"label": "Validation Duration Ms",
-		"type": "number"
 	}
 ]
