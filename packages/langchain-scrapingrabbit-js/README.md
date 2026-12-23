@@ -1,6 +1,6 @@
 # langchain-scrapingrabbit (JavaScript)
 
-LangChain.js tools and a document loader for the [ScrapingRabbit](https://scrapingrabbit.com) web data API: YouTube, TikTok and X transcripts, YouTube comments and channels, TikTok, Instagram and Snapchat profiles, Amazon and Walmart products, Google Trends, Maps and News, App Store data, and SEO metrics.
+LangChain.js tools and a document loader for the [ScrapingRabbit](https://scrapingrabbit.com) web data API: YouTube, TikTok and X transcripts, YouTube comments and channels, TikTok, Instagram, Snapchat, Facebook and LinkedIn profiles, Facebook Marketplace and ad libraries, LinkedIn jobs, Amazon and Walmart products, Google Trends, Maps and News, App Store data, and SEO metrics.
 
 ## Install
 
