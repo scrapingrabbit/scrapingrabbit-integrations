@@ -202,6 +202,17 @@ test('node talks to the production API and uses the credential', () => {
 	assert.deepEqual(description.credentials, [{ name: 'scrapingRabbitApi', required: true }]);
 });
 
+const REDIRECTS = [301, 302, 303, 307, 308];
+
+test('requests stay on the API address, in the node and in the credential test', () => {
+	assert.equal(description.requestDefaults.disableFollowRedirect, true);
+	for (const op of allOps) assert.ok(!('disableFollowRedirect' in op.routing.request), op.value);
+	const { request, rules } = new ScrapingRabbitApi().test;
+	assert.equal(request.disableFollowRedirect, true);
+	assert.deepEqual(rules.map((rule) => rule.properties.value), REDIRECTS);
+	for (const rule of rules) assert.match(rule.properties.message, /unexpected redirect/);
+});
+
 test('credential sends the key in x-api-key and tests against the free balance endpoint', () => {
 	const cred = new ScrapingRabbitApi();
 	assert.equal(cred.name, 'scrapingRabbitApi');
@@ -242,6 +253,19 @@ test('504 UPSTREAM_TIMEOUT keeps the code and message and suggests retrying', as
 		assert.equal(err.httpCode, '504');
 		return true;
 	});
+});
+
+test('a redirect is an error, not an item', async () => {
+	for (const statusCode of REDIRECTS) {
+		for (const body of ['', '<html>moved</html>', undefined, { success: true, data: {} }]) {
+			await assert.rejects(() => throwOnApiError.call(context, [{ json: {} }], { statusCode, headers: {}, body }), (err) => {
+				assert.equal(err.message, `HTTP ${statusCode}: unexpected redirect`);
+				assert.match(err.description, /api\.scrapingrabbit\.com/);
+				assert.equal(err.httpCode, String(statusCode));
+				return true;
+			});
+		}
+	}
 });
 
 test('other refusals and non-JSON errors still throw; successes pass through', async () => {

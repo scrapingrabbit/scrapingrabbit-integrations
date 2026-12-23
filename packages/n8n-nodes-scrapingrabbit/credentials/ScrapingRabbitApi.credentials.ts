@@ -42,6 +42,11 @@ export class ScrapingRabbitApi implements ICredentialType {
 			baseURL: 'https://api.scrapingrabbit.com/v1',
 			url: '/account/credits',
 			method: 'GET',
+			disableFollowRedirect: true,
 		},
+		rules: [301, 302, 303, 307, 308].map((value) => ({
+			type: 'responseCode' as const,
+			properties: { value, message: `HTTP ${value}: unexpected redirect` },
+		})),
 	};
 }

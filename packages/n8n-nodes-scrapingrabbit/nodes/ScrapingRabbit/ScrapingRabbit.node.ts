@@ -20,6 +20,7 @@ export class ScrapingRabbit implements INodeType {
 		requestDefaults: {
 			baseURL: 'https://api.scrapingrabbit.com/v1',
 			headers: { Accept: 'application/json' },
+			disableFollowRedirect: true,
 		},
 		properties: buildProperties(),
 	};

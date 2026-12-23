@@ -18,6 +18,13 @@ export function describeApiError(
 	body: ApiErrorBody | undefined,
 	retryAfter?: string,
 ): { message: string; description: string } {
+	if (statusCode >= 300 && statusCode < 400) {
+		return {
+			message: `HTTP ${statusCode}: unexpected redirect`,
+			description:
+				'The request was stopped. Check whether something between n8n and api.scrapingrabbit.com, such as a proxy, changes the address.',
+		};
+	}
 	const message = `${body?.code ? `${body.code}: ` : ''}${body?.message ?? `HTTP ${statusCode}`}`;
 	let description = 'Failed calls are not charged.';
 	if (statusCode === 429) {
@@ -41,7 +48,7 @@ export async function throwOnApiError(
 	response: IN8nHttpFullResponse,
 ): Promise<INodeExecutionData[]> {
 	const body = (response.body ?? undefined) as ApiErrorBody | undefined;
-	const failed = response.statusCode >= 400 || (typeof body === 'object' && body?.success === false);
+	const failed = response.statusCode >= 300 || (typeof body === 'object' && body?.success === false);
 	if (!failed) return items;
 	const retryAfter = response.headers?.['retry-after'];
 	const { message, description } = describeApiError(
