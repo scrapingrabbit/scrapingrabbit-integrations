@@ -43,4 +43,4 @@ The CLI binary is `zapier-platform` (installed as a dev dependency); the global 
 
 ## Publish
 
-See `SUBMISSION.md` at the repo root: `zapier login`, `zapier register`, `zapier push`, then invite testers and request publishing.
+`zapier login`, `zapier register`, `zapier push`, then invite testers and request publishing.
