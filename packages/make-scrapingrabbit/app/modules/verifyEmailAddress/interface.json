@@ -70,27 +70,32 @@
 	{
 		"name": "smtpCanConnect",
 		"label": "Smtp Can Connect",
-		"type": "boolean"
+		"type": "text"
 	},
 	{
 		"name": "smtpIsDeliverable",
 		"label": "Smtp Is Deliverable",
-		"type": "boolean"
+		"type": "text"
 	},
 	{
 		"name": "smtpIsCatchAll",
 		"label": "Smtp Is Catch All",
-		"type": "boolean"
+		"type": "text"
 	},
 	{
 		"name": "smtpHasFullInbox",
 		"label": "Smtp Has Full Inbox",
-		"type": "boolean"
+		"type": "text"
 	},
 	{
 		"name": "smtpIsDisabled",
 		"label": "Smtp Is Disabled",
-		"type": "boolean"
+		"type": "text"
+	},
+	{
+		"name": "smtpHost",
+		"label": "Smtp Host",
+		"type": "text"
 	},
 	{
 		"name": "gravatarUrl",
@@ -100,7 +105,7 @@
 	{
 		"name": "hasGravatar",
 		"label": "Has Gravatar",
-		"type": "boolean"
+		"type": "text"
 	},
 	{
 		"name": "haveIBeenPwned",

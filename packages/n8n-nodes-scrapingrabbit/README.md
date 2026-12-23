@@ -17,7 +17,7 @@ The key is sent in the `x-api-key` header, never in the URL.
 
 ## Operations
 
-Pick a **Resource** (YouTube, TikTok, Instagram, X (Twitter), Amazon, Walmart, Google, Apple App Store, Snapchat, SEO, Account) and an **Operation**. Each operation shows its credit cost. The node outputs the `data` field of the API response, so fields map straight into the next node.
+Pick a **Resource** (YouTube, TikTok, Instagram, Facebook, LinkedIn, X (Twitter), Amazon, Walmart, Google, Apple App Store, Snapchat, SEO, Account) and an **Operation**. Each operation shows its credit cost. The node outputs the `data` field of the API response, so fields map straight into the next node.
 
 Errors from the API (bad key, out of credits, rate limit, nothing found) stop the node with the API's code and message, or pass through as an error item when **Continue On Fail** is on. Failed calls are not charged.
 
@@ -48,7 +48,8 @@ Gets the transcript of one video and joins its lines into one `text` field. Put 
       "parameters": {
         "resource": "youtube",
         "operation": "youtubeTranscript",
-        "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+        "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        "language": ""
       },
       "id": "5c1a7b1e-0001-4000-8000-000000000002",
       "name": "Get transcript",

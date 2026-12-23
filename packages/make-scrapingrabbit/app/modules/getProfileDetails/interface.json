@@ -156,6 +156,11 @@
 						}
 					]
 				}
+			},
+			{
+				"name": "banner_video",
+				"label": "Banner video",
+				"type": "text"
 			}
 		]
 	},

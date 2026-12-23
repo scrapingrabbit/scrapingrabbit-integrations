@@ -41,6 +41,8 @@ function sentenceCase(name, group) {
 export const EXCEPTIONS = {
 	'Email Verification': 'Verify email address',
 	'Google Link Resolver': 'Resolve Google link',
+	// It takes any LinkedIn link and returns that page's data, not a link.
+	'LinkedIn URL': 'Get LinkedIn page by URL',
 	// These say whether a visible account uses a name, not whether the name is free.
 	'Instagram Username Availability': 'Check Instagram username',
 	'TikTok Username Availability': 'Check TikTok username',

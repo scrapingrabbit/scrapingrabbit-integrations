@@ -1,6 +1,6 @@
 # Publishes packages/langchain-scrapingrabbit-js to npm when a tag like langchain-js-v0.1.0 is pushed.
 # Auth: npm trusted publishing (OIDC). For the very first release only, before the package exists on npm,
-# set the NPM_TOKEN repo secret; delete it once the trusted publisher is configured (see SUBMISSION.md).
+# set the NPM_TOKEN repo secret; delete it once the trusted publisher is configured.
 name: Publish LangChain JS
 
 on:
