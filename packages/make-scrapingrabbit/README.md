@@ -37,7 +37,7 @@ How host routing works in IML: each route is a request with a `condition` that r
 
 ## Import steps (Make web editor)
 
-1. In Make, open **Custom apps** (left menu; in some plans under **More**) > **Create a new app**. Name `scrapingrabbit`, label `ScrapingRabbit`, description and the blue logo (`../n8n-nodes-scrapingrabbit/icons/scrapingrabbit.svg`, export as a 512x512 PNG), theme `#2563EB`.
+1. In Make, open **Custom apps** (left menu; in some plans under **More**) > **Create a new app**. Name `scrapingrabbit`, label `ScrapingRabbit`, description and the blue logo ([scrapingrabbit.svg](https://github.com/scrapingrabbit/n8n-nodes-scrapingrabbit/blob/main/icons/scrapingrabbit.svg), export as a 512x512 PNG), theme `#2563EB`.
 2. **Base** tab: replace the content with `app/base.json`. Save.
 3. **Connections** > **Create a new connection**: label `ScrapingRabbit`, type **API key**. Paste `connection/communication.json` into **Communication** and `connection/parameters.json` into **Parameters**. Save.
 4. For each folder in `app/modules/`: **Modules** > **Create a new module**. Use the values in its `metadata.json` (type **Action**, **Search** where it says `search`, **Universal** (REST) for `makeApiCall`; connection `ScrapingRabbit`; the description goes in the module's description field). Then paste `communication.json`, `static-parameters.json`, `mappable-parameters.json`, `interface.json` and `samples.json` into the tabs with those names. Save.
